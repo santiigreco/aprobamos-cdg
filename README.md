@@ -1,34 +1,42 @@
-# 📚 Aprobamos CDG (Control de Gestión)
+# 🎯 Aprobamos UTN
 
-¡Bienvenido a **Aprobamos CDG**! Esta es una aplicación web interactiva diseñada específicamente para estudiantes de la materia **Control de Gestión (UTN)**. Su objetivo es facilitar el estudio, repaso y seguimiento del progreso de cara a los exámenes parciales a través de un entorno dinámico y gamificado.
+Plataforma web de estudio interactivo para estudiantes de la **UTN FRBA**. Nacida originalmente para **Control de Gestión (CDG)**, evolucionó hacia un portal multi-materia que reúne **8 materias** y **20 guías interactivas** con teoría, bancos de preguntas, simulacros de examen, ejercicios resueltos paso a paso, diagramas y calculadoras.
 
 ## ✨ Características Principales
 
-La aplicación cuenta con varias secciones clave diseñadas para maximizar tu aprendizaje:
+- **📚 Portal Multi-Materia**: Selector principal (`Dashboard`) con acceso rápido a todas las materias y sus guías disponibles.
+- **🧭 Rutas Hash Compartibles**: Navegación directa mediante `#/`, `#/<materia>` y `#/<materia>/<guia>`, compatible con cualquier hosting estático.
+- **🖥️ Guías Interactivas en Pantalla Completa**: Cada guía es una experiencia HTML autónoma que incluye según la materia: bancos de preguntas ordenados por frecuencia, simulacros con corrección automática, modo examen, flashcards, diagramas técnicos SVG, ejercicios resueltos paso a paso y calculadoras interactivas.
+- **⭐ Reconocimiento a Autores**: Badges diferenciados por autor en cada guía y resumen automático de contribuciones en la pantalla principal.
+- **⚡ Carga Optimizada**: Carga diferida (`React.lazy` + `Suspense`) para las vistas de materias y guías, e imágenes optimizadas.
 
-- **📊 Dashboard**: Un panel de control principal intuitivo para navegar rápidamente entre todas las herramientas de estudio.
-- **📝 Práctica Interactiva**: Una sección de cuestionarios (múltiple choice y verdadero/falso) basados en el material teórico para evaluar tus conocimientos.
-- **📚 Apuntes y Resúmenes**: Acceso directo para visualizar online o descargar en PDF el material teórico fundamental de la materia (Teoría, Resumen del 1er Parcial, etc.).
-- **🏆 Leaderboard**: Tabla de clasificación para motivarte a mantener rachas de estudio y superarte continuamente.
+## 📖 Materias y Guías Disponibles
+
+| Materia | Sigla | Guías disponibles |
+| :--- | :---: | :--- |
+| **Control de Gestión** | `CDG` | • **1er Parcial** *(S.G.)* — Presupuestos, Ajuste por Inflación, Leasing y más.<br>• **2do Parcial** *(S.G.)* — Banco Maestro de Teoría (Unidades A a X, 285 preguntas con esquemas y gráficos).<br>• **2do Parcial — Teoría y Práctica** *(L.C.)* — Ciclos y NOF, balance corto, ratios, WACC y EVA, CMV, costeo estándar, pronósticos y análisis marginal (V/F y 23 ejercicios resueltos).<br>• **Las 5 Masas Patrimoniales** *(M.A.)* — 2º parcial (cátedra Pelaccini): balance consolidado interactivo, NOF, FM, ST, ratios, 75 fórmulas, teoría de 14 unidades y 66 preguntas. |
+| **Comercio Exterior** | `CE` | • **1er Parcial** *(S.G.)* — INCOTERMS, territorio aduanero, logística y más.<br>• **2do Parcial** *(S.G.)* — Exportación, contratos, medios de pago, costos FOB y más. |
+| **Mantenimiento** | `Mant.` | • **1er Parcial** *(S.G.)* — Teoría general de Mantenimiento.<br>• **2do Parcial** *(S.G.)* — Predictivo, Servicios y Tercerización (U4, U5 y U6), parciales reales, simulador y flashcards.<br>• **Recuperatorio** *(S.G.)* — Reconstrucción del examen real 2026 (Temas 1 a 4).<br>• **Recuperatorio 2do Parcial** *(S.G.)* — Basada en examen real 2026: RCM, Selección Múltiple, GEP, Ultrasonido y técnicas que rotan. |
+| **Manejo de Materiales y Distribución en Planta** | `Man. Mat.` | • **Guía Maestra** *(S.G.)* — Guía exhaustiva de parciales ordenada por frecuencia.<br>• **1er Parcial** *(S.G.)* — Manejo de Materiales y equipos.<br>• **2do Parcial — Banco Consolidado** *(M.A.)* — 356 preguntas ordenadas por probabilidad (U3 a U12), 28 diagramas SVG, modo examen y números clave.<br>• **2do Parcial — Guía Maestra** *(S.G.)* — Último parcial Nov 2026, práctica TP4 paso a paso, fórmulas, teoría, 208 preguntas y 76 diagramas técnicos.<br>• **2do Parcial — Simulacros de Examen** *(M.A.)* — 7 exámenes reales de práctica con corrección automática y puntaje. |
+| **Análisis Numérico y Cálculo Avanzado** | `AN` | • **Guía Final** *(S.G.)* — Contenidos de Análisis Numérico para el final. |
+| **Procesos Industriales** | `PI` | • **2do Parcial** *(L.C.)* — Mecanizado, tratamientos superficiales, utilajes y plásticos.<br>• **Guía para el Final** *(S.G.)* — Práctica + Oral (Final 2026): 16 temas con fórmulas y calculadoras, teoría de 8 unidades, 32 orales, 125 preguntas a desarrollar y entrenador V/F (143 ítems).<br>• *1er Parcial — Próximamente.* |
+| **Instalaciones Industriales** | `II` | • **2do Parcial** *(B.R.)* — Instalaciones eléctricas, Motores (U3), Luminotecnia (U2), Combustibles (U6) y Refrigeración (U8). 79 preguntas con teoría, gráficos, práctica y simulacros.<br>• *1er Parcial — Próximamente.* |
+| **Mecánica de los Fluidos** | `MdF` | • **1er Parcial** *(L.C.)* — Viscosidad, manometría, fuerzas sobre superficies planas y curvas, flotación, estabilidad y equilibrio relativo. 50 ejercicios resueltos paso a paso y 11 preguntas teóricas. |
 
 ## 🛠️ Tecnologías Utilizadas
 
-Este proyecto fue construido utilizando un stack web moderno y rápido:
-
 - **React 19**
-- **Vite**
-- **CSS (Vanilla)**: Diseño personalizado con glassmorphism, variables modernas, y animaciones sutiles (`animate-fade-in`, `hover` effects).
-- **Lucide React**: Para iconos hermosos y consistentes.
-- **Canvas Confetti**: Efectos de celebración al completar cuestionarios con éxito.
+- **Vite 8** (configurado con `base: './'` para despliegue estático en subdirectorios)
+- **CSS Vanilla** (sistema de tokens, modo oscuro y glassmorphism)
+- **Lucide React** (iconografía)
+- **ESLint 10** (linting)
 
 ## 🚀 Instalación y Uso Local
 
-Para correr el proyecto en tu máquina local, sigue estos pasos:
-
-1. **Navegar a la carpeta de la aplicación**:
-   Asegúrate de estar dentro de la carpeta `cdg-app` (donde reside el proyecto frontend):
+1. **Clonar el repositorio y entrar a la app**:
    ```bash
-   cd cdg-app
+   git clone https://github.com/santiigreco/aprobamos-cdg.git
+   cd aprobamos-cdg/cdg-app
    ```
 
 2. **Instalar las dependencias**:
@@ -41,20 +49,52 @@ Para correr el proyecto en tu máquina local, sigue estos pasos:
    npm run dev
    ```
 
-4. **Abrir en el navegador**:
-   El servidor normalmente se iniciará en `http://localhost:5173`. ¡Abre ese enlace y comienza a estudiar!
- 
+4. **Otros scripts disponibles**:
+   ```bash
+   npm run build    # Genera el build de producción en cdg-app/dist/
+   npm run preview  # Previsualiza el build de producción localmente
+   npm run lint     # Ejecuta ESLint sobre el proyecto
+   ```
+
 ## 📁 Estructura del Proyecto
 
-- `cdg-app/src/components/`: Contiene todas las vistas principales (`Dashboard`, `Notes`, `Practice`, `Leaderboard`).
-- `cdg-app/src/data/`: Almacena la base de datos de preguntas (`questions.json`) utilizadas en la sección de práctica.
-- `cdg-app/public/apuntes/`: Carpeta pública donde se alojan los PDFs originales de la materia.
-- `cdg-app/src/App.css` e `index.css`: Sistema central de estilos globales, tokens de colores (Dark Mode compatible) y utilidades.
+```text
+aprobamos-cdg/
+├── README.md
+└── cdg-app/
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    ├── public/
+    │   ├── *.html                # Guías interactivas standalone
+    │   ├── img/, img_2p/, ...    # Imágenes y recursos estáticos de las guías
+    │   ├── favicon.svg
+    │   └── logo-utn-frba.png
+    └── src/
+        ├── App.jsx               # Enrutador hash (#/, #/:subject, #/:subject/:guide) y layout
+        ├── index.css             # Tokens CSS globales y estilos base
+        ├── App.css
+        ├── components/
+        │   ├── Dashboard.jsx     # Pantalla inicial de materias y reconocimiento a autores
+        │   ├── SubjectHub.jsx    # Selector de guías dentro de una materia
+        │   ├── HtmlGuide.jsx     # Visor en pantalla completa de cada guía HTML
+        │   └── AuthorBadge.jsx   # Badges de autoría
+        └── data/
+            └── subjects.js       # Configuración central de materias y guías
+```
 
-## 👨‍💻 Autor
+## ➕ Cómo Agregar una Materia o Guía
 
-- **Santiago** - Creador y desarrollador.
-- GitHub: [santiigreco](https://github.com/santiigreco)
+1. Guardá el archivo HTML de la guía en `cdg-app/public/` (y sus imágenes o recursos en una subcarpeta dentro de `cdg-app/public/`).
+2. Registrá la nueva guía (o materia) en [`cdg-app/src/data/subjects.js`](cdg-app/src/data/subjects.js) indicando `id`, `title`, `author`, `description` y `htmlFile` (por ejemplo `'./mi-guia.html'`).
+3. Si agregás una materia con un nuevo ícono de `lucide-react`, asegurate de incluirlo en `ICON_MAP` dentro de `Dashboard.jsx` y `SubjectHub.jsx`.
+
+## 👨‍💻 Autores y Contribuciones
+
+- **Santiago Greco (`S.G.`)** — Creador, desarrollador y autor de guías · GitHub: [@santiigreco](https://github.com/santiigreco)
+- **M.A.** — Guías y simulacros de *Control de Gestión* y *Manejo de Materiales*
+- **L.C.** — Guías de *Control de Gestión*, *Procesos Industriales* y *Mecánica de los Fluidos*
+- **B.R.** — Guía de *Instalaciones Industriales*
 
 ---
-*Hecho con ❤️ para aprobar Control de Gestión de una vez por todas.*
+*Hecho con ❤️ para aprobar las materias de la UTN.*
