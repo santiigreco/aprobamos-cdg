@@ -179,6 +179,141 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 12px;border-top:1px solid
 :root[data-embedded="1"] aside .brand{padding-top:66px}
 :root[data-embedded="1"] .topbar{padding-top:64px}
 @media(max-width:900px){:root[data-embedded="1"]{scroll-padding-top:122px}}
+
+/* ============================================================
+   SÚPER ESQUEMA TEMÁTICO (VOICE Design System)
+   ============================================================ */
+.esq-side-wrap{padding:10px 12px;border-bottom:1px solid var(--line)}
+.esq-side-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 12px;border-radius:10px;border:1.5px solid color-mix(in srgb,var(--ES) 45%,var(--line));background:var(--ES2);color:var(--ES);font:700 13.5px Montserrat,"Source Sans 3",sans-serif;cursor:pointer;transition:transform .15s,background .15s}
+.esq-side-btn:hover{background:var(--ES);color:#fff;border-color:var(--ES)}
+.esq-top-btn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid color-mix(in srgb,var(--ES) 45%,var(--line));background:var(--ES2);color:var(--ES);border-radius:9px;padding:6px 10px;min-height:36px;font:700 13px Montserrat,"Source Sans 3",sans-serif;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.esq-pill-cta{border-color:var(--ES)!important;background:var(--ES2)!important;color:var(--ES)!important;font-weight:700!important}
+.esq-pill-cta:hover{background:var(--ES)!important;color:#fff!important}
+
+#esqBackdrop{display:none;position:fixed;inset:0;z-index:75;background:rgb(12 17 23/.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#esqBackdrop.on{display:block}
+
+#super-esquema{border-top:5px solid var(--ES);position:relative;scroll-margin-top:24px}
+#super-esquema.is-overlay{position:fixed;top:20px;left:calc(var(--side) + 20px);right:20px;width:auto;max-width:1120px;margin:0 auto;height:calc(100vh - 40px);height:calc(100dvh - 40px);z-index:80;overflow-y:auto;box-shadow:0 24px 64px rgb(0 0 0/.45)}
+
+.esq-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.esq-head h2{font-size:clamp(20px,2.3vw,25px);font-weight:800;display:flex;align-items:center;gap:8px}
+.esq-sub{color:var(--mute);font-size:14.5px;margin:4px 0 0;max-width:74ch}
+.esq-head-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.esq-chip{font:700 12.5px Montserrat,"Source Sans 3",sans-serif;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.esq-chip-info{background:var(--ES2);color:var(--ES)}
+.esq-chip-prog{background:var(--PN2);color:var(--PN)}
+
+.esq-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+.esq-search-wrap{position:relative;flex:1 1 240px;min-width:0}
+.esq-search-wrap input{width:100%;font:inherit;font-size:14.5px;padding:8px 32px 8px 34px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.esq-search-wrap input:focus{border-color:var(--ES);outline:none;box-shadow:0 0 0 3px var(--ES2)}
+.esq-search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none;font-size:14px}
+.esq-search-x{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);font-size:18px;line-height:1;cursor:pointer;padding:2px 5px}
+.esq-search-x.on{display:block}
+.esq-filters,.esq-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.esq-fbtn,.esq-abtn{font:600 13px "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;min-height:32px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.esq-abtn{border-radius:9px}
+.esq-fbtn:hover,.esq-abtn:hover{background:var(--soft);border-color:var(--VI)}
+.esq-fbtn.on{background:var(--VI);border-color:var(--VI);color:#fff}
+.esq-close-btn{display:none;border-color:color-mix(in srgb,var(--PC) 55%,var(--line));background:var(--PC2);color:var(--PC);font-weight:700}
+#super-esquema.is-overlay .esq-close-btn{display:inline-flex;align-items:center;gap:4px}
+#super-esquema.is-overlay .esq-open-btn{display:none}
+
+.esq-status{display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;margin-bottom:12px;border-radius:10px;background:var(--VI2);font-size:13.5px}
+.esq-status.on{display:flex}
+
+.esq-tree{display:flex;flex-direction:column;gap:10px}
+.esq-unit{border:1px solid var(--line);border-left:5px solid var(--uc,var(--VI));border-radius:14px;background:var(--card);overflow:hidden}
+.esq-u-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;transition:background .15s}
+.esq-u-row:hover{background:var(--soft)}
+.esq-u-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.esq-caret{width:22px;height:22px;border-radius:6px;background:var(--soft);border:1px solid var(--line);display:inline-grid;place-items:center;font-size:10px;color:var(--mute);flex:none;transition:transform .18s,background .18s,color .18s}
+.is-open>.esq-u-row .esq-caret,.is-open>.esq-t-row .esq-caret,.is-open>.esq-q-row .esq-caret{transform:rotate(90deg);background:var(--VI);border-color:var(--VI);color:#fff}
+.esq-ucode{font:800 12px Montserrat,sans-serif;padding:3px 9px;border-radius:7px;background:var(--uc,var(--VI));color:#fff;flex:none}
+.esq-utitles{min-width:0;flex:1}
+.esq-utitle{font:700 15.5px Montserrat,"Source Sans 3",sans-serif;line-height:1.25}
+.esq-usub{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.esq-u-r,.esq-t-r,.esq-q-r{display:flex;align-items:center;gap:6px;flex:none}
+.esq-cnt{font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.esq-uprog{display:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--PN2);color:var(--PN);white-space:nowrap}
+.esq-uprog.on{display:inline-flex}
+.esq-go{font:700 12.5px "Source Sans 3",sans-serif;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--AC);cursor:pointer;white-space:nowrap}
+.esq-go:hover{background:var(--AC2);border-color:var(--AC)}
+
+.esq-topics-wrap{display:none;padding:8px 14px 14px 20px;border-top:1px solid var(--line);background:var(--soft)}
+.esq-unit.is-open>.esq-topics-wrap{display:block}
+.esq-topics{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.esq-topic{position:relative;background:var(--card);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.esq-topic::before{content:"";position:absolute;left:-16px;top:18px;width:14px;height:2px;background:var(--line)}
+.esq-t-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;cursor:pointer;user-select:none;transition:background .15s}
+.esq-t-row:hover{background:var(--soft)}
+.esq-t-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.esq-ttitle{font-weight:700;font-size:14.5px;line-height:1.3}
+.esq-tbadge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--AC2);color:var(--AC);white-space:nowrap}
+
+.esq-t-body{display:none;padding:10px 12px 12px 16px;border-top:1px solid var(--line);background:var(--soft)}
+.esq-topic.is-open>.esq-t-body{display:block}
+.esq-extras{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:9px}
+.esq-th-btn{font:700 12.5px "Source Sans 3",sans-serif;padding:4px 10px;border-radius:7px;border:1px solid color-mix(in srgb,var(--VI) 45%,var(--line));background:var(--VI2);color:var(--VI);cursor:pointer}
+.esq-th-btn.on{background:var(--VI);color:#fff;border-color:var(--VI)}
+.esq-diag-btn{font:600 12.5px "Source Sans 3",sans-serif;padding:4px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ES) 40%,var(--line));background:var(--ES2);color:var(--ES);cursor:pointer;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.esq-th-panel{display:none;margin-bottom:10px;padding:10px 12px;border-radius:9px;background:var(--card);border:1px solid color-mix(in srgb,var(--VI) 30%,var(--line));font-size:14px;line-height:1.55}
+.esq-th-panel.on{display:block}
+.esq-th-panel p{margin:5px 0}
+
+.esq-qs{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.esq-q{background:var(--card);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.esq-q.is-open{border-color:color-mix(in srgb,var(--VI) 50%,var(--line))}
+.esq-q.is-done{border-left:3.5px solid var(--PN)}
+.esq-q-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;cursor:pointer;user-select:none;transition:background .15s}
+.esq-q-row:hover{background:var(--soft)}
+.esq-q-l{display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.esq-qnum{font:800 11.5px Montserrat,ui-monospace,monospace;padding:2px 7px;border-radius:6px;background:var(--VI2);color:var(--VI);flex:none;margin-top:2px}
+.esq-qtxt{min-width:0;flex:1}
+.esq-qtitle{font-weight:700;font-size:14px;line-height:1.35}
+.esq-qmeta{font-size:12px;color:var(--PC);margin-top:2px}
+.esq-chk{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);background:var(--soft);color:var(--mute);font-weight:800;font-size:13px;cursor:pointer;display:inline-grid;place-items:center}
+.esq-chk:hover{border-color:var(--PN);color:var(--PN)}
+.esq-q.is-done .esq-chk{background:var(--PN);border-color:var(--PN);color:#fff}
+
+.esq-q-ans{display:none;border-top:1px solid var(--line);background:var(--card);max-width:100%;overflow-x:hidden}
+.esq-q.is-open>.esq-q-ans{display:block}
+.esq-q-ans .qbody{padding:10px 14px 14px;border-top:none;margin:0;font-size:14.5px;overflow-wrap:anywhere}
+.esq-q-ans .qbody img{max-width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+.esq-q-ans .scroll{max-width:100%;overflow-x:auto}
+.esq-q-ans .eq,.esq-q-ans mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px}
+@keyframes esqFlash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ES) 75%,transparent)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:none}}
+.esq-flash{animation:esqFlash 1.5s ease-out;outline:2px solid var(--ES)}
+
+@media(max-width:900px){
+  .topbar{gap:8px;padding:8px 10px}
+  .topbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+  #super-esquema.is-overlay{top:8px;left:8px;right:8px;width:auto;height:calc(100vh - 16px);height:calc(100dvh - 16px);padding:14px 12px 22px}
+  :root[data-embedded="1"] #super-esquema.is-overlay{top:62px;height:calc(100vh - 70px);height:calc(100dvh - 70px)}
+}
+@media(max-width:680px){
+  .esq-head{gap:8px;padding-bottom:10px;margin-bottom:10px}
+  .esq-head h2{font-size:18px}
+  .esq-sub{display:none}
+  .esq-head-r{width:100%;justify-content:space-between}
+  .esq-toolbar{padding:9px;gap:7px;margin-bottom:10px}
+  .esq-search-wrap{flex:1 1 100%}
+  .esq-filters,.esq-actions{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .esq-filters::-webkit-scrollbar,.esq-actions::-webkit-scrollbar{display:none}
+  .esq-u-row,.esq-t-row,.esq-q-row{flex-wrap:wrap;padding:9px 10px}
+  .esq-usub{display:none}
+  .esq-u-r,.esq-t-r,.esq-q-r{width:100%;justify-content:flex-end}
+  .esq-topics-wrap{padding:8px 8px 10px 10px}
+  .esq-topics{padding-left:10px}
+  .esq-t-body{padding:8px 8px 10px 10px}
+  .esq-qs{padding-left:8px}
+  .esq-diag-btn{max-width:100%}
+  .esq-chk{width:32px;height:32px}
+  .esq-q-ans .qbody{padding:10px 11px 12px}
+}
 </style>
 </head>
 <body>
@@ -186,6 +321,7 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 12px;border-top:1px solid
 <header class="topbar">
   <button type="button" id="menu" aria-label="Abrir índice" aria-expanded="false">☰ Índice</button>
   <span>Manejo de Materiales · 2º Parcial</span>
+  <button type="button" class="esq-top-btn" onclick="openEsquemaOverlay()" aria-label="Abrir Súper Esquema">🌳 Esquema</button>
   <button type="button" class="theme" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
 </header>
 
@@ -194,6 +330,9 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 12px;border-top:1px solid
     <b>MM</b>
     <span>Manejo de Materiales · Grimolizzi</span>
     <button type="button" class="theme" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="esq-side-wrap">
+    <button type="button" class="esq-side-btn" onclick="openEsquemaOverlay()">🌳 Súper Esquema Interactivo</button>
   </div>
   <nav id="toc">
     <div class="ng">
@@ -210,6 +349,7 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 12px;border-top:1px solid
     <div class="ng">
       <p style="--c:var(--VI)">Parte 3 · Herramientas</p>
       <a href="#buscador"><i style="background:var(--ES)">🔍</i>Buscador global</a>
+      <a href="#super-esquema"><i style="background:var(--ES)">🌳</i>Súper Esquema Temático</a>
       <a href="#formulas"><i style="background:var(--VI)">ƒ(x)</i>Fórmulas clave 2º parcial</a>
     </div>
     <div class="ng">
@@ -749,10 +889,49 @@ footer{color:var(--mute);font-size:14px;padding:24px 0 12px;border-top:1px solid
   <p class="lead">Filtrá al instante entre las <b>219 preguntas</b> por palabra clave, norma o fórmula (por ejemplo: <i>mesh</i>, <i>trilateral</i>, <i>shuttle</i>, <i>pasos</i>, <i>techo flotante</i>, <i>schedule</i>, <i>cavitación</i>, <i>manifiesto</i>, <i>contaminación</i>, <i>generativa</i>).</p>
   <div class="tools">
     <input id="globalSearch" type="search" placeholder="Buscar tema, pregunta, norma o fórmula…" aria-label="Buscar en toda la guía">
+    <button type="button" class="pill esq-pill-cta" onclick="openEsquemaOverlay()">🌳 Súper Esquema</button>
     <button type="button" class="pill" id="expandAllBtn">Expandir todas</button>
     <button type="button" class="pill" id="collapseAllBtn">Contraer todas</button>
     <span class="small" id="searchCount">219 preguntas visibles</span>
   </div>
+</section>
+
+<div id="esqBackdrop" onclick="closeEsquemaOverlay()"></div>
+<div id="esqSpacer" style="display:none"></div>
+<section id="super-esquema" class="blk" aria-label="Súper Esquema Temático">
+  <div class="esq-head">
+    <div>
+      <h2><span>🌳</span> Súper Esquema Temático</h2>
+      <p class="esq-sub">Árbol interactivo completo de la guía: abrí cada <b>Unidad / Bloque</b> → desplegá cada <b>Tema</b> → consultá su síntesis teórica, esquemas y todas las <b>Preguntas y Respuestas</b> adentro.</p>
+    </div>
+    <div class="esq-head-r">
+      <span class="esq-chip esq-chip-info" id="esqStatsChip">9 Bloques · 51 Temas · 226 Preguntas</span>
+      <span class="esq-chip esq-chip-prog" id="esqProgChip">✓ 0 / 226 repasadas</span>
+      <button type="button" class="esq-abtn esq-open-btn" onclick="openEsquemaOverlay()" title="Abrir en vista flotante">⛶ Vista flotante</button>
+      <button type="button" class="esq-abtn esq-close-btn" onclick="closeEsquemaOverlay()" title="Cerrar (Esc)">✕ Cerrar</button>
+    </div>
+  </div>
+
+  <div class="esq-toolbar">
+    <div class="esq-search-wrap">
+      <span class="esq-search-ico">🔍</span>
+      <input type="search" id="esqSearch" placeholder="Filtrar unidades, temas o preguntas (ej: trilateral, tp4, bitrén, schedule)..." oninput="filterEsquema()">
+      <button type="button" class="esq-search-x" id="esqSearchX" onclick="clearEsquemaSearch()" aria-label="Limpiar filtro">&times;</button>
+    </div>
+    <div class="esq-filters">
+      <button type="button" class="esq-fbtn on" data-esq-filter="all" onclick="setEsquemaFilter('all', this)">Todos</button>
+      <button type="button" class="esq-fbtn" data-esq-filter="final" onclick="setEsquemaFilter('final', this)">🔥 Final / Parcial</button>
+      <button type="button" class="esq-fbtn" data-esq-filter="pending" onclick="setEsquemaFilter('pending', this)">○ Sin repasar</button>
+    </div>
+    <div class="esq-actions">
+      <button type="button" class="esq-abtn" onclick="esqExpandUnits()">📂 Abrir Unidades</button>
+      <button type="button" class="esq-abtn" onclick="esqExpandAll()">🌳 Abrir Temas y Preguntas</button>
+      <button type="button" class="esq-abtn" onclick="esqCollapseAll()">📁 Colapsar</button>
+    </div>
+  </div>
+
+  <div class="esq-status" id="esqStatus"></div>
+  <div class="esq-tree" id="esqTree"></div>
 </section>
 
 <section id="formulas" class="blk">
@@ -5854,10 +6033,17 @@ const setNav=o=>{body.classList.toggle('nav',o);menu.setAttribute('aria-expanded
 menu.addEventListener('click',()=>setNav(!body.classList.contains('nav')));
 document.getElementById('scrim').addEventListener('click',()=>setNav(false));
 document.getElementById('toc').addEventListener('click',e=>{
-  const a=e.target.closest('a');if(!a)return;setNav(false);
+  const a=e.target.closest('a');if(!a)return;setNav(false);closeEsquemaOverlay();
   const t=document.querySelector(a.getAttribute('href'));if(t&&t.tagName==='DETAILS')t.open=true;
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){setNav(false);closeLB()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    setNav(false);
+    const lb=document.getElementById('lb');
+    if(lb&&lb.classList.contains('on'))closeLB();
+    else closeEsquemaOverlay();
+  }
+});
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-qa]');if(!b)return;
   b.closest('.qa').querySelectorAll('details.q').forEach(d=>d.open=b.dataset.qa==='open');
@@ -5916,6 +6102,560 @@ function openLB(src,cap){
 function closeLB(){
   document.getElementById('lb').classList.remove('on');
 }
+
+// ============================================================
+// SÚPER ESQUEMA TEMÁTICO (Bloques / Unidades -> Temas -> Preguntas)
+// ============================================================
+const ESQ_STORAGE_KEY = 'manmat_2p_esquema_studied_v2';
+let esqData = [];
+let esqFilterMode = 'all';
+let esqStudiedSet = new Set();
+const esqNodeIndex = new Map();
+
+try {
+  const saved = JSON.parse(localStorage.getItem(ESQ_STORAGE_KEY) || '[]');
+  if (Array.isArray(saved)) esqStudiedSet = new Set(saved);
+} catch (_) {}
+
+function saveEsqStudied() {
+  try {
+    localStorage.setItem(ESQ_STORAGE_KEY, JSON.stringify(Array.from(esqStudiedSet)));
+  } catch (_) {}
+}
+
+function normalizeEsqText(str) {
+  return (str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeEsqHtml(str) {
+  return (str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function highlightEsqText(text, query) {
+  if (!query || !text || text.includes('$')) return escapeEsqHtml(text);
+  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return escapeEsqHtml(text);
+  return (
+    escapeEsqHtml(text.slice(0, idx)) +
+    '<mark class="esq-hl">' +
+    escapeEsqHtml(text.slice(idx, idx + query.length)) +
+    '</mark>' +
+    escapeEsqHtml(text.slice(idx + query.length))
+  );
+}
+
+function typesetEsqNode(el) {
+  if (!el || !window.MathJax || !MathJax.typesetPromise) return;
+  MathJax.typesetPromise([el]).catch(() => {});
+}
+
+function extractFaqTitle(faqEl) {
+  const titleNode = faqEl.querySelector('summary > div > div:first-child') || faqEl.querySelector('summary');
+  return (titleNode ? titleNode.textContent : '')
+    .replace(/\s*▼\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function collectQuestionsFrom(container, unitId, counterObj) {
+  return Array.from(container.querySelectorAll('details.q')).map(faq => {
+    counterObj.n += 1;
+    if (!faq.id) faq.id = `${unitId}-q-${counterObj.n}`;
+    const qId = faq.id;
+    const qTitle = extractFaqTitle(faq);
+    const metaTags = Array.from(faq.querySelectorAll('summary .qmeta .qtag'))
+      .map(t => t.textContent.replace(/\s+/g, ' ').trim())
+      .filter(Boolean);
+    const isFinal = metaTags.some(m => /final|parcial/i.test(m));
+    const bodyText = (faq.querySelector('.qbody')?.textContent || '').replace(/\s+/g, ' ').trim();
+    const numLabel = `P${counterObj.n}`;
+
+    const qObj = {
+      id: qId,
+      num: numLabel,
+      title: qTitle,
+      meta: metaTags.join(' · '),
+      isFinal,
+      faqEl: faq,
+      searchBlob: normalizeEsqText(`${numLabel} ${qTitle} ${metaTags.join(' ')} ${bodyText}`)
+    };
+    esqNodeIndex.set(qId, qObj);
+    return qObj;
+  });
+}
+
+function collectTopicTheoryHtml(topicEl) {
+  const parts = [];
+  for (const child of topicEl.children) {
+    if (child.classList.contains('charts-grid') || child.classList.contains('qa') || child.tagName === 'H3') {
+      continue;
+    }
+    parts.push(child.outerHTML);
+  }
+  return parts.join('');
+}
+
+function collectEsquemaData() {
+  esqNodeIndex.clear();
+  const blocks = [];
+  const qCounter = { n: 0 };
+
+  // 1. Parcial Noviembre 2026
+  const novSec = document.getElementById('nov2026');
+  if (novSec) {
+    const novQs = collectQuestionsFrom(novSec, 'nov2026', qCounter);
+    if (novQs.length) {
+      const novCall = novSec.querySelector('.call.nov')?.outerHTML || '';
+      blocks.push({
+        id: 'nov2026',
+        code: 'NOV 26',
+        color: '#e5484d',
+        title: 'Último 2º Parcial · Noviembre 2026 (30/11/2026)',
+        desc: '11 preguntas recién tomadas en el parcial de Grimolizzi',
+        totalQ: novQs.length,
+        topics: [{
+          id: 'nov2026',
+          title: '📌 Preguntas tomadas en Noviembre 2026',
+          theoryHtml: novCall,
+          diagrams: [],
+          questions: novQs,
+          searchBlob: normalizeEsqText('Último Parcial Noviembre 2026 30/11/2026')
+        }],
+        searchBlob: normalizeEsqText('NOV 26 Último Parcial Noviembre 2026')
+      });
+    }
+  }
+
+  // 2. Práctica TP4
+  const tp4Sec = document.getElementById('practica-tp4');
+  if (tp4Sec) {
+    const tp4Pasos = document.getElementById('tp4-pasos') || tp4Sec;
+    const tp4Qs = collectQuestionsFrom(tp4Pasos, 'tp4', qCounter);
+    if (tp4Qs.length) {
+      const tp4Cond = tp4Sec.querySelector('.call.ojo')?.outerHTML || '';
+      const tp4Formulas = document.getElementById('tp4-formulas')?.innerHTML || '';
+      blocks.push({
+        id: 'practica-tp4',
+        code: 'TP4',
+        color: '#f07021',
+        title: 'Práctica TP4 · Transportador Aéreo (Sistema Power)',
+        desc: 'Cálculo y verificación paso a paso: Load Bar, Carga Normal, FTH, FTV, FTT y Sobrecarga',
+        totalQ: tp4Qs.length,
+        topics: [{
+          id: 'tp4-pasos',
+          title: '📌 Resolución Paso a Paso (Pasos 1 a 6 + Sobrecarga)',
+          theoryHtml: tp4Cond + tp4Formulas,
+          diagrams: [],
+          questions: tp4Qs,
+          searchBlob: normalizeEsqText('TP4 Transportador Aereo Cadena Power Load Bar Sobrecarga')
+        }],
+        searchBlob: normalizeEsqText('TP4 Practica Transportador Aereo Sistema Power')
+      });
+    }
+  }
+
+  // 3. Unidades U3..U7.5
+  document.querySelectorAll('section.unit').forEach(sec => {
+    const unitId = sec.id;
+    const code = (sec.querySelector('.un')?.textContent || unitId).trim();
+    const color = sec.style.getPropertyValue('--uc').trim() || '#6a4ce2';
+    const title = (sec.querySelector('.uh h2')?.textContent || unitId).replace(/\s+/g, ' ').trim();
+    const desc = (sec.querySelector(':scope > p.lead')?.textContent || '').replace(/\s+/g, ' ').trim();
+
+    const topics = [];
+    sec.querySelectorAll('.ub > .topic-sep').forEach((topicEl, tIdx) => {
+      const tQs = collectQuestionsFrom(topicEl, unitId, qCounter);
+      if (tQs.length === 0) return;
+
+      if (!topicEl.id) topicEl.id = `${unitId}-t${tIdx + 1}`;
+      const topicTitle = (topicEl.querySelector(':scope > h3')?.textContent || `Tema ${tIdx + 1}`).replace(/\s+/g, ' ').trim();
+      const theoryHtml = collectTopicTheoryHtml(topicEl);
+      const diagrams = Array.from(topicEl.querySelectorAll('.charts-grid figure.chart')).map(fig => ({
+        src: fig.querySelector('img')?.getAttribute('src') || '',
+        caption: (fig.querySelector('figcaption')?.textContent || 'Esquema técnico').replace(/\s+/g, ' ').trim()
+      })).filter(d => d.src);
+
+      topics.push({
+        id: topicEl.id,
+        title: topicTitle,
+        theoryHtml,
+        diagrams,
+        questions: tQs,
+        searchBlob: normalizeEsqText(topicTitle)
+      });
+    });
+
+    const totalQ = topics.reduce((acc, t) => acc + t.questions.length, 0);
+    if (totalQ > 0) {
+      blocks.push({
+        id: unitId,
+        code,
+        color,
+        title,
+        desc,
+        totalQ,
+        topics,
+        searchBlob: normalizeEsqText(`${code} ${title} ${desc}`)
+      });
+    }
+  });
+
+  return blocks;
+}
+
+function renderEsquemaTree() {
+  const tree = document.getElementById('esqTree');
+  if (!tree) return;
+
+  const rawQuery = (document.getElementById('esqSearch')?.value || '').trim();
+  const normQuery = normalizeEsqText(rawQuery);
+  const clearBtn = document.getElementById('esqSearchX');
+  if (clearBtn) clearBtn.classList.toggle('on', rawQuery.length > 0);
+
+  let matchedBlocks = 0;
+  let matchedTopics = 0;
+  let matchedQuestions = 0;
+  let totalTopics = 0;
+  let totalQuestions = 0;
+
+  const parts = [];
+
+  esqData.forEach(block => {
+    totalTopics += block.topics.length;
+    totalQuestions += block.totalQ;
+
+    const topicParts = [];
+    let blockDone = 0;
+    let blockFilteredQ = 0;
+
+    block.topics.forEach(topic => {
+      const topicMatches = normQuery ? topic.searchBlob.includes(normQuery) : false;
+      const qParts = [];
+
+      topic.questions.forEach(q => {
+        const done = esqStudiedSet.has(q.id);
+        if (done) blockDone++;
+
+        if (esqFilterMode === 'final' && !q.isFinal) return;
+        if (esqFilterMode === 'pending' && done) return;
+
+        const qMatches = !normQuery || topicMatches || q.searchBlob.includes(normQuery);
+        if (!qMatches) return;
+
+        matchedQuestions++;
+        blockFilteredQ++;
+
+        qParts.push(`
+          <li class="esq-q ${done ? 'is-done' : ''}" data-unit-id="${escapeEsqHtml(block.id)}" data-q-id="${escapeEsqHtml(q.id)}">
+            <div class="esq-q-row" onclick="toggleEsqQuestion(this)">
+              <div class="esq-q-l">
+                <span class="esq-caret">▶</span>
+                <span class="esq-qnum">${escapeEsqHtml(q.num)}</span>
+                <div class="esq-qtxt">
+                  <div class="esq-qtitle">${highlightEsqText(q.title, rawQuery)}</div>
+                  ${q.meta ? `<div class="esq-qmeta">${highlightEsqText(q.meta, rawQuery)}</div>` : ''}
+                </div>
+              </div>
+              <div class="esq-q-r" onclick="event.stopPropagation()">
+                <button type="button" class="esq-chk" onclick="toggleEsqStudied('${escapeEsqHtml(q.id)}', this)" title="${done ? 'Desmarcar repasada' : 'Marcar como repasada'}">${done ? '✓' : '○'}</button>
+                <button type="button" class="esq-go" onclick="esqJumpTo('${escapeEsqHtml(q.id)}')" title="Ir a esta pregunta en la guía">Ver ↗</button>
+              </div>
+            </div>
+            <div class="esq-q-ans" data-loaded="0"></div>
+          </li>
+        `);
+      });
+
+      if (qParts.length === 0) return;
+      matchedTopics++;
+
+      const diagButtons = topic.diagrams.map(d =>
+        `<button type="button" class="esq-diag-btn" data-diag-src="${escapeEsqHtml(d.src)}" data-diag-cap="${escapeEsqHtml(d.caption)}" onclick="openEsqDiagram(this)" title="${escapeEsqHtml(d.caption)}">🖼️ ${escapeEsqHtml(d.caption)}</button>`
+      ).join('');
+
+      const openTopicCls = (normQuery || esqFilterMode !== 'all') ? 'is-open' : '';
+
+      topicParts.push(`
+        <li class="esq-topic ${openTopicCls}" data-unit-id="${escapeEsqHtml(block.id)}" data-topic-id="${escapeEsqHtml(topic.id)}">
+          <div class="esq-t-row" onclick="toggleEsqTopic(this)">
+            <div class="esq-t-l">
+              <span class="esq-caret">▶</span>
+              <div class="esq-ttitle">${highlightEsqText(topic.title, rawQuery)}</div>
+            </div>
+            <div class="esq-t-r" onclick="event.stopPropagation()">
+              <span class="esq-tbadge">${qParts.length} ${qParts.length === 1 ? 'preg.' : 'preg.'}</span>
+              ${topic.diagrams.length ? `<span class="esq-tbadge">🖼️ ${topic.diagrams.length}</span>` : ''}
+              <button type="button" class="esq-go" onclick="esqJumpTo('${escapeEsqHtml(topic.id)}')" title="Ir a este tema en la guía">Ir ↗</button>
+            </div>
+          </div>
+          <div class="esq-t-body">
+            ${(topic.theoryHtml || topic.diagrams.length) ? `
+              <div class="esq-extras">
+                ${topic.theoryHtml ? `<button type="button" class="esq-th-btn" onclick="toggleEsqTheory(this)">📖 Ver síntesis teórica</button>` : ''}
+                ${diagButtons}
+              </div>
+              ${topic.theoryHtml ? `<div class="esq-th-panel" data-loaded="0"></div>` : ''}
+            ` : ''}
+            <ul class="esq-qs">${qParts.join('')}</ul>
+          </div>
+        </li>
+      `);
+    });
+
+    if (topicParts.length === 0) return;
+    matchedBlocks++;
+
+    const openBlockCls = (normQuery || esqFilterMode !== 'all') ? 'is-open' : '';
+
+    parts.push(`
+      <div class="esq-unit ${openBlockCls}" style="--uc:${escapeEsqHtml(block.color)}" data-unit-id="${escapeEsqHtml(block.id)}">
+        <div class="esq-u-row" onclick="toggleEsqUnit(this)">
+          <div class="esq-u-l">
+            <span class="esq-caret">▶</span>
+            <span class="esq-ucode">${escapeEsqHtml(block.code)}</span>
+            <div class="esq-utitles">
+              <div class="esq-utitle">${highlightEsqText(block.title, rawQuery)}</div>
+              ${block.desc ? `<div class="esq-usub">${highlightEsqText(block.desc, rawQuery)}</div>` : ''}
+            </div>
+          </div>
+          <div class="esq-u-r" onclick="event.stopPropagation()">
+            <span class="esq-uprog ${blockDone > 0 ? 'on' : ''}" data-unit-prog="${escapeEsqHtml(block.id)}">✓ ${blockDone}/${block.totalQ}</span>
+            <span class="esq-cnt">${topicParts.length} ${topicParts.length === 1 ? 'tema' : 'temas'} · ${blockFilteredQ} preg.</span>
+            <button type="button" class="esq-go" onclick="esqJumpTo('${escapeEsqHtml(block.id)}')" title="Ir al bloque en la guía">Ir ↗</button>
+          </div>
+        </div>
+        <div class="esq-topics-wrap">
+          <ul class="esq-topics">${topicParts.join('')}</ul>
+        </div>
+      </div>
+    `);
+  });
+
+  if (parts.length === 0) {
+    tree.innerHTML = `<div style="text-align:center;padding:28px 16px;color:var(--mute);background:var(--soft);border:1px dashed var(--line);border-radius:12px;">No se encontraron temas ni preguntas con ese criterio. Probá limpiar el filtro.</div>`;
+  } else {
+    tree.innerHTML = parts.join('');
+  }
+
+  const statsChip = document.getElementById('esqStatsChip');
+  if (statsChip) {
+    statsChip.textContent = `${esqData.length} Bloques · ${totalTopics} Temas · ${totalQuestions} Preguntas`;
+  }
+  updateEsqProgress();
+
+  const statusEl = document.getElementById('esqStatus');
+  if (statusEl) {
+    if (normQuery || esqFilterMode !== 'all') {
+      statusEl.innerHTML = `<span>Mostrando <b>${matchedQuestions}</b> preguntas en <b>${matchedTopics}</b> temas (${matchedBlocks} bloques)</span><button type="button" class="esq-abtn" onclick="resetEsquemaFilters()">Limpiar filtros</button>`;
+      statusEl.classList.add('on');
+    } else {
+      statusEl.classList.remove('on');
+    }
+  }
+
+  if (normQuery || esqFilterMode !== 'all') {
+    typesetEsqNode(tree);
+  }
+}
+
+function updateEsqProgress() {
+  const total = esqData.reduce((acc, b) => acc + b.totalQ, 0);
+  const chip = document.getElementById('esqProgChip');
+  if (chip) chip.textContent = `✓ ${esqStudiedSet.size} / ${total} repasadas`;
+
+  esqData.forEach(b => {
+    const el = document.querySelector(`[data-unit-prog="${CSS.escape(b.id)}"]`);
+    if (!el) return;
+    const done = b.topics.reduce((acc, t) => acc + t.questions.filter(q => esqStudiedSet.has(q.id)).length, 0);
+    el.textContent = `✓ ${done}/${b.totalQ}`;
+    el.classList.toggle('on', done > 0);
+  });
+}
+
+function toggleEsqUnit(rowEl) {
+  const unitEl = rowEl.closest('.esq-unit');
+  if (unitEl) unitEl.classList.toggle('is-open');
+}
+
+function toggleEsqTopic(rowEl) {
+  const topicEl = rowEl.closest('.esq-topic');
+  if (!topicEl) return;
+  const open = !topicEl.classList.contains('is-open');
+  topicEl.classList.toggle('is-open', open);
+  if (open) typesetEsqNode(topicEl);
+}
+
+function openEsqDiagram(btn) {
+  const src = btn.getAttribute('data-diag-src');
+  const cap = btn.getAttribute('data-diag-cap') || 'Esquema técnico';
+  if (src) openLB(src, cap);
+}
+
+function toggleEsqTheory(btn) {
+  const topicEl = btn.closest('.esq-topic');
+  if (!topicEl) return;
+  const panel = topicEl.querySelector('.esq-th-panel');
+  if (!panel) return;
+
+  if (panel.dataset.loaded === '0') {
+    const unitId = topicEl.dataset.unitId;
+    const topicId = topicEl.dataset.topicId;
+    const block = esqData.find(b => b.id === unitId);
+    const topic = block?.topics.find(t => t.id === topicId);
+    if (topic && topic.theoryHtml) {
+      panel.innerHTML = topic.theoryHtml;
+      panel.dataset.loaded = '1';
+    }
+  }
+
+  const show = !panel.classList.contains('on');
+  panel.classList.toggle('on', show);
+  btn.classList.toggle('on', show);
+  btn.textContent = show ? '📖 Ocultar síntesis teórica' : '📖 Ver síntesis teórica';
+  if (show) typesetEsqNode(panel);
+}
+
+function toggleEsqQuestion(rowEl) {
+  const qEl = rowEl.closest('.esq-q');
+  if (!qEl) return;
+  const ansEl = qEl.querySelector('.esq-q-ans');
+  if (!ansEl) return;
+
+  if (ansEl.dataset.loaded === '0') {
+    const qObj = esqNodeIndex.get(qEl.dataset.qId);
+    const bodyEl = qObj?.faqEl?.querySelector('.qbody');
+    if (bodyEl) {
+      const clone = bodyEl.cloneNode(true);
+      clone.querySelectorAll('figure.chart').forEach(fig => {
+        const img = fig.querySelector('img');
+        const cap = fig.querySelector('figcaption')?.textContent?.trim() || img?.alt || 'Esquema';
+        if (img) {
+          fig.removeAttribute('onclick');
+          fig.addEventListener('click', () => openLB(img.getAttribute('src'), cap));
+        }
+      });
+      clone.querySelectorAll('img').forEach(img => {
+        if (!img.closest('figure.chart')) {
+          img.addEventListener('click', () => openLB(img.getAttribute('src'), img.getAttribute('alt') || 'Esquema'));
+        }
+      });
+      ansEl.innerHTML = '';
+      ansEl.appendChild(clone);
+      ansEl.dataset.loaded = '1';
+    }
+  }
+
+  const open = !qEl.classList.contains('is-open');
+  qEl.classList.toggle('is-open', open);
+  if (open) typesetEsqNode(ansEl);
+}
+
+function toggleEsqStudied(qId, btn) {
+  const qEl = btn.closest('.esq-q');
+  if (esqStudiedSet.has(qId)) {
+    esqStudiedSet.delete(qId);
+    btn.textContent = '○';
+    btn.title = 'Marcar como repasada';
+    if (qEl) qEl.classList.remove('is-done');
+  } else {
+    esqStudiedSet.add(qId);
+    btn.textContent = '✓';
+    btn.title = 'Desmarcar repasada';
+    if (qEl) qEl.classList.add('is-done');
+  }
+  saveEsqStudied();
+  updateEsqProgress();
+}
+
+function filterEsquema() {
+  renderEsquemaTree();
+}
+
+function clearEsquemaSearch() {
+  const inp = document.getElementById('esqSearch');
+  if (inp) inp.value = '';
+  renderEsquemaTree();
+}
+
+function setEsquemaFilter(mode, btn) {
+  esqFilterMode = mode;
+  document.querySelectorAll('[data-esq-filter]').forEach(b => b.classList.toggle('on', b === btn));
+  renderEsquemaTree();
+}
+
+function resetEsquemaFilters() {
+  const inp = document.getElementById('esqSearch');
+  if (inp) inp.value = '';
+  esqFilterMode = 'all';
+  document.querySelectorAll('[data-esq-filter]').forEach(b => b.classList.toggle('on', b.dataset.esqFilter === 'all'));
+  renderEsquemaTree();
+}
+
+function esqExpandUnits() {
+  document.querySelectorAll('#esqTree .esq-unit').forEach(u => u.classList.add('is-open'));
+}
+
+function esqExpandAll() {
+  document.querySelectorAll('#esqTree .esq-unit').forEach(u => u.classList.add('is-open'));
+  document.querySelectorAll('#esqTree .esq-topic').forEach(t => t.classList.add('is-open'));
+  typesetEsqNode(document.getElementById('esqTree'));
+}
+
+function esqCollapseAll() {
+  document.querySelectorAll('#esqTree .esq-unit, #esqTree .esq-topic, #esqTree .esq-q').forEach(el => el.classList.remove('is-open'));
+}
+
+function openEsquemaOverlay() {
+  const sec = document.getElementById('super-esquema');
+  const spacer = document.getElementById('esqSpacer');
+  const backdrop = document.getElementById('esqBackdrop');
+  if (!sec || sec.classList.contains('is-overlay')) return;
+  document.body.classList.remove('nav');
+  const cs = getComputedStyle(sec);
+  if (spacer) {
+    spacer.style.height = (sec.offsetHeight + parseFloat(cs.marginTop || 0) + parseFloat(cs.marginBottom || 0)) + 'px';
+    spacer.style.display = 'block';
+  }
+  sec.classList.add('is-overlay');
+  if (backdrop) backdrop.classList.add('on');
+  document.body.style.overflow = 'hidden';
+  sec.scrollTop = 0;
+}
+
+function closeEsquemaOverlay() {
+  const sec = document.getElementById('super-esquema');
+  const spacer = document.getElementById('esqSpacer');
+  const backdrop = document.getElementById('esqBackdrop');
+  if (!sec || !sec.classList.contains('is-overlay')) return;
+  sec.classList.remove('is-overlay');
+  if (backdrop) backdrop.classList.remove('on');
+  if (spacer) spacer.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function esqJumpTo(targetId) {
+  closeEsquemaOverlay();
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  if (target.tagName === 'DETAILS') target.open = true;
+  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  target.classList.remove('esq-flash');
+  void target.offsetWidth;
+  target.classList.add('esq-flash');
+  setTimeout(() => target.classList.remove('esq-flash'), 1600);
+}
+
+esqData = collectEsquemaData();
+renderEsquemaTree();
 </script>
 </body>
 </html>
