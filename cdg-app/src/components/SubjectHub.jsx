@@ -1,9 +1,9 @@
 import React from 'react';
-import { BookOpen, Brain, FileText, Globe, Wrench, Package, Cpu, ArrowRight, Zap, Droplets } from 'lucide-react';
+import { BookOpen, Brain, FileText, Globe, Wrench, Package, Cpu, ArrowRight, Zap, Droplets, Cog } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
 
 const ICON_MAP = {
-  BookOpen, Brain, Globe, Wrench, Package, FileText, Cpu, Zap, Droplets
+  BookOpen, Brain, Globe, Wrench, Package, FileText, Cpu, Zap, Droplets, Cog
 };
 
 export default function SubjectHub({ subject }) {

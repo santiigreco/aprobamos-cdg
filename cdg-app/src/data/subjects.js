@@ -253,6 +253,24 @@ export const SUBJECTS = [
       }
     ]
   },
+  {
+    id: 'mecanica-mecanismos',
+    name: 'Mecánica y Mecanismos',
+    shortName: 'MyM',
+    description: 'Guías de estudio interactivo.',
+    color: '#e5484d',
+    accentColor: '#257de0',
+    icon: 'Cog',
+    guides: [
+      {
+        id: '1er-parcial',
+        title: '1er Parcial',
+        author: 'L.C.',
+        description: 'Cinemática y dinámica del punto material, vibraciones mecánicas, correas y engranajes. 28 ejercicios resueltos paso a paso y 20 preguntas teóricas con respuesta modelo, priorizados según 11 parciales de la cátedra, con fotos de los parciales, diagramas de cuerpo libre y 10 simuladores.',
+        htmlFile: './mecanica-mecanismos-1er-parcial.html'
+      }
+    ]
+  },
 ];
 
 /**

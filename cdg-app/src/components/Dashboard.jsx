@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
-import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets } from 'lucide-react';
+import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
 
 const ICON_MAP = {
-  BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets,
+  BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog,
 };
 
 const CARD_PALETTE = [

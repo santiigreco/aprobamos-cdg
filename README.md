@@ -22,6 +22,7 @@ Plataforma web de estudio interactivo para estudiantes de la **UTN FRBA**. Nacid
 | **Procesos Industriales** | `PI` | • **2do Parcial** *(L.C.)* — Mecanizado, tratamientos superficiales, utilajes y plásticos.<br>• **Guía para el Final** *(S.G.)* — Práctica + Oral (Final 2026): 16 temas con fórmulas y calculadoras, teoría de 8 unidades, 32 orales, 125 preguntas a desarrollar y entrenador V/F (143 ítems).<br>• *1er Parcial — Próximamente.* |
 | **Instalaciones Industriales** | `II` | • **2do Parcial** *(B.R.)* — Instalaciones eléctricas, Motores (U3), Luminotecnia (U2), Combustibles (U6) y Refrigeración (U8). 79 preguntas con teoría, gráficos, práctica y simulacros.<br>• *1er Parcial — Próximamente.* |
 | **Mecánica de los Fluidos** | `MdF` | • **1er Parcial** *(L.C.)* — Viscosidad, manometría, fuerzas sobre superficies planas y curvas, flotación, estabilidad y equilibrio relativo. 50 ejercicios resueltos paso a paso y 11 preguntas teóricas. |
+| **Mecánica y Mecanismos** | `MyM` | • **1er Parcial** *(L.C.)* — Cinemática y dinámica del punto material, vibraciones mecánicas, correas y engranajes. 28 ejercicios resueltos paso a paso y 20 preguntas teóricas, priorizados según 11 parciales de la cátedra, con 10 simuladores. |
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -93,7 +94,7 @@ aprobamos-cdg/
 
 - **Santiago Greco (`S.G.`)** — Creador, desarrollador y autor de guías · GitHub: [@santiigreco](https://github.com/santiigreco)
 - **M.A.** — Guías y simulacros de *Control de Gestión* y *Manejo de Materiales*
-- **L.C.** — Guías de *Control de Gestión*, *Procesos Industriales* y *Mecánica de los Fluidos*
+- **L.C.** — Guías de *Control de Gestión*, *Procesos Industriales*, *Mecánica de los Fluidos* y *Mecánica y Mecanismos*
 - **B.R.** — Guía de *Instalaciones Industriales*
 
 ---
