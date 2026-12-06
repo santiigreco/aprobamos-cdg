@@ -1,9 +1,17 @@
 import React, { useMemo } from 'react';
-import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog } from 'lucide-react';
+import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog, Layers } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
 
 const ICON_MAP = {
   BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog,
+};
+
+const LEVEL_LABELS = {
+  5: '5to Nivel',
+  4: '4to Nivel',
+  3: '3er Nivel',
+  2: '2do Nivel',
+  1: '1er Nivel',
 };
 
 const CARD_PALETTE = [
@@ -14,6 +22,32 @@ const CARD_PALETTE = [
   { border: 'rgba(239,68,68,0.35)',   bg: 'rgba(239,68,68,0.06)'   },
   { border: 'rgba(234,179,8,0.35)',   bg: 'rgba(234,179,8,0.06)'   },
 ];
+
+/**
+ * Agrupa las materias existentes por nivel de carrera, ordenadas de mayor a menor (5° → 1°).
+ * Conserva el índice original de cada materia para mantener intacta la paleta de los cuadros.
+ * @param {Array} subjects
+ * @returns {Array<{ level: number, label: string, items: Array<{ subject: object, originalIndex: number }> }>}
+ */
+function groupSubjectsByLevel(subjects) {
+  const byLevel = new Map();
+
+  subjects.forEach((subject, originalIndex) => {
+    const level = typeof subject.level === 'number' ? subject.level : 0;
+    if (!byLevel.has(level)) {
+      byLevel.set(level, []);
+    }
+    byLevel.get(level).push({ subject, originalIndex });
+  });
+
+  return Array.from(byLevel.entries())
+    .sort(([a], [b]) => b - a)
+    .map(([level, items]) => ({
+      level,
+      label: LEVEL_LABELS[level] || (level > 0 ? `${level}° Nivel` : 'Otras Materias'),
+      items,
+    }));
+}
 
 /**
  * Agrega los autores que aportaron guías disponibles junto con sus materias.
@@ -48,6 +82,7 @@ function summarizeAuthors(subjects) {
 
 export default function Dashboard({ subjects }) {
   const authors = useMemo(() => summarizeAuthors(subjects), [subjects]);
+  const levelGroups = useMemo(() => groupSubjectsByLevel(subjects), [subjects]);
 
   return (
     <div className="animate-fade-in">
@@ -56,62 +91,77 @@ export default function Dashboard({ subjects }) {
         <p className="subtitle">Elegí una materia para comenzar tu sesión de estudio.</p>
       </div>
 
-      <div className="pdf-grid" style={{ marginTop: '2.5rem' }}>
-        {subjects.map((subject, index) => {
-          const IconComponent = ICON_MAP[subject.icon] || BookOpen;
-          const palette = CARD_PALETTE[index % CARD_PALETTE.length];
+      {levelGroups.map((group) => (
+        <section key={group.level} className="level-section" aria-label={group.label}>
+          <div className="level-header">
+            <div className="level-pill">
+              <Layers size={15} color="#93c5fd" />
+              <h2 className="level-title">{group.label}</h2>
+            </div>
+            <div className="level-divider" aria-hidden="true" />
+            <span className="level-count">
+              {group.items.length} {group.items.length === 1 ? 'materia' : 'materias'}
+            </span>
+          </div>
 
-          return (
-            <a
-              key={subject.id}
-              href={`#/${subject.id}`}
-              className="glass-panel pdf-card"
-              style={{
-                borderColor: palette.border,
-                background: palette.bg,
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                textDecoration: 'none',
-                color: 'inherit',
-              }}
-            >
-              <div
-                style={{
-                  background: `${subject.color}22`,
-                  padding: '1rem',
-                  borderRadius: '14px',
-                  marginBottom: '0.5rem',
-                }}
-              >
-                <IconComponent size={44} color={subject.color} />
-              </div>
+          <div className="pdf-grid">
+            {group.items.map(({ subject, originalIndex }) => {
+              const IconComponent = ICON_MAP[subject.icon] || BookOpen;
+              const palette = CARD_PALETTE[originalIndex % CARD_PALETTE.length];
 
-              <h2 style={{ fontSize: '1.4rem', margin: '0.25rem 0', color: 'var(--text-primary)' }}>
-                {subject.name}
-              </h2>
+              return (
+                <a
+                  key={subject.id}
+                  href={`#/${subject.id}`}
+                  className="glass-panel pdf-card"
+                  style={{
+                    borderColor: palette.border,
+                    background: palette.bg,
+                    cursor: 'pointer',
+                    transition: 'all 0.3s ease',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                  }}
+                >
+                  <div
+                    style={{
+                      background: `${subject.color}22`,
+                      padding: '1rem',
+                      borderRadius: '14px',
+                      marginBottom: '0.5rem',
+                    }}
+                  >
+                    <IconComponent size={44} color={subject.color} />
+                  </div>
 
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', textAlign: 'center' }}>
-                {subject.description}
-              </p>
+                  <h2 style={{ fontSize: '1.4rem', margin: '0.25rem 0', color: 'var(--text-primary)' }}>
+                    {subject.name}
+                  </h2>
 
-              <div
-                style={{
-                  marginTop: '1rem',
-                  padding: '0.35rem 1rem',
-                  borderRadius: '999px',
-                  background: `${subject.color}33`,
-                  color: subject.color,
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  letterSpacing: '0.04em',
-                }}
-              >
-                {subject.shortName}
-              </div>
-            </a>
-          );
-        })}
-      </div>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', textAlign: 'center' }}>
+                    {subject.description}
+                  </p>
+
+                  <div
+                    style={{
+                      marginTop: '1rem',
+                      padding: '0.35rem 1rem',
+                      borderRadius: '999px',
+                      background: `${subject.color}33`,
+                      color: subject.color,
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      letterSpacing: '0.04em',
+                    }}
+                  >
+                    {subject.shortName}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       {authors.length > 0 && (
         <section

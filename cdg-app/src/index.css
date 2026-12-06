@@ -312,3 +312,62 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(-2px);
   filter: brightness(1.1);
 }
+
+/* Subject Level Sections */
+.level-section {
+  margin-top: 2.75rem;
+}
+
+.level-section:first-of-type {
+  margin-top: 2.25rem;
+}
+
+.level-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.level-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.level-title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #93c5fd, #d8b4fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+}
+
+.level-divider {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    rgba(96, 165, 250, 0.4),
+    rgba(139, 92, 246, 0.18) 55%,
+    rgba(255, 255, 255, 0.04)
+  );
+}
+
+.level-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  white-space: nowrap;
+}
