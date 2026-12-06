@@ -266,7 +266,7 @@ export const SUBJECTS = [
         id: '1er-parcial',
         title: '1er Parcial',
         author: 'L.C.',
-        description: 'Cinemática y dinámica del punto material, vibraciones mecánicas, correas y engranajes. 28 ejercicios resueltos paso a paso y 20 preguntas teóricas con respuesta modelo, priorizados según 11 parciales de la cátedra, con fotos de los parciales, diagramas de cuerpo libre y 10 simuladores.',
+        description: 'Cinemática y dinámica del punto material, vibraciones mecánicas, correas y engranajes, más cuerpo rígido, levas y rodamientos tomados en otros cursos. 29 ejercicios resueltos paso a paso y 23 preguntas teóricas con respuesta modelo, priorizados según 11 parciales relevados y marcados con el profesor que los tomó, con fotos de los parciales, diagramas de cuerpo libre y 10 simuladores.',
         htmlFile: './mecanica-mecanismos-1er-parcial.html'
       }
     ]
