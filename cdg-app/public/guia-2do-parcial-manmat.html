@@ -819,6 +819,33 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         <img src="img_2p/u4_pasos_cadena_aerea.webp" alt="Pasos de la cadena, cadena armada y transporte (U4.3 Filminas 18-20)" loading="lazy">
         <figcaption>Pasos de la cadena, cadena armada y transporte (U4.3 Filminas 18-20) (tocá para ampliar)</figcaption>
       </figure>
+      <figure style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+        <svg viewBox="0 0 600 265" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="50" width="560" height="14" rx="2" fill="currentColor" opacity="0.22"/>
+          <text x="576" y="45" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.65">Riel Doble T (I-Beam)</text>
+          <line x1="70" y1="22" x2="110" y2="22" stroke="#ef4444" stroke-width="2"/>
+          <line x1="70" y1="16" x2="70" y2="68" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="110" y1="16" x2="110" y2="68" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="90" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">Pc (1 eslabón)</text>
+          <g stroke="#ef4444" stroke-width="2.5" fill="none">
+            <rect x="30" y="70" width="40" height="10" rx="5"/><rect x="70" y="70" width="40" height="10" rx="5"/><rect x="110" y="70" width="40" height="10" rx="5"/><rect x="150" y="70" width="40" height="10" rx="5"/><rect x="190" y="70" width="40" height="10" rx="5"/><rect x="230" y="70" width="40" height="10" rx="5"/><rect x="270" y="70" width="40" height="10" rx="5"/><rect x="310" y="70" width="40" height="10" rx="5"/><rect x="350" y="70" width="40" height="10" rx="5"/><rect x="390" y="70" width="40" height="10" rx="5"/><rect x="430" y="70" width="40" height="10" rx="5"/><rect x="470" y="70" width="40" height="10" rx="5"/><rect x="510" y="70" width="40" height="10" rx="5"/>
+          </g>
+          <circle cx="110" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="103" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="110" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 1</text>
+          <circle cx="270" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="263" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="270" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 2 (libre)</text>
+          <circle cx="430" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="423" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="430" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 3</text>
+          <line x1="110" y1="120" x2="270" y2="120" stroke="#2563eb" stroke-width="2"/>
+          <line x1="110" y1="106" x2="110" y2="128" stroke="#2563eb" stroke-width="1.5"/><line x1="270" y1="106" x2="270" y2="128" stroke="#2563eb" stroke-width="1.5"/>
+          <text x="190" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Pca (entre trolleys = n · Pc)</text>
+          <line x1="110" y1="106" x2="110" y2="152" stroke="#10b981" stroke-width="3"/><rect x="64" y="152" width="92" height="58" rx="6" fill="#10b981" opacity="0.88"/><text x="110" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">CARGA 1</text>
+          <line x1="430" y1="106" x2="430" y2="152" stroke="#10b981" stroke-width="3"/><rect x="384" y="152" width="92" height="58" rx="6" fill="#10b981" opacity="0.88"/><text x="430" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">CARGA 2</text>
+          <text x="270" y="176" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">Espacio libre para evitar</text>
+          <text x="270" y="190" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">choques en curvas</text>
+          <line x1="110" y1="232" x2="430" y2="232" stroke="#10b981" stroke-width="2.5"/>
+          <line x1="110" y1="212" x2="110" y2="240" stroke="#10b981" stroke-width="1.5"/><line x1="430" y1="212" x2="430" y2="240" stroke="#10b981" stroke-width="1.5"/>
+          <text x="270" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#059669">Pt = Paso del Transporte / Carga (Pt ≥ Pca, múltiplo de Pca)</text>
+        </svg>
+        <figcaption style="font-size:12px;opacity:0.8;margin-top:8px;text-align:center">Esquema integrado: <strong>Pc</strong> (1 eslabón), <strong>Pca</strong> (entre trolleys) y <strong>Pt</strong> (entre cargas colgadas).</figcaption>
+      </figure>
       </div>
     </details>
   </div>
@@ -1260,7 +1287,55 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item">$a$: Abertura libre de la malla $[ \text{mm} ]$.</li>
 <li class="ul-item">$d$: Diámetro o grosor del alambre $[ \text{mm} ]$.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 190" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cota 1 pulgada = 25,4 mm -->
+  <line x1="60" y1="24" x2="360" y2="24" stroke="#2563eb" stroke-width="2"/>
+  <line x1="60" y1="16" x2="60" y2="54" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="360" y1="16" x2="360" y2="54" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="210" y="16" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2563eb">1 pulgada lineal = 25,4 mm (Ejemplo: Mesh 3 = 3 aberturas)</text>
+
+  <!-- Malla vista frontal: 3 aberturas (a=84px) + 3 alambres (d=16px) = 300px -->
+  <!-- Alambres verticales -->
+  <g fill="#475569">
+    <rect x="60" y="54" width="16" height="92"/>
+    <rect x="160" y="54" width="16" height="92"/>
+    <rect x="260" y="54" width="16" height="92"/>
+    <rect x="360" y="54" width="16" height="92"/>
+  </g>
+  <!-- Alambres horizontales -->
+  <g fill="#64748b" opacity="0.85">
+    <rect x="50" y="54" width="336" height="14"/>
+    <rect x="50" y="132" width="336" height="14"/>
+  </g>
+  <!-- Aberturas libres -->
+  <g fill="#10b981" opacity="0.22">
+    <rect x="76" y="68" width="84" height="64"/>
+    <rect x="176" y="68" width="84" height="64"/>
+    <rect x="276" y="68" width="84" height="64"/>
+  </g>
+  <text x="118" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">a</text>
+  <text x="218" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">a</text>
+  <text x="318" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#059669">a</text>
+
+  <!-- Cotas a y d abajo -->
+  <line x1="76" y1="162" x2="160" y2="162" stroke="#059669" stroke-width="2"/>
+  <text x="118" y="177" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#059669">a (abertura)</text>
+  <line x1="160" y1="162" x2="176" y2="162" stroke="#ef4444" stroke-width="3"/>
+  <text x="195" y="177" text-anchor="start" font-size="10.5" font-weight="bold" fill="#ef4444">d (alambre)</text>
+
+  <!-- Caja regla derecha -->
+  <rect x="398" y="52" width="148" height="98" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="472" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">25,4 = Mesh · (a + d)</text>
+  <text x="472" y="96" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.85">↑ Mayor MESH</text>
+  <text x="472" y="110" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ef4444">↓ Menor grano (más fino)</text>
+  <text x="472" y="132" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">Si dan aberturas/pulg²:</text>
+  <text x="472" y="144" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#059669">Mesh = √(abert./pulg²)</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Esquema MESH: en 1 pulgada lineal (25,4 mm) entran <em>Mesh</em> aberturas (<em>a</em>) + <em>Mesh</em> diámetros de alambre (<em>d</em>).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1596,7 +1671,53 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="3"><strong>Uso de Tambores en Tándem:</strong> Emplear dos tambores motrices motorizados trabajando en serie, logrando un arco de contacto sumado de <strong>$350^\circ$ a $480^\circ$</strong> para grandes potencias mineras.</li>
 <li class="ol-item" value="4"><strong>Aumento de la Tensión Inicial ($T_2$):</strong> Mediante sistemas tensores por gravedad (contrapeso vertical), tornillo o cabrestantes automáticos, asegurando una fuerza normal constante contra el tambor.</li></p>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px">1. Tambor Simple (180°)</div>
+    <svg viewBox="0 0 200 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="36" x2="132" y2="36" stroke="#334155" stroke-width="4"/>
+      <line x1="16" y1="92" x2="132" y2="92" stroke="#334155" stroke-width="4"/>
+      <circle cx="132" cy="64" r="28" fill="#2563eb" opacity="0.22" stroke="#2563eb" stroke-width="3"/>
+      <path d="M 132 36 A 28 28 0 0 1 132 92" fill="none" stroke="#ef4444" stroke-width="5"/>
+      <text x="132" y="68" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">180°</text>
+      <text x="72" y="28" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">Ramal cargado →</text>
+      <text x="72" y="108" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">← Retorno</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#0d9488;margin-bottom:4px">2. Con Polea Desviadora (210°–230°)</div>
+    <svg viewBox="0 0 200 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="36" x2="136" y2="36" stroke="#334155" stroke-width="4"/>
+      <line x1="16" y1="96" x2="86" y2="96" stroke="#334155" stroke-width="4"/>
+      <line x1="94" y1="84" x2="115" y2="82" stroke="#334155" stroke-width="4"/>
+      <circle cx="136" cy="64" r="28" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="3"/>
+      <path d="M 136 36 A 28 28 0 1 1 113 80" fill="none" stroke="#ef4444" stroke-width="5"/>
+      <circle cx="88" cy="86" r="10" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+      <text x="136" y="68" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ef4444">220°</text>
+      <text x="64" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#b45309">Polea inflexión</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#7c3aed;margin-bottom:4px">3. Tambores en Tándem (350°–450°)</div>
+    <svg viewBox="0 0 200 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="30" x2="148" y2="30" stroke="#334155" stroke-width="3.5"/>
+      <circle cx="148" cy="52" r="22" fill="#7c3aed" opacity="0.22" stroke="#7c3aed" stroke-width="2.5"/>
+      <path d="M 148 30 A 22 22 0 1 1 130 65" fill="none" stroke="#ef4444" stroke-width="4.5"/>
+      <circle cx="96" cy="86" r="22" fill="#7c3aed" opacity="0.22" stroke="#7c3aed" stroke-width="2.5"/>
+      <path d="M 114 73 A 22 22 0 1 0 96 108" fill="none" stroke="#ef4444" stroke-width="4.5"/>
+      <line x1="130" y1="65" x2="114" y2="73" stroke="#334155" stroke-width="3.5"/>
+      <line x1="16" y1="108" x2="96" y2="108" stroke="#334155" stroke-width="3.5"/>
+      <text x="148" y="56" text-anchor="middle" font-size="9" font-weight="bold" fill="#7c3aed">M1</text>
+      <text x="96" y="90" text-anchor="middle" font-size="9" font-weight="bold" fill="#7c3aed">M2</text>
+      <text x="52" y="54" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ef4444">350°–450°</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Aumento del ángulo de abrace (θ) en tambor motriz (además del engomado/ranurado y la tensión inicial del contrapeso).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1612,7 +1733,48 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Cara no activa / interna (contacto con tambores):</strong></li>
 <li class="ul-item"><strong>Rascador en "V" (Arado deflector):</strong> Instalado sobre la cara interna de la banda en el ramal de retorno, ubicado <strong>justo antes del tambor de reenvío/cola</strong>. Su vértice en forma de V desvía lateralmente piedras o partículas sueltas caídas al retorno para impedir que queden atrapadas entre la banda y el tambor, lo cual perforaría la tela.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 580 190" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Banda superior (cara activa) y retorno -->
+  <line x1="90" y1="48" x2="465" y2="48" stroke="#334155" stroke-width="5"/>
+  <line x1="90" y1="124" x2="465" y2="124" stroke="#334155" stroke-width="5"/>
+  <!-- Material sobre banda -->
+  <path d="M 130 45 Q 280 20 455 45 Z" fill="#f59e0b" opacity="0.55"/>
+  <!-- Tambor de retorno (izquierda) -->
+  <circle cx="90" cy="86" r="38" fill="#64748b" opacity="0.22" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Tambor</text>
+  <text x="90" y="95" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Retorno</text>
+  <!-- Tambor motriz / descarga (derecha) -->
+  <circle cx="465" cy="86" r="38" fill="#2563eb" opacity="0.22" stroke="#2563eb" stroke-width="3"/>
+  <text x="465" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Tambor</text>
+  <text x="465" y="95" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Motriz</text>
+  <!-- Caída de material -->
+  <path d="M 505 56 Q 535 76 545 135" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="5,4"/>
+  <text x="546" y="48" text-anchor="middle" font-size="9" font-weight="bold" fill="#d97706">Descarga</text>
+
+  <!-- 1. RASCADOR PRIMARIO (en tambor motriz, debajo de la trayectoria) -->
+  <polygon points="498,108 522,126 514,134 494,114" fill="#ef4444"/>
+  <text x="515" y="154" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ef4444">1. Rascador Primario</text>
+  <text x="515" y="166" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">(Tambor motriz, cara activa)</text>
+
+  <!-- 2. RASCADOR SECUNDARIO (ramal inferior tras el tambor motriz, cara activa) -->
+  <polygon points="392,127 380,152 394,152" fill="#dc2626"/>
+  <text x="372" y="168" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">2. Rascador Secundario</text>
+  <text x="372" y="180" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">(Retorno, cara activa, +presión)</text>
+
+  <!-- 3. RASCADOR EN V (cara INTERNA / no activa, antes del tambor de retorno) -->
+  <polygon points="158,121 178,100 198,121" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+  <text x="195" y="92" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#059669">3. Rascador en "V" (arado)</text>
+  <text x="195" y="104" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">(Cara INTERNA, antes tambor retorno)</text>
+
+  <!-- Flechas sentido -->
+  <text x="275" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#d97706">Avance con carga →</text>
+  <text x="275" y="142" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.7">← Ramal de retorno</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Ubicación exacta de los 3 limpiadores: <strong>Primario</strong> (tambor motriz, cara activa), <strong>Secundario</strong> (retorno tras motriz, cara activa) y <strong>Rascador en V</strong> (cara interna/no activa, justo antes del tambor de retorno).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1748,7 +1910,64 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ol><ul class="guide-list"><li class="ul-item">Los cangilones (tipo <strong>de escamas</strong>, con base sin redondear) se montan <strong>en forma continua sin espaciamiento</strong> entre ellos.</li>
 <li class="ul-item">Al girar sobre el tambor de cabeza, el material cae suavemente utilizando <strong>el lomo (parte inferior/posterior) del cangilón precedente como plano inclinado o tolva de descarga</strong> que dirige el grano hacia la boca de salida, ideal para materiales extremadamente frágiles.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px">1. Centrífuga (1,2–4 m/s)</div>
+    <svg viewBox="0 0 190 170" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="48" r="24" fill="#2563eb" opacity="0.22" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="56" y1="48" x2="56" y2="150" stroke="#334155" stroke-width="3"/>
+      <line x1="104" y1="48" x2="104" y2="150" stroke="#334155" stroke-width="3"/>
+      <!-- Cangilones espaciados -->
+      <rect x="42" y="84" width="14" height="16" rx="2" fill="#f59e0b"/>
+      <rect x="42" y="124" width="14" height="16" rx="2" fill="#f59e0b"/>
+      <rect x="74" y="14" width="14" height="14" rx="2" fill="#f59e0b"/>
+      <!-- Proyección centrífuga -->
+      <path d="M 92 22 Q 138 22 158 70" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5,3"/>
+      <path d="M 135 58 L 175 78 L 175 96 L 135 76 Z" fill="currentColor" opacity="0.18"/>
+      <text x="95" y="162" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Espaciados · Carga por dragado</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#0d9488;margin-bottom:4px">2. Gravedad Libre (0,5–1 m/s)</div>
+    <svg viewBox="0 0 190 170" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="44" r="22" fill="#0d9488" opacity="0.22" stroke="#0d9488" stroke-width="2.5"/>
+      <line x1="58" y1="44" x2="58" y2="150" stroke="#334155" stroke-width="3"/>
+      <!-- Ramal libre desviado con polea deflectora -->
+      <line x1="102" y1="44" x2="86" y2="90" stroke="#334155" stroke-width="3"/>
+      <line x1="86" y1="90" x2="102" y2="150" stroke="#334155" stroke-width="3"/>
+      <circle cx="80" cy="90" r="8" fill="#ef4444"/>
+      <text x="44" y="93" text-anchor="middle" font-size="8" font-weight="bold" fill="#ef4444">Polea</text>
+      <!-- Caída limpia -->
+      <path d="M 106 46 L 122 92" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4,3"/>
+      <rect x="44" y="72" width="13" height="14" rx="2" fill="#f59e0b"/>
+      <rect x="44" y="102" width="13" height="14" rx="2" fill="#f59e0b"/>
+      <text x="95" y="162" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Ramal desviado · Pequeño espacio</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#7c3aed;margin-bottom:4px">3. Gravedad Dirigida (0,5–1 m/s)</div>
+    <svg viewBox="0 0 190 170" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="44" r="22" fill="#7c3aed" opacity="0.22" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="58" y1="44" x2="58" y2="150" stroke="#334155" stroke-width="3"/>
+      <line x1="102" y1="44" x2="102" y2="150" stroke="#334155" stroke-width="3"/>
+      <!-- Cangilones continuos de escamas sin separación -->
+      <polygon points="44,64 58,64 58,82 44,74" fill="#f59e0b" stroke="#92400e" stroke-width="1"/>
+      <polygon points="44,82 58,82 58,100 44,92" fill="#f59e0b" stroke="#92400e" stroke-width="1"/>
+      <polygon points="44,100 58,100 58,118 44,110" fill="#f59e0b" stroke="#92400e" stroke-width="1"/>
+      <!-- Lomo del anterior guiando caída -->
+      <polygon points="102,44 122,54 114,68 102,60" fill="#f59e0b" stroke="#92400e" stroke-width="1"/>
+      <polygon points="102,62 122,72 114,86 102,78" fill="#fbbf24" stroke="#92400e" stroke-width="1"/>
+      <path d="M 118 52 L 154 88" stroke="#10b981" stroke-width="3" stroke-dasharray="4,3"/>
+      <text x="148" y="48" text-anchor="middle" font-size="8" font-weight="bold" fill="#059669">Lomo guía</text>
+      <text x="95" y="162" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Continuos (escamas) · Frágiles</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Comparativa de descargas en Elevadores a Cangilones: <strong>Centrífuga</strong> vs. <strong>Gravedad Libre</strong> (polea deflectora) vs. <strong>Gravedad Dirigida</strong> (el lomo del cangilón precedente actúa de tolva).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1801,7 +2020,41 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <ul class="guide-list"><li class="ul-item"><strong>b) Posición Vertical (o inclinaciones superiores a $20^\circ-30^\circ$ hasta $90^\circ$):</strong> Se debe utilizar obligatoriamente una <strong>carcasa de tipo "Tubular"</strong> (cilíndrica cerrada).</li>
     </ul><em> </em>Justificación:* Al inclinarse fuertemente, el material a granel tiende a retroceder por gravedad entre la hélice y el canal abierto; la carcasa tubular cerrada confina el sólido contra las paredes impidiendo el retroceso, garantizando que el empuje del filete helicoidal eleve la columna de árido a pesar del mayor rozamiento.
 <p>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">A) Cuna Canal en "U" → Horizontal</div>
+    <svg viewBox="0 0 240 150" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tapa desmontable -->
+      <line x1="66" y1="30" x2="174" y2="30" stroke="#2563eb" stroke-width="3" stroke-dasharray="6,3"/>
+      <text x="120" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">Tapa desmontable (fácil limpieza)</text>
+      <!-- Canal en U -->
+      <path d="M 72 34 V 84 A 48 48 0 0 0 168 84 V 34" fill="none" stroke="#1e293b" stroke-width="5"/>
+      <!-- Granel llenando ~45% -->
+      <path d="M 75 84 A 45 45 0 0 0 165 84 Z" fill="#f59e0b" opacity="0.5"/>
+      <!-- Hélice y eje -->
+      <circle cx="120" cy="84" r="34" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="8,4"/>
+      <circle cx="120" cy="84" r="9" fill="#2563eb"/>
+      <text x="120" y="142" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Menor consumo (-15/20%) · No rompe granos</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#0d9488;margin-bottom:4px">B) Carcasa Tubular → Inclinada / Vertical</div>
+    <svg viewBox="0 0 240 150" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Tubo cerrado -->
+      <circle cx="120" cy="76" r="46" fill="#f59e0b" opacity="0.38" stroke="#0f766e" stroke-width="5"/>
+      <!-- Hélice ajustada -->
+      <circle cx="120" cy="76" r="39" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="8,4"/>
+      <circle cx="120" cy="76" r="9" fill="#0f766e"/>
+      <text x="120" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#0d9488">Confinamiento total (impide retroceso)</text>
+      <text x="120" y="142" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Obligatoria en &gt;20°–30° hasta 90°</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Rosca transportadora: <strong>Canal en U</strong> para posición horizontal vs. <strong>Tubular</strong> para inclinaciones pronunciadas o vertical.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1971,7 +2224,46 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item">Es <strong>inversamente proporcional</strong> al perímetro del cojín ($L$), dado que al aumentar la superficie del colchón la presión específica requerida disminuye.</li>
 <li class="ul-item"><strong>Razón de la geometría circular:</strong> Los módulos circulares son los más eficientes energéticamente porque maximizan la relación Superficie/Perímetro ($S/L = D/4$), reduciendo al mínimo la fuga perimetral de aire.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 190" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Carga arriba -->
+  <rect x="130" y="20" width="220" height="44" rx="6" fill="#2563eb" opacity="0.88"/>
+  <text x="240" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">CARGA PESADA (Peso Q)</text>
+  <!-- Plataforma metálica -->
+  <rect x="108" y="64" width="264" height="14" rx="2" fill="#334155"/>
+  <!-- Entrada aire comprimido -->
+  <line x1="240" y1="64" x2="240" y2="96" stroke="#0ea5e9" stroke-width="5"/>
+  <text x="240" y="109" text-anchor="middle" font-size="10" font-weight="bold" fill="#0284c7">Presión interna p (1,05–3,75 bar)</text>
+  <!-- Labios inflables (toroide) -->
+  <ellipse cx="144" cy="112" rx="34" ry="26" fill="#0d9488" opacity="0.45" stroke="#0f766e" stroke-width="2.5"/>
+  <ellipse cx="336" cy="112" rx="34" ry="26" fill="#0d9488" opacity="0.45" stroke="#0f766e" stroke-width="2.5"/>
+  <!-- Landing pads (almohadillas de aterrizaje en el centro, despegadas en levitación) -->
+  <rect x="218" y="78" width="44" height="14" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="1.2"/>
+  <text x="240" y="128" text-anchor="middle" font-size="9" font-weight="bold" fill="#b45309">Landing Pad (protege en reposo)</text>
+  <!-- Película de fuga (altura h = 0,13 a 0,80 mm) -->
+  <rect x="90" y="140" width="300" height="10" fill="#38bdf8" opacity="0.35"/>
+  <!-- Flechas escape de aire -->
+  <line x1="112" y1="145" x2="62" y2="145" stroke="#0284c7" stroke-width="2.5"/>
+  <line x1="368" y1="145" x2="418" y2="145" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="58" y="138" text-anchor="end" font-size="9" font-weight="bold" fill="#0284c7">Fuga</text>
+  <!-- Cota h -->
+  <line x1="402" y1="138" x2="402" y2="152" stroke="#ef4444" stroke-width="2"/>
+  <text x="410" y="148" font-size="9.5" font-weight="bold" fill="#ef4444">h (0,13–0,80 mm)</text>
+  <!-- Piso epoxi DIN 18202 -->
+  <rect x="20" y="152" width="520" height="12" fill="currentColor" opacity="0.32"/>
+  <text x="240" y="178" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.8">Piso impermeable sellado con epoxi (DIN 18202 · Sin pendientes ni poros)</text>
+  <!-- Fórmulas derecha -->
+  <rect x="416" y="20" width="130" height="94" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="481" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">F = p · S</text>
+  <text x="481" y="56" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Fuerza sustentación</text>
+  <text x="481" y="80" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">Sf = L · h</text>
+  <text x="481" y="94" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Sección de fuga</text>
+  <text x="481" y="107" text-anchor="middle" font-size="8" fill="#059669" font-weight="bold">Circular = máx S/L</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Colchón de aire en levitación: sustentación <strong>F = p·S</strong>, sección de fuga <strong>Sf = L·h</strong> y <em>Landing Pads</em> centrales.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2166,7 +2458,54 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="3"><strong>Precisión Milimétrica:</strong> Alcanza precisiones de posicionado en estaciones automáticas de <strong>$\pm 5\text{ mm}$</strong>.</li>
 <li class="ol-item" value="4"><strong>Mantenimiento y Desmontaje Rápido:</strong> Es posible sustituir rodillos individuales gastados directamente sobre el vehículo <strong>sin desmontar la rueda completa</strong>.</li>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 540 195" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Vista superior del carro -->
+  <text x="195" y="18" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">Vista superior · Desplazamiento lateral a la IZQUIERDA (←)</text>
+  <!-- Chasis -->
+  <rect x="135" y="42" width="120" height="120" rx="8" fill="#2563eb" opacity="0.14" stroke="#2563eb" stroke-width="2"/>
+  <text x="195" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">FRENTE ↑</text>
+  <!-- Flecha gran movimiento izquierda -->
+  <path d="M 108 102 H 34 M 46 92 L 32 102 L 46 112" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="68" y="84" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">Avance IZQ</text>
+
+  <!-- 4 Ruedas Mecanum con rodillos a 45° formando X -->
+  <!-- Delantera Izq (A): hacia ADELANTE (horario visto der) -->
+  <rect x="108" y="46" width="24" height="44" rx="4" fill="#334155"/>
+  <line x1="112" y1="54" x2="128" y2="66" stroke="#fbbf24" stroke-width="2.5"/><line x1="112" y1="68" x2="128" y2="80" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="100" y="62" text-anchor="end" font-size="9" font-weight="bold" fill="#ef4444">A ↑</text>
+  <text x="100" y="74" text-anchor="end" font-size="8" fill="currentColor" opacity="0.75">(Atrás/Adel.)</text>
+
+  <!-- Delantera Der (B) -->
+  <rect x="258" y="46" width="24" height="44" rx="4" fill="#334155"/>
+  <line x1="278" y1="54" x2="262" y2="66" stroke="#fbbf24" stroke-width="2.5"/><line x1="278" y1="68" x2="262" y2="80" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="290" y="62" font-size="9" font-weight="bold" fill="#059669">B ↓</text>
+
+  <!-- Trasera Izq (C) -->
+  <rect x="108" y="114" width="24" height="44" rx="4" fill="#334155"/>
+  <line x1="128" y1="122" x2="112" y2="134" stroke="#fbbf24" stroke-width="2.5"/><line x1="128" y1="136" x2="112" y2="148" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="100" y="140" text-anchor="end" font-size="9" font-weight="bold" fill="#059669">C ↓</text>
+
+  <!-- Trasera Der (D) -->
+  <rect x="258" y="114" width="24" height="44" rx="4" fill="#334155"/>
+  <line x1="262" y1="122" x2="278" y2="134" stroke="#fbbf24" stroke-width="2.5"/><line x1="262" y1="136" x2="278" y2="148" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="290" y="140" font-size="9" font-weight="bold" fill="#ef4444">D ↑</text>
+
+  <!-- Nota examen derecha -->
+  <rect x="330" y="32" width="196" height="142" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="428" y="52" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">Clave Mecanum (45°)</text>
+  <text x="342" y="72" font-size="9" fill="currentColor">• Rodillos cónicos a <strong>45°</strong></text>
+  <text x="342" y="88" font-size="9" fill="currentColor">• 1 motor independiente / rueda</text>
+  <text x="342" y="106" font-size="9" font-weight="bold" fill="#059669">• Para moverse lateralmente:</text>
+  <text x="346" y="120" font-size="8.5" fill="currentColor">las diagonales (A-D vs B-C)</text>
+  <text x="346" y="132" font-size="8.5" fill="currentColor">giran en sentidos opuestos</text>
+  <text x="342" y="150" font-size="8.5" fill="#d97706" font-weight="bold">• Precisión ±5 mm · Sin piso esp.</text>
+  <text x="342" y="164" font-size="8.5" fill="#d97706" font-weight="bold">• Hasta 90 Tn · Giro 360° in situ</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Ruedas Omnidireccionales (Mecanum): rodillos a 45° formando una X; combinando sentidos opuestos por diagonales se logra traslación lateral pura (<em>crabbing</em>).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2428,6 +2767,33 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="3"><strong>Paso del Transporte o de la Carga ($P_t$):</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Es la distancia real entre dos cargas consecutivas colgadas en el transportador.</li>
 <li class="ul-item"><strong>Criterio de diseño:</strong> En función del volumen y dimensiones de la pieza transportada, para <strong>evitar interferencias o choques tanto en curvas verticales como en curvas horizontales</strong>, muchas veces no se pueden cargar todos los trolleys disponibles. Por ello, el paso del transporte ($P_t$) es igual o <strong>mayor que el paso de la cadena armada ($P_{ca}$)</strong> (siendo siempre un múltiplo de $P_{ca}$).</li></p>
+<figure style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+  <svg viewBox="0 0 600 265" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="50" width="560" height="14" rx="2" fill="currentColor" opacity="0.22"/>
+    <text x="576" y="45" text-anchor="end" font-size="9.5" fill="currentColor" opacity="0.65">Riel Doble T (I-Beam)</text>
+    <line x1="70" y1="22" x2="110" y2="22" stroke="#ef4444" stroke-width="2"/>
+    <line x1="70" y1="16" x2="70" y2="68" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="110" y1="16" x2="110" y2="68" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="90" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">Pc (1 eslabón)</text>
+    <g stroke="#ef4444" stroke-width="2.5" fill="none">
+      <rect x="30" y="70" width="40" height="10" rx="5"/><rect x="70" y="70" width="40" height="10" rx="5"/><rect x="110" y="70" width="40" height="10" rx="5"/><rect x="150" y="70" width="40" height="10" rx="5"/><rect x="190" y="70" width="40" height="10" rx="5"/><rect x="230" y="70" width="40" height="10" rx="5"/><rect x="270" y="70" width="40" height="10" rx="5"/><rect x="310" y="70" width="40" height="10" rx="5"/><rect x="350" y="70" width="40" height="10" rx="5"/><rect x="390" y="70" width="40" height="10" rx="5"/><rect x="430" y="70" width="40" height="10" rx="5"/><rect x="470" y="70" width="40" height="10" rx="5"/><rect x="510" y="70" width="40" height="10" rx="5"/>
+    </g>
+    <circle cx="110" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="103" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="110" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 1</text>
+    <circle cx="270" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="263" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="270" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 2 (libre)</text>
+    <circle cx="430" cy="57" r="7" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/><rect x="423" y="64" width="14" height="24" rx="2" fill="#2563eb"/><text x="430" y="101" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trolley 3</text>
+    <line x1="110" y1="120" x2="270" y2="120" stroke="#2563eb" stroke-width="2"/>
+    <line x1="110" y1="106" x2="110" y2="128" stroke="#2563eb" stroke-width="1.5"/><line x1="270" y1="106" x2="270" y2="128" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="190" y="115" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Pca (entre trolleys = n · Pc)</text>
+    <line x1="110" y1="106" x2="110" y2="152" stroke="#10b981" stroke-width="3"/><rect x="64" y="152" width="92" height="58" rx="6" fill="#10b981" opacity="0.88"/><text x="110" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">CARGA 1</text>
+    <line x1="430" y1="106" x2="430" y2="152" stroke="#10b981" stroke-width="3"/><rect x="384" y="152" width="92" height="58" rx="6" fill="#10b981" opacity="0.88"/><text x="430" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">CARGA 2</text>
+    <text x="270" y="176" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">Espacio libre para evitar</text>
+    <text x="270" y="190" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.75">choques en curvas</text>
+    <line x1="110" y1="232" x2="430" y2="232" stroke="#10b981" stroke-width="2.5"/>
+    <line x1="110" y1="212" x2="110" y2="240" stroke="#10b981" stroke-width="1.5"/><line x1="430" y1="212" x2="430" y2="240" stroke="#10b981" stroke-width="1.5"/>
+    <text x="270" y="252" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#059669">Pt = Paso del Transporte / Carga (Pt ≥ Pca, múltiplo de Pca)</text>
+  </svg>
+  <figcaption style="font-size:12px;opacity:0.8;margin-top:8px;text-align:center">Esquema integrado: <strong>Pc</strong> (1 eslabón), <strong>Pca</strong> (entre trolleys) y <strong>Pt</strong> (entre cargas colgadas).</figcaption>
+</figure>
 <p></ul>---</p>
           </div>
         </details>
@@ -2532,6 +2898,47 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           </summary>
           <div class="qbody">
             <div class="table-responsive"><table class="guide-table"><thead><tr><th>Parámetro Comparativo</th><th>EOM (Electric Overhead Monorail)</th><th>Power & Free (P&F) Mecánico</th></tr></thead><tbody><tr><td><strong>Principio de Tracción</strong></td><td>Carros autónomos autopropulsados por <strong>motores eléctricos individuales</strong> sobre riel electrificado.</td><td>Cadena central continua de arrastre impulsada por mando Caterpillar.</td></tr><tr><td><strong>Velocidad de Transporte</strong></td><td><strong>Muy Alta y Variable:</strong> hasta $150 - 300\text{ m/min}$, con rampas independientes de aceleración/frenado.</td><td><strong>Baja y Constante:</strong> fija a la velocidad de la cadena, típicamente entre $9\text{ y }21\text{ m/min}$.</td></tr><tr><td><strong>Grado de Automatización</strong></td><td><strong>100% Automatizado:</strong> Control descentralizado por PLC a bordo, comunicación por bus/Wi-Fi y código de barras.</td><td>Mecánico por disparo de levas (<em>dogs</em>); automatización externa más limitada.</td></tr><tr><td><strong>Nivel de Ruido y Vibración</strong></td><td><strong>Súper Silencioso:</strong> Ruedas con banda de poliuretano, sin impactos metálicos entre trolleys.</td><td><strong>Elevado Ruido:</strong> Golpeteo constante de empujadores, choques de levas en acumulación y vibración de cadena.</td></tr><tr><td><strong>Peso y Carga Estructural</strong></td><td><strong>Bajo Peso Lineal:</strong> Rieles de aluminio extruido o perfiles delgados; menor exigencia en techos.</td><td><strong>Muy Pesado:</strong> Estructura birriel con dos perfiles de acero pesado; exige cerchas y vigas reforzadas.</td></tr><tr><td><strong>Higiene y Limpieza</strong></td><td><strong>Totalmente Limpio:</strong> Sin cadena suspendida; nulo riesgo de goteo de lubricante sobre el producto.</td><td>Riesgo constante de goteo de aceite o grasa lubricante sobre las piezas inferiores.</td></tr><tr><td><strong>Flexibilidad de Rutas</strong></td><td>Máxima: Desvíos de aguja de cambio rápido, elevadores verticales y rutas programables independientes.</td><td>Desvíos mecánicos más complejos; limitado por la continuidad de los lazos de cadena.</td></tr></tbody></table></div>
+<figure style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+    <div style="text-align:center">
+      <div style="font-size:11.5px;font-weight:700;color:#7c3aed;margin-bottom:4px">EOM (Electric Overhead Monorail · Autopropulsado)</div>
+      <svg viewBox="0 0 320 175" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="24" width="280" height="16" rx="2" fill="#7c3aed" opacity="0.3"/>
+        <line x1="20" y1="32" x2="300" y2="32" stroke="#eab308" stroke-width="2.5" stroke-dasharray="6,4"/>
+        <text x="160" y="17" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c3aed">Riel de aluminio electrificado (sin cadena)</text>
+        <rect x="75" y="40" width="90" height="28" rx="4" fill="#6d28d9"/>
+        <circle cx="92" cy="40" r="6" fill="#f59e0b"/><circle cx="148" cy="40" r="6" fill="#f59e0b"/>
+        <text x="120" y="57" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Motor + PLC</text>
+        <rect x="172" y="42" width="66" height="24" rx="3" fill="#0ea5e9"/><text x="205" y="57" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Control Box</text>
+        <line x1="120" y1="68" x2="120" y2="105" stroke="currentColor" stroke-width="2.5"/>
+        <rect x="75" y="105" width="90" height="44" rx="5" fill="#10b981" opacity="0.88"/><text x="120" y="131" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">CARGA</text>
+        <text x="225" y="112" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c3aed">150–300 m/min</text>
+        <text x="225" y="130" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Silencioso · Limpio</text>
+        <text x="225" y="144" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Control 3 ejes (X, Y, Z)</text>
+      </svg>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11.5px;font-weight:700;color:#d97706;margin-bottom:4px">Equipos Aéreos de Izaje (Puente · Pórtico · Pescante)</div>
+      <svg viewBox="0 0 320 175" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <text x="82" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#d97706">Puente Grúa</text>
+        <rect x="18" y="24" width="12" height="130" fill="currentColor" opacity="0.25"/><rect x="136" y="24" width="12" height="130" fill="currentColor" opacity="0.25"/>
+        <rect x="24" y="34" width="118" height="12" rx="2" fill="#f59e0b"/><rect x="70" y="46" width="24" height="14" rx="2" fill="#b45309"/>
+        <line x1="82" y1="60" x2="82" y2="108" stroke="currentColor" stroke-width="2"/><rect x="64" y="108" width="36" height="24" rx="3" fill="#10b981"/>
+        <text x="82" y="166" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Sobre carrileras altas</text>
+        <line x1="164" y1="12" x2="164" y2="164" stroke="currentColor" opacity="0.15" stroke-dasharray="3,3"/>
+        <text x="208" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Pórtico</text>
+        <line x1="176" y1="146" x2="184" y2="38" stroke="#2563eb" stroke-width="4"/><line x1="240" y1="146" x2="232" y2="38" stroke="#2563eb" stroke-width="4"/>
+        <rect x="174" y="34" width="68" height="10" rx="2" fill="#2563eb"/><circle cx="176" cy="149" r="4" fill="#334155"/><circle cx="240" cy="149" r="4" fill="#334155"/>
+        <line x1="208" y1="44" x2="208" y2="96" stroke="currentColor" stroke-width="2"/><rect x="194" y="96" width="28" height="20" rx="2" fill="#10b981"/>
+        <text x="208" y="166" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Patas al piso</text>
+        <text x="282" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d9488">Pescante</text>
+        <rect x="260" y="34" width="8" height="118" fill="#0d9488"/><rect x="260" y="38" width="48" height="8" rx="1" fill="#0d9488"/>
+        <line x1="296" y1="46" x2="296" y2="96" stroke="currentColor" stroke-width="2"/><rect x="284" y="96" width="24" height="18" rx="2" fill="#10b981"/>
+        <text x="282" y="166" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.75">Columna / Mural</text>
+      </svg>
+    </div>
+  </div>
+</figure>
 <p>---</p>
           </div>
         </details>
@@ -2594,6 +3001,84 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <figcaption>Transportadores de piso Flat Top / Slat Top Livianos: bandas plásticas modulares 3D — U4.4 Filmina 11</figcaption>
         </figure>
       </div>
+      <figure style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;text-align:center">Esquemas Comparativos · Transportadores de Piso (Unidad 4.4)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#0d9488;margin-bottom:4px">Power &amp; Free Invertido</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <rect x="92" y="20" width="136" height="38" rx="6" fill="#10b981" opacity="0.88"/><text x="160" y="43" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">CARROCERÍA / SKID</text>
+              <line x1="120" y1="58" x2="120" y2="84" stroke="currentColor" stroke-width="3"/><line x1="200" y1="58" x2="200" y2="84" stroke="currentColor" stroke-width="3"/>
+              <rect x="40" y="84" width="240" height="18" rx="2" fill="#0d9488" opacity="0.35"/><rect x="106" y="86" width="28" height="14" rx="2" fill="#0f766e"/><rect x="186" y="86" width="28" height="14" rx="2" fill="#0f766e"/>
+              <rect x="40" y="108" width="240" height="16" rx="2" fill="#2563eb" opacity="0.28"/><line x1="40" y1="116" x2="280" y2="116" stroke="#ef4444" stroke-width="3" stroke-dasharray="8,5"/>
+              <rect x="16" y="128" width="288" height="8" fill="currentColor" opacity="0.3"/>
+              <text x="160" y="152" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.8">Espacio superior libre · Sin goteo</text>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">Flat Top Conveyor (Placas continuas)</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <rect x="64" y="34" width="38" height="42" rx="4" fill="#3b82f6" opacity="0.85"/><rect x="142" y="34" width="38" height="42" rx="4" fill="#3b82f6" opacity="0.85"/><rect x="218" y="34" width="38" height="42" rx="4" fill="#3b82f6" opacity="0.85"/>
+              <g fill="#f59e0b" stroke="#92400e" stroke-width="1"><rect x="34" y="78" width="26" height="10" rx="1"/><rect x="61" y="78" width="26" height="10" rx="1"/><rect x="88" y="78" width="26" height="10" rx="1"/><rect x="115" y="78" width="26" height="10" rx="1"/><rect x="142" y="78" width="26" height="10" rx="1"/><rect x="169" y="78" width="26" height="10" rx="1"/><rect x="196" y="78" width="26" height="10" rx="1"/><rect x="223" y="78" width="26" height="10" rx="1"/><rect x="250" y="78" width="26" height="10" rx="1"/></g>
+              <circle cx="42" cy="100" r="14" fill="currentColor" opacity="0.3" stroke="#d97706" stroke-width="2"/><circle cx="270" cy="100" r="14" fill="currentColor" opacity="0.3" stroke="#d97706" stroke-width="2"/>
+              <line x1="42" y1="114" x2="270" y2="114" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <text x="160" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#d97706">Liviano (plástico) / Pesado (acero)</text>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px">Slat Conveyor (Tablillas + 2 cadenas)</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <rect x="95" y="24" width="130" height="44" rx="4" fill="#ef4444" opacity="0.82"/><text x="160" y="50" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">CARGA PESADA / CALIENTE</text>
+              <g fill="#475569" stroke="#1e293b" stroke-width="1.2"><rect x="34" y="70" width="24" height="12" rx="1"/><rect x="66" y="70" width="24" height="12" rx="1"/><rect x="98" y="70" width="24" height="12" rx="1"/><rect x="130" y="70" width="24" height="12" rx="1"/><rect x="162" y="70" width="24" height="12" rx="1"/><rect x="194" y="70" width="24" height="12" rx="1"/><rect x="226" y="70" width="24" height="12" rx="1"/><rect x="258" y="70" width="24" height="12" rx="1"/></g>
+              <line x1="34" y1="88" x2="282" y2="88" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,4"/>
+              <circle cx="42" cy="100" r="14" fill="currentColor" opacity="0.3" stroke="#f59e0b" stroke-width="2"/><circle cx="274" cy="100" r="14" fill="currentColor" opacity="0.3" stroke="#f59e0b" stroke-width="2"/>
+              <line x1="42" y1="114" x2="274" y2="114" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4"/>
+              <text x="160" y="142" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#475569">Tablillas robustas sobre 2 cadenas</text>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#6366f1;margin-bottom:4px">Rodillos de Copas para Skids</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <rect x="68" y="20" width="184" height="36" rx="5" fill="#6366f1" opacity="0.85"/><text x="160" y="42" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">CARROCERÍA SOBRE SKID</text>
+              <rect x="88" y="56" width="18" height="26" fill="#334155"/><rect x="214" y="56" width="18" height="26" fill="#334155"/>
+              <rect x="76" y="82" width="42" height="16" rx="2" fill="#f59e0b"/><rect x="74" y="76" width="6" height="28" rx="1" fill="#b45309"/><rect x="114" y="76" width="6" height="28" rx="1" fill="#b45309"/>
+              <rect x="202" y="82" width="42" height="16" rx="2" fill="#f59e0b"/><rect x="200" y="76" width="6" height="28" rx="1" fill="#b45309"/><rect x="240" y="76" width="6" height="28" rx="1" fill="#b45309"/>
+              <line x1="60" y1="90" x2="260" y2="90" stroke="currentColor" stroke-width="3"/><rect x="52" y="104" width="216" height="12" rx="2" fill="currentColor" opacity="0.3"/>
+              <text x="160" y="140" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">Bridas/copas guían los patines del Skid</text>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#0284c7;margin-bottom:4px">Rodillos a Cadena vs. Motor Integrado (MDR)</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <text x="16" y="18" font-size="9" font-weight="bold" fill="#d97706">A) Cadena (motor externo + piñones)</text>
+              <rect x="18" y="28" width="26" height="22" rx="3" fill="#d97706"/><text x="31" y="42" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">M</text>
+              <g fill="#94a3b8" stroke="#475569" stroke-width="1"><circle cx="72" cy="40" r="10"/><circle cx="106" cy="40" r="10"/><circle cx="140" cy="40" r="10"/><circle cx="174" cy="40" r="10"/><circle cx="208" cy="40" r="10"/><circle cx="242" cy="40" r="10"/></g>
+              <line x1="44" y1="40" x2="242" y2="40" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,3"/>
+              <line x1="16" y1="68" x2="304" y2="68" stroke="currentColor" opacity="0.18" stroke-dasharray="4,3"/>
+              <text x="16" y="86" font-size="9" font-weight="bold" fill="#0284c7">B) MDR (motor dentro del rodillo · ZPA)</text>
+              <rect x="24" y="96" width="126" height="44" rx="5" fill="#0284c7" opacity="0.1" stroke="#0284c7" stroke-dasharray="3,2"/>
+              <circle cx="46" cy="118" r="10" fill="#94a3b8"/><circle cx="80" cy="118" r="10" fill="#0284c7"/><circle cx="114" cy="118" r="10" fill="#94a3b8"/><text x="80" y="121" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">MDR</text>
+              <rect x="168" y="96" width="126" height="44" rx="5" fill="#10b981" opacity="0.1" stroke="#10b981" stroke-dasharray="3,2"/>
+              <circle cx="190" cy="118" r="10" fill="#94a3b8"/><circle cx="224" cy="118" r="10" fill="#10b981"/><circle cx="258" cy="118" r="10" fill="#94a3b8"/><text x="224" y="121" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">MDR</text>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:11.5px;font-weight:700;color:#059669;margin-bottom:4px">Gravedad / Acción Libre y AGV</div>
+            <svg viewBox="0 0 320 165" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+              <text x="16" y="16" font-size="9" font-weight="bold" fill="#059669">Gravedad (pendiente 2°–4°, sin motor)</text>
+              <line x1="26" y1="42" x2="294" y2="66" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#f59e0b"><circle cx="52" cy="42" r="4.5"/><circle cx="92" cy="46" r="4.5"/><circle cx="132" cy="49" r="4.5"/><circle cx="172" cy="53" r="4.5"/><circle cx="212" cy="56" r="4.5"/><circle cx="252" cy="60" r="4.5"/></g>
+              <rect x="108" y="20" width="48" height="22" rx="3" fill="#10b981" opacity="0.88" transform="rotate(5 132 31)"/>
+              <line x1="16" y1="80" x2="304" y2="80" stroke="currentColor" opacity="0.18" stroke-dasharray="4,3"/>
+              <text x="16" y="96" font-size="9" font-weight="bold" fill="#2563eb">AGV (guiado magnético/inductivo/láser)</text>
+              <rect x="60" y="114" width="110" height="24" rx="5" fill="#2563eb"/><text x="115" y="130" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">AGV</text>
+              <circle cx="80" cy="141" r="6" fill="#1e293b"/><circle cx="150" cy="141" r="6" fill="#1e293b"/>
+              <polygon points="170,124 235,108 235,140" fill="#f59e0b" opacity="0.3"/><text x="265" y="128" text-anchor="middle" font-size="8.5" fill="#d97706" font-weight="bold">Láser seg.</text>
+              <line x1="20" y1="149" x2="300" y2="149" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="8,5"/>
+            </svg>
+          </div>
+        </div>
+      </figure>
       <div class="qa">
         <h4>Preguntas de examen · Tema 4 <span>9 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
@@ -2798,7 +3283,44 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Alma de Acero de un solo Cordón:</strong> Utilizada en cables delgados de diámetro hasta $6\text{ mm}$.</li>
 <li class="ul-item"><strong>Alma de Cable de Acero Independiente (AA / IWRC - Independent Wire Rope Core):</strong> Es un cable de acero completo en sí mismo ubicado en el centro. Otorga mayor resistencia a la rotura (un $7-10\%$ superior a la de fibra), resiste temperaturas elevadas ($> 100^\circ\text{C}$, hornos, fundiciones) y <strong>evita la deformación por aplastamiento radial en tambores con arrollamiento de múltiples capas</strong>.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 540 190" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Circunferencia circunscripta (Diámetro real) -->
+  <circle cx="140" cy="96" r="68" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Alma central -->
+  <circle cx="140" cy="96" r="20" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+  <text x="140" y="99" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">ALMA</text>
+  <!-- 6 Cordones alrededor del alma -->
+  <g fill="#475569" stroke="#1e293b" stroke-width="1.5">
+    <circle cx="140" cy="52" r="20"/><circle cx="178" cy="74" r="20"/><circle cx="178" cy="118" r="20"/>
+    <circle cx="140" cy="140" r="20"/><circle cx="102" cy="118" r="20"/><circle cx="102" cy="74" r="20"/>
+  </g>
+  <!-- Alambres dentro de un cordón (superior) -->
+  <g fill="#cbd5e1">
+    <circle cx="140" cy="52" r="4"/><circle cx="140" cy="42" r="4"/><circle cx="149" cy="47" r="4"/>
+    <circle cx="149" cy="57" r="4"/><circle cx="140" cy="62" r="4"/><circle cx="131" cy="57" r="4"/><circle cx="131" cy="47" r="4"/>
+  </g>
+  <!-- Cota Diámetro -->
+  <line x1="72" y1="176" x2="208" y2="176" stroke="#2563eb" stroke-width="2"/>
+  <text x="140" y="187" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Diámetro circunscripto (D)</text>
+
+  <!-- Etiquetas -->
+  <line x1="158" y1="42" x2="232" y2="34" stroke="#475569" stroke-width="1.5"/>
+  <text x="236" y="38" font-size="10" font-weight="bold" fill="currentColor">Cordón (conjunto de alambres)</text>
+  <line x1="156" y1="96" x2="232" y2="96" stroke="#d97706" stroke-width="1.5"/>
+  <text x="236" y="94" font-size="10" font-weight="bold" fill="#d97706">Alma (AF fibra / AA acero IWRC)</text>
+  <text x="236" y="106" font-size="8.5" fill="currentColor" opacity="0.75">Sostiene cordones; AF lubrica, AA +resist./calor</text>
+
+  <!-- Caja Factor de Relleno -->
+  <rect x="236" y="120" width="286" height="54" rx="8" fill="#2563eb" opacity="0.1" stroke="#2563eb" stroke-opacity="0.35"/>
+  <text x="379" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">Factor de Relleno = Σ Área metálica / Área círculo D</text>
+  <text x="379" y="154" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.85">A mayor factor de relleno → más acero útil en el mismo</text>
+  <text x="379" y="166" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.85">diámetro → mayor resistencia a la rotura y al aplastamiento.</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Corte transversal de un Cable de Acero: <strong>Alambres</strong> agrupados en <strong>Cordones</strong> arrollados sobre un <strong>Alma</strong> (AF o AA) y concepto de <strong>Factor de Relleno</strong>.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2893,7 +3415,52 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <p>> <strong>Límite Crítico de Seguridad de Cátedra:</strong>  
   > <strong>Jamás debe realizarse una maniobra de izaje con ramas abiertas a más de $60^\circ$ con respecto a la vertical ($120^\circ$ de apertura entre ramas)</strong>, ya que a partir de ese valor la tensión en las eslingas supera ampliamente el peso de la propia carga, pudiendo provocar la rotura catastrófica de los ojales o grilletes.</p>
 <p>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px">
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px">60° (Óptimo · ×1,15)</div>
+    <svg viewBox="0 0 180 135" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="18" r="5" fill="#334155"/>
+      <line x1="90" y1="22" x2="54" y2="86" stroke="#10b981" stroke-width="3.5"/>
+      <line x1="90" y1="22" x2="126" y2="86" stroke="#10b981" stroke-width="3.5"/>
+      <rect x="44" y="86" width="92" height="32" rx="4" fill="#2563eb" opacity="0.82"/>
+      <text x="90" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">1.000 kg</text>
+      <text x="34" y="58" font-size="9" font-weight="bold" fill="#059669">577 kg</text>
+      <text x="146" y="58" text-anchor="end" font-size="9" font-weight="bold" fill="#059669">577 kg</text>
+      <text x="90" y="131" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Tensión baja · Seguro</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#d97706;margin-bottom:4px">45° (Medio · ×1,41)</div>
+    <svg viewBox="0 0 180 135" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="36" r="5" fill="#334155"/>
+      <line x1="90" y1="40" x2="44" y2="86" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="90" y1="40" x2="136" y2="86" stroke="#f59e0b" stroke-width="3.5"/>
+      <rect x="38" y="86" width="104" height="32" rx="4" fill="#2563eb" opacity="0.82"/>
+      <text x="90" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">1.000 kg</text>
+      <text x="30" y="64" font-size="9" font-weight="bold" fill="#d97706">707 kg</text>
+      <text x="150" y="64" text-anchor="end" font-size="9" font-weight="bold" fill="#d97706">707 kg</text>
+      <text x="90" y="131" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">+41% tensión por ramal</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#ef4444;margin-bottom:4px">30° (Límite · ×2,00)</div>
+    <svg viewBox="0 0 180 135" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="90" cy="56" r="5" fill="#334155"/>
+      <line x1="90" y1="60" x2="36" y2="86" stroke="#ef4444" stroke-width="3.5"/>
+      <line x1="90" y1="60" x2="144" y2="86" stroke="#ef4444" stroke-width="3.5"/>
+      <rect x="32" y="86" width="116" height="32" rx="4" fill="#2563eb" opacity="0.82"/>
+      <text x="90" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">1.000 kg</text>
+      <text x="26" y="68" font-size="9" font-weight="bold" fill="#ef4444">1000 kg</text>
+      <text x="154" y="68" text-anchor="end" font-size="9" font-weight="bold" fill="#ef4444">1000 kg</text>
+      <text x="90" y="131" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">¡Se duplica! (&lt;30° prohibido)</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Efecto del ángulo en eslingas ramales: <strong>T = Q / (2 · sen α)</strong>. A menor ángulo respecto de la horizontal, se dispara la tensión en cada ramal (debajo de 30° no se opera).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -3171,7 +3738,41 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ol><ul class="guide-list"><li class="ul-item">En cualquier caño de conducción normalizado, el diámetro que permanece rigurosamente <strong>CONSTANTE es el Diámetro Exterior ($OD$)</strong>.</li>
 <li class="ul-item"><strong>Justificación técnica:</strong> Al mantenerse inalterable el diámetro exterior para un determinado diámetro nominal, todos los accesorios del sistema de tuberías (bridas, codos, tes, válvulas, cuplas, roscas y soportes) tienen dimensiones exteriores universales y estandarizadas. Si el fluido opera a mayor presión, se selecciona un Schedule mayor: el espesor de pared crece hacia adentro, <strong>reduciendo el Diámetro Interior ($ID$)</strong>, pero preservando la compatibilidad de acople exterior en toda la instalación.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 190" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Caño 1: SCH 40 -->
+  <text x="120" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Mismo Dn · SCH 40</text>
+  <circle cx="120" cy="96" r="56" fill="#2563eb" opacity="0.28" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="120" cy="96" r="46" fill="var(--bg, #ffffff)" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="120" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">Di mayor</text>
+  <text x="120" y="106" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">(pared fina)</text>
+
+  <!-- Caño 2: SCH 80 (mismo radio exterior 56!) -->
+  <text x="300" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#ef4444">Mismo Dn · SCH 80</text>
+  <circle cx="300" cy="96" r="56" fill="#ef4444" opacity="0.32" stroke="#2563eb" stroke-width="3"/>
+  <circle cx="300" cy="96" r="36" fill="var(--bg, #ffffff)" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="300" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">Di menor</text>
+  <text x="300" y="106" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">(pared gruesa)</text>
+
+  <!-- Líneas horizontales mostrando que De es IDÉNTICO -->
+  <line x1="56" y1="40" x2="370" y2="40" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="56" y1="152" x2="370" y2="152" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="210" y="172" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">De (OD) SIEMPRE CONSTANTE para todos los diámetros</text>
+
+  <!-- Caja regla 14" -->
+  <rect x="382" y="34" width="164" height="122" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="464" y="54" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">¡No confundir!</text>
+  <text x="392" y="74" font-size="9" fill="currentColor">• Al subir SCH:</text>
+  <text x="396" y="88" font-size="9" font-weight="bold" fill="#059669">De = constante (siempre)</text>
+  <text x="396" y="101" font-size="9" fill="#ef4444">Espesor crece hacia adentro</text>
+  <text x="392" y="121" font-size="9" fill="currentColor">• Relación Dn vs. De:</text>
+  <text x="396" y="135" font-size="9" fill="currentColor">Dn ≤ 12" → Dn ≠ De</text>
+  <text x="396" y="148" font-size="9" font-weight="bold" fill="#2563eb">Dn ≥ 14" → Dn = De</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Al aumentar el número Schedule, el <strong>Diámetro Exterior (De) permanece constante</strong> (compatibilidad de bridas/accesorios) y el espesor crece hacia adentro reduciendo el Diámetro Interior (Di).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -3592,7 +4193,63 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="5"><strong>Válvula de Retención (Check Valve):</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Mecanismo automático accionado por la propia energía cinética y presión del fluido. La clapeta bascula con el flujo hacia adelante; si el fluido se detiene o intenta retornar, el propio peso del disco y la presión inversa sellan la válvula sobre su asiento protegiendo a las bombas de la rotación inversa y el golpe de ariete.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#ef4444;margin-bottom:3px">Esclusa (SOLO On/Off)</div>
+    <svg viewBox="0 0 150 110" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="48" width="126" height="24" fill="#94a3b8" opacity="0.35"/>
+      <line x1="20" y1="60" x2="130" y2="60" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3"/>
+      <rect x="69" y="18" width="12" height="40" fill="#ef4444"/>
+      <line x1="56" y1="16" x2="94" y2="16" stroke="#334155" stroke-width="4"/>
+      <text x="75" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">NO regula · Paso recto</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#059669;margin-bottom:3px">Globo (REGULA)</div>
+    <svg viewBox="0 0 150 110" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 12 68 H 58 V 44 H 92 V 68 H 138" fill="none" stroke="#2563eb" stroke-width="4"/>
+      <polygon points="62,36 88,36 80,50 70,50" fill="#10b981"/>
+      <line x1="75" y1="16" x2="75" y2="36" stroke="#334155" stroke-width="3"/>
+      <line x1="58" y1="16" x2="92" y2="16" stroke="#334155" stroke-width="4"/>
+      <text x="75" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Regula · Alta ΔP</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#2563eb;margin-bottom:3px">Esférica (1/4 vuelta)</div>
+    <svg viewBox="0 0 150 110" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="48" width="126" height="24" fill="#94a3b8" opacity="0.35"/>
+      <circle cx="75" cy="60" r="22" fill="#2563eb" opacity="0.75"/>
+      <rect x="52" y="53" width="46" height="14" fill="#e0f2fe"/>
+      <line x1="75" y1="22" x2="75" y2="38" stroke="#334155" stroke-width="3"/>
+      <line x1="75" y1="22" x2="108" y2="22" stroke="#ef4444" stroke-width="4"/>
+      <text x="75" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">Cierre rápido 90°</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#0d9488;margin-bottom:3px">Mariposa (Regula/On-Off)</div>
+    <svg viewBox="0 0 150 110" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="48" width="126" height="24" fill="#94a3b8" opacity="0.35"/>
+      <line x1="60" y1="42" x2="90" y2="78" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="75" cy="60" r="5" fill="#1e293b"/>
+      <text x="75" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0d9488">Compacta · Grandes Ø</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#7c3aed;margin-bottom:3px">Retención (Anti-retorno)</div>
+    <svg viewBox="0 0 150 110" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="48" width="126" height="24" fill="#94a3b8" opacity="0.35"/>
+      <line x1="22" y1="60" x2="62" y2="60" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="72" y1="44" x2="96" y2="68" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="72" cy="44" r="4" fill="#1e293b"/>
+      <text x="75" y="96" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#7c3aed">Flujo en 1 solo sentido</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Tipologías de válvulas: <strong>Esclusa</strong> (solo On/Off, no regula), <strong>Globo</strong> y <strong>Mariposa</strong> (regulan flujo), <strong>Esférica</strong> (cierre rápido 1/4 vuelta) y <strong>Retención</strong> (impide contraflujo).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -3733,7 +4390,50 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Techo Flotante Externo:</strong> El techo metálico flotante está a cielo abierto, equipado con un sistema perimetral de sellos mecánicos y elastoméricos contra la virola cilíndrica y un drenaje central articulado para el agua de lluvia.</li>
 <li class="ul-item"><strong>Techo Flotante Interno (IFR):</strong> Es la combinación más segura: un tanque con techo fijo geodésico de aluminio exterior que protege contra la lluvia y el viento, y una membrana flotante interna que elimina la emisión de vapores.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px">
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:4px">1. Techo Fijo (No volátiles)</div>
+    <svg viewBox="0 0 190 140" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="28,44 95,18 162,44" fill="#64748b" opacity="0.55" stroke="#334155" stroke-width="2"/>
+      <rect x="28" y="44" width="134" height="76" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <rect x="30" y="76" width="130" height="42" fill="#f59e0b" opacity="0.55"/>
+      <text x="95" y="64" text-anchor="middle" font-size="9" fill="#ef4444" font-weight="bold">Cámara de vapor</text>
+      <text x="95" y="102" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Gasoil / Fuel oil</text>
+      <text x="95" y="133" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Agua, diésel, asfalto</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px">2. Flotante con Pontones</div>
+    <svg viewBox="0 0 190 140" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="28" y="34" width="134" height="86" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <rect x="30" y="76" width="130" height="42" fill="#38bdf8" opacity="0.45"/>
+      <!-- Pontones laterales + chapa central -->
+      <rect x="31" y="62" width="24" height="16" rx="2" fill="#2563eb"/>
+      <rect x="135" y="62" width="24" height="16" rx="2" fill="#2563eb"/>
+      <line x1="55" y1="68" x2="135" y2="68" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="95" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">Pontones (anillo flotante)</text>
+      <text x="95" y="102" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Naftas / Crudo</text>
+      <text x="95" y="133" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Deja mínimo espacio vapor</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px">3. Flotante Full-Contact</div>
+    <svg viewBox="0 0 190 140" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="28" y="34" width="134" height="86" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <rect x="30" y="76" width="130" height="42" fill="#38bdf8" opacity="0.45"/>
+      <!-- Techo doble cubierta en contacto 100% con líquido -->
+      <rect x="31" y="64" width="128" height="12" rx="2" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+      <text x="95" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Contacto total 100%</text>
+      <text x="95" y="102" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">Volátiles / Naftas</text>
+      <text x="95" y="133" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Cero cámara de vapor</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Tanques API 650: <strong>Techo Fijo</strong> (líquidos no volátiles) vs. <strong>Techo Flotante con Pontones</strong> vs. <strong>Full-Contact</strong> (minimiza evaporación y riesgo de explosión).</figcaption>
+</figure>
+</div>
         </details>
       </div>
     </div>
@@ -5097,7 +5797,55 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Características:</strong> Las boyas cumplen una <strong>función estrictamente de amarre mecánico</strong> (no transfieren producto). La transferencia se realiza mediante mangueras flexibles que descansan en el fondo del lecho marino y son izadas por la grúa del buque una vez que este ha quedado rígidamente inmovilizado.</li>
 <li class="ul-item"><strong>Limitación:</strong> Sólo es viable en bahías abrigadas o ensenadas donde la dirección de los vientos y el oleaje es estable, ya que el buque no puede rotar ante cambios bruscos de corriente o viento.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">De Muelle: Mangueras vs. Brazo Articulado (Hardarm)</div>
+    <svg viewBox="0 0 260 150" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Muelle -->
+      <rect x="10" y="68" width="76" height="72" fill="#64748b" opacity="0.45"/>
+      <text x="48" y="106" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">MUELLE</text>
+      <!-- Agua -->
+      <rect x="86" y="104" width="164" height="36" fill="#38bdf8" opacity="0.28"/>
+      <!-- Buque -->
+      <path d="M 118 76 H 236 L 222 118 H 130 Z" fill="#1e293b" opacity="0.8"/>
+      <text x="176" y="100" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">PETROLERO</text>
+      <!-- Brazo articulado Hardarm -->
+      <polyline points="68,68 68,36 126,28 158,76" fill="none" stroke="#ef4444" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="68" cy="36" r="4" fill="#fbbf24"/><circle cx="126" cy="28" r="4" fill="#fbbf24"/>
+      <text x="150" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#ef4444">Brazo Hardarm (sin grúa)</text>
+      <text x="176" y="132" text-anchor="middle" font-size="8.5" fill="#2563eb" font-weight="bold">Compensa variación de francobordo</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#0d9488;margin-bottom:4px">Mar Adentro: Monoboya (360°) vs. Multiboyas</div>
+    <svg viewBox="0 0 260 150" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Izquierda: Monoboya (vista superior) -->
+      <text x="64" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d9488">Monoboya (SPM)</text>
+      <circle cx="64" cy="76" r="44" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <circle cx="64" cy="76" r="8" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+      <line x1="72" y1="76" x2="86" y2="76" stroke="#ef4444" stroke-width="2.5"/>
+      <path d="M 86 70 H 116 L 122 76 L 116 82 H 86 Z" fill="#1e293b"/>
+      <text x="64" y="136" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Gira 360° (veleta) · Mar abierto</text>
+
+      <line x1="132" y1="12" x2="132" y2="140" stroke="currentColor" opacity="0.18" stroke-dasharray="3,3"/>
+
+      <!-- Derecha: Multiboyas -->
+      <text x="196" y="16" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Multiboyas (3–7)</text>
+      <path d="M 176 66 H 214 L 222 76 L 214 86 H 176 Z" fill="#1e293b"/>
+      <!-- Boyas alrededor -->
+      <circle cx="158" cy="46" r="4" fill="#f59e0b"/><line x1="158" y1="46" x2="178" y2="66" stroke="#64748b" stroke-width="1.5"/>
+      <circle cx="234" cy="46" r="4" fill="#f59e0b"/><line x1="234" y1="46" x2="214" y2="66" stroke="#64748b" stroke-width="1.5"/>
+      <circle cx="158" cy="106" r="4" fill="#f59e0b"/><line x1="158" y1="106" x2="178" y2="86" stroke="#64748b" stroke-width="1.5"/>
+      <circle cx="234" cy="106" r="4" fill="#f59e0b"/><line x1="234" y1="106" x2="214" y2="86" stroke="#64748b" stroke-width="1.5"/>
+      <text x="196" y="136" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Posición fija · Bahías / anclaje</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Terminales petroleras: <strong>De Muelle</strong> (mangueras vs. brazo articulado <em>Hardarm</em>) y <strong>Mar Adentro</strong> (<strong>Monoboya</strong> con giro 360° por proa vs. <strong>Multiboyas</strong> con posición fija).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -6149,6 +6897,61 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
     <span class="uq">16 preguntas</span>
   </header>
   <p class="lead">Cross Docking, almacenamiento en bloque (Drive-In/Through, Push-Back, Dinámicas a rodillos, Pallet Shuttle), selectivas, Cantilever, elevador trilateral vs. transelevador y almacenes autoportantes.</p>
+<figure data-esquema-svg="1" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="font-size:13px;font-weight:700;margin-bottom:8px;text-align:center">Mapa Visual · Bloques de Estanterías (Gestión LIFO vs. FIFO)</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#ef4444;margin-bottom:3px">Drive-In (LIFO)</div>
+    <svg viewBox="0 0 160 95" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="134" y="12" width="10" height="68" fill="#475569"/>
+      <rect x="46" y="24" width="24" height="18" rx="2" fill="#f59e0b"/><rect x="74" y="24" width="24" height="18" rx="2" fill="#f59e0b"/><rect x="102" y="24" width="24" height="18" rx="2" fill="#f59e0b"/>
+      <path d="M 14 58 H 42 M 34 52 L 42 58 L 34 64" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+      <text x="80" y="88" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">1 solo acceso · Entra autoelev.</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#059669;margin-bottom:3px">Drive-Through (FIFO)</div>
+    <svg viewBox="0 0 160 95" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="42" y="24" width="22" height="18" rx="2" fill="#f59e0b"/><rect x="68" y="24" width="22" height="18" rx="2" fill="#f59e0b"/><rect x="94" y="24" width="22" height="18" rx="2" fill="#f59e0b"/>
+      <path d="M 10 58 H 38 M 30 52 L 38 58 L 30 64" fill="none" stroke="#10b981" stroke-width="2.5"/>
+      <path d="M 122 58 H 150 M 142 52 L 150 58 L 142 64" fill="none" stroke="#10b981" stroke-width="2.5"/>
+      <text x="80" y="88" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">2 accesos (isla) · Pasa de largo</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#d97706;margin-bottom:3px">Push-Back (LIFO)</div>
+    <svg viewBox="0 0 160 95" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="28" y1="62" x2="140" y2="42" stroke="#475569" stroke-width="4"/>
+      <rect x="44" y="38" width="22" height="16" rx="2" fill="#f59e0b" transform="rotate(-10 55 46)"/>
+      <rect x="74" y="33" width="22" height="16" rx="2" fill="#f59e0b" transform="rotate(-10 85 41)"/>
+      <rect x="104" y="27" width="22" height="16" rx="2" fill="#f59e0b" transform="rotate(-10 115 35)"/>
+      <text x="80" y="88" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Empuja atrás (4–6 prof.)</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#0284c7;margin-bottom:3px">Dinámicas (FIFO · 2°)</div>
+    <svg viewBox="0 0 160 95" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="22" y1="42" x2="138" y2="60" stroke="#0284c7" stroke-width="4"/>
+      <rect x="34" y="24" width="22" height="16" rx="2" fill="#38bdf8" transform="rotate(8 45 32)"/>
+      <rect x="66" y="29" width="22" height="16" rx="2" fill="#38bdf8" transform="rotate(8 77 37)"/>
+      <rect x="98" y="34" width="22" height="16" rx="2" fill="#38bdf8" transform="rotate(8 109 42)"/>
+      <text x="80" y="88" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Rodillos inclinados 2° →</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:10.5px;font-weight:700;color:#7c3aed;margin-bottom:3px">Pallet Shuttle (FIFO/LIFO)</div>
+    <svg viewBox="0 0 160 95" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="62" x2="142" y2="62" stroke="#475569" stroke-width="3.5"/>
+      <rect x="52" y="48" width="38" height="12" rx="3" fill="#7c3aed"/>
+      <rect x="56" y="26" width="30" height="20" rx="2" fill="#f59e0b"/>
+      <rect x="100" y="38" width="30" height="20" rx="2" fill="#f59e0b" opacity="0.7"/>
+      <text x="80" y="88" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Carro eléctrico · Hasta 40 m</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Comparativa visual de los 5 sistemas de almacenaje en bloque de base fija y su gestión de stock (LIFO / FIFO).</figcaption>
+</figure>
+
   <div class="ub">
     <div class="topic-sep">
       <h3>Tema 1 · Clasificación de Sistemas de Almacenamiento y Alta Densidad</h3>
