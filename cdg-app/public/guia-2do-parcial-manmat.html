@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manejo de Materiales · Guía Maestra 2º Parcial</title>
-<meta name="description" content="Guía completa del 2º Parcial de Manejo de Materiales y Distribución en Planta (UTN - Cátedra Grimolizzi). Incluye último parcial Noviembre 2026, teoría de filminas, esquemas y 208 preguntas desplegables.">
+<meta name="description" content="Guía completa del 2º Parcial de Manejo de Materiales y Distribución en Planta (UTN - Cátedra Grimolizzi). Incluye último parcial Noviembre 2026, teoría de filminas, esquemas y 217 preguntas desplegables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -157,6 +157,32 @@ details.q .qbody blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid
 details.q .qbody code{font-family:ui-monospace,Consolas,monospace;background:var(--VI2);color:var(--VI);padding:1px 5px;border-radius:4px;font-size:14px}
 /* Lightbox */
 #lb{display:none;position:fixed;inset:0;z-index:100;background:rgb(12 17 23/.86);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+/* Random Quiz / Practice Simulator */
+.sim-card{border-top:5px solid var(--ES)}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.sim-chips button{font:600 13.5px "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;transition:all .15s}
+.sim-chips button:hover{border-color:var(--ES);background:var(--soft)}
+.sim-chips button[aria-pressed=true]{background:var(--ES);border-color:var(--ES);color:#fff}
+.sim-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:13.5px;font-weight:700}
+.sim-stat{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:5px 11px;color:var(--mute)}
+.sim-stat b{color:var(--ink);margin-left:4px;font-variant-numeric:tabular-nums}
+.sim-stat.ok b{color:var(--PN)}.sim-stat.rep b{color:var(--AF)}
+.sim-stage{background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px}
+.sim-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sim-q{font-family:Montserrat,"Source Sans 3",sans-serif;font-size:clamp(17px,2vw,20px);font-weight:800;line-height:1.3;margin:0 0 14px}
+.sim-ans{display:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--PN);border-radius:10px;padding:14px 16px;margin:12px 0 14px}
+.sim-ans.show{display:block}
+.sim-ans p{margin:6px 0}.sim-ans ul,.sim-ans ol{padding-left:20px;margin:6px 0 10px}.sim-ans li{margin:4px 0}
+.sim-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.sim-btn{font:700 14.5px "Source Sans 3",sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .15s}
+.sim-btn:hover{background:var(--soft);border-color:var(--VI)}
+.sim-btn.primary{background:var(--VI);border-color:var(--VI);color:#fff}
+.sim-btn.primary:hover{filter:brightness(1.08)}
+.sim-btn.good{background:var(--PN2);border-color:var(--PN);color:var(--PN)}
+.sim-btn.good:hover{background:var(--PN);color:#fff}
+.sim-btn.again{background:var(--AF2);border-color:var(--AF);color:var(--AF)}
+.sim-btn.again:hover{background:var(--AF);color:#fff}
+.sim-hint{font-size:13px;color:var(--mute);margin-top:10px}
 #lb.on{display:flex}
 #lb .lbc{max-width:92vw;max-height:92vh;text-align:center;position:relative}
 #lb img{max-width:100%;max-height:82vh;border-radius:12px;background:#fff;box-shadow:0 12px 40px rgb(0 0 0/.5)}
@@ -336,6 +362,10 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   </div>
   <nav id="toc">
     <div class="ng">
+      <p style="--c:var(--ES)">Modo Práctica</p>
+      <a href="#simulador"><i style="background:var(--ES)">🎲</i>Preguntas aleatorias</a>
+    </div>
+    <div class="ng">
       <p style="--c:var(--PC)">Parte 1 · Noviembre 2026</p>
       <a href="#nov2026"><i style="background:var(--PC)">NEW</i>Último 2º Parcial (11 temas)</a>
     </div>
@@ -370,14 +400,52 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <div class="hero">
   <p class="kick">Manejo de Materiales y Distribución en Planta · Cátedra Grimolizzi · 2º Parcial</p>
   <h1>Guía Maestra del 2º Parcial</h1>
-  <p>Todas las unidades del segundo parcial con teoría directa de las filminas oficiales, esquemas y gráficos extraídos de los PDFs, formulario técnico y <b>208 preguntas de parciales y finales</b> con respuesta desplegable — actualizado con las <b>11 preguntas del Parcial Noviembre 2026</b>.</p>
+  <p>Todas las unidades del segundo parcial con teoría directa de las filminas oficiales, esquemas y gráficos extraídos de los PDFs, formulario técnico y <b>217 preguntas de parciales y finales</b> con respuesta desplegable — actualizado con las <b>11 preguntas del Parcial Noviembre 2026</b>.</p>
   <div class="parts">
+    <a href="#simulador" style="--c:var(--ES)"><b>🎲</b><span>Modo Práctica</span><small>preguntas aleatorias de a 1</small></a>
     <a href="#nov2026" style="--c:var(--PC)"><b>🔥</b><span>Noviembre 2026</span><small>11 preguntas recién tomadas</small></a>
     <a href="#practica-tp4" style="--c:var(--AF)"><b>⚙️</b><span>Práctica TP4</span><small>Transportador Aéreo paso a paso</small></a>
-    <a href="#formulas" style="--c:var(--VI)"><b>ƒ</b><span>Fórmulas clave</span><small>MESH, TP4, Schedule, B31.3</small></a>
-    <a href="#u3" style="--c:var(--PN)"><b>7</b><span>Unidades (208 preg.)</span><small>U3, U4, U5, U6, U7.5, U11, U12</small></a>
+    <a href="#u3" style="--c:var(--PN)"><b>7</b><span>Unidades (217 preg.)</span><small>teoría, esquemas y fórmulas</small></a>
   </div>
 </div>
+
+<div class="part" style="--c:var(--ES)"><span>Práctica</span><h2>Simulador de Preguntas Aleatorias</h2></div>
+<section id="simulador" class="blk sim-card">
+  <h2>Practicá de a 1 pregunta aleatoria</h2>
+  <p class="lead">Elegí todas las unidades o filtrá por una unidad puntual. El mazo se mezcla aleatoriamente sin repetir hasta completar la ronda. Pensá tu respuesta, tocá <b>Ver respuesta</b> y marcá si la sabías o querés volver a verla más adelante.</p>
+
+  <div class="sim-chips" id="simFilters" role="group" aria-label="Filtrar unidad para práctica aleatoria">
+    <button type="button" data-u="ALL" aria-pressed="true">Todas</button>
+    <button type="button" data-u="nov2026" aria-pressed="false">🔥 Nov 2026</button>
+    <button type="button" data-u="u3" aria-pressed="false">U3 Graneles</button>
+    <button type="button" data-u="u4" aria-pressed="false">U4 Unidades</button>
+    <button type="button" data-u="u5" aria-pressed="false">U5 Fluidos</button>
+    <button type="button" data-u="u6" aria-pressed="false">U6 Residuos</button>
+    <button type="button" data-u="u7" aria-pressed="false">U7.5 Almacenaje</button>
+    <button type="button" data-u="u11" aria-pressed="false">U11 Transp. Ext.</button>
+    <button type="button" data-u="u12" aria-pressed="false">U12 IA</button>
+  </div>
+
+  <div class="sim-stats">
+    <span class="sim-stat">Mazo:<b id="simPos">0 / 0</b></span>
+    <span class="sim-stat ok">Sabidas:<b id="simOk">0</b></span>
+    <span class="sim-stat rep">A repasar:<b id="simRep">0</b></span>
+  </div>
+
+  <div class="sim-stage">
+    <div class="sim-meta" id="simMeta"></div>
+    <div class="sim-q" id="simQ">Cargando mazo de preguntas…</div>
+    <div class="sim-ans" id="simAns"></div>
+    <div class="sim-actions">
+      <button type="button" class="sim-btn primary" id="simToggle">👁️ Ver respuesta</button>
+      <button type="button" class="sim-btn good" id="simKnow">✅ La sabía</button>
+      <button type="button" class="sim-btn again" id="simAgain">🔁 Repasar después</button>
+      <button type="button" class="sim-btn" id="simNext">🎲 Siguiente aleatoria</button>
+      <button type="button" class="sim-btn" id="simReset" style="margin-left:auto">↺ Mezclar de nuevo</button>
+    </div>
+    <div class="sim-hint">Atajos de teclado: <b>Espacio</b> para ver/ocultar respuesta · <b>→</b> para pasar a otra pregunta aleatoria.</div>
+  </div>
+</section>
 
 <div class="part" style="--c:var(--PC)"><span>Parte 1</span><h2>Último 2º Parcial · Noviembre 2026</h2></div>
 <section id="nov2026" class="blk" style="border-top:5px solid var(--PC)">
@@ -886,13 +954,13 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <div class="part" style="--c:var(--VI)"><span>Parte 3</span><h2>Buscador y Fórmulas Clave</h2></div>
 <section id="buscador" class="blk">
   <h2>Buscador instantáneo de toda la guía</h2>
-  <p class="lead">Filtrá al instante entre las <b>219 preguntas</b> por palabra clave, norma o fórmula (por ejemplo: <i>mesh</i>, <i>trilateral</i>, <i>shuttle</i>, <i>pasos</i>, <i>techo flotante</i>, <i>schedule</i>, <i>cavitación</i>, <i>manifiesto</i>, <i>contaminación</i>, <i>generativa</i>).</p>
+  <p class="lead">Filtrá al instante entre las <b>228 preguntas</b> por palabra clave, norma o fórmula (por ejemplo: <i>mesh</i>, <i>trilateral</i>, <i>shuttle</i>, <i>pasos</i>, <i>techo flotante</i>, <i>schedule</i>, <i>cavitación</i>, <i>manifiesto</i>, <i>contaminación</i>, <i>generativa</i>).</p>
   <div class="tools">
     <input id="globalSearch" type="search" placeholder="Buscar tema, pregunta, norma o fórmula…" aria-label="Buscar en toda la guía">
     <button type="button" class="pill esq-pill-cta" onclick="openEsquemaOverlay()">🌳 Súper Esquema</button>
     <button type="button" class="pill" id="expandAllBtn">Expandir todas</button>
     <button type="button" class="pill" id="collapseAllBtn">Contraer todas</button>
-    <span class="small" id="searchCount">219 preguntas visibles</span>
+    <span class="small" id="searchCount">228 preguntas visibles</span>
   </div>
 </section>
 
@@ -905,8 +973,8 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
       <p class="esq-sub">Árbol interactivo completo de la guía: abrí cada <b>Unidad / Bloque</b> → desplegá cada <b>Tema</b> → consultá su síntesis teórica, esquemas y todas las <b>Preguntas y Respuestas</b> adentro.</p>
     </div>
     <div class="esq-head-r">
-      <span class="esq-chip esq-chip-info" id="esqStatsChip">9 Bloques · 51 Temas · 226 Preguntas</span>
-      <span class="esq-chip esq-chip-prog" id="esqProgChip">✓ 0 / 226 repasadas</span>
+      <span class="esq-chip esq-chip-info" id="esqStatsChip">9 Bloques · 51 Temas · 235 Preguntas</span>
+      <span class="esq-chip esq-chip-prog" id="esqProgChip">✓ 0 / 235 repasadas</span>
       <button type="button" class="esq-abtn esq-open-btn" onclick="openEsquemaOverlay()" title="Abrir en vista flotante">⛶ Vista flotante</button>
       <button type="button" class="esq-abtn esq-close-btn" onclick="closeEsquemaOverlay()" title="Cerrar (Esc)">✕ Cerrar</button>
     </div>
@@ -1067,7 +1135,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   <header class="uh">
     <span class="un">U3</span>
     <h2>Manejo de Graneles y Granulometría</h2>
-    <span class="uq">29 preguntas</span>
+    <span class="uq">30 preguntas</span>
   </header>
   <p class="lead">Granulometría MESH, ángulo de reposo, cintas en artesa, elevadores a cangilones, roscas, Redler y fase densa</p>
   <div class="ub">
@@ -1138,6 +1206,12 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
      $$25{,}4 = 22{,}08 + 2 \cdot d$$
      $$2 \cdot d = 25{,}4 - 22{,}08 = 3{,}32\text{ mm}$$
      $$d = \frac{3{,}32}{2} = \mathbf{1{,}66\text{ mm}}$$
+<p>#### Caso Práctico C: Despeje de diámetro de alambre ($d$) para Mesh 6
+<blockquote class="guide-quote"><strong>Enunciado de Examen:</strong> <em>"Determinar el diámetro del alambre de una malla <strong>Mesh 6</strong>, siendo la apertura de la malla <strong>$a = 3{,}36\text{ mm}$</strong>."</em></blockquote></p>
+<ul class="guide-list"><li class="ul-item"><strong>Resolución:</strong></li>
+  </ul>$$25{,}4 = \text{Mesh} \cdot (a + d) \implies 25{,}4 = 6 \cdot (3{,}36 + d)$$
+  $$\frac{25{,}4}{6} = 3{,}36 + d \implies 4{,}233 = 3{,}36 + d$$
+  $$d = 4{,}233 - 3{,}36 = \mathbf{0{,}873\text{ mm}}$$
 <p>---</p>
           </div>
         </details>
@@ -1527,9 +1601,13 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <img src="img_2p/u3_elevador_cangilones.webp" alt="Elevador a cangilones: descarga centrífuga de alta velocidad vs. descarga positiva continua" loading="lazy">
           <figcaption>Elevador a cangilones: descarga centrífuga de alta velocidad vs. descarga positiva continua</figcaption>
         </figure>
+        <figure class="chart" onclick="openLB('img_2p/u3_cangilones_gravedad.webp','Elevadores a cangilones continuos: descarga por gravedad libre vs. gravedad dirigida (U3 Filmina 62)')">
+          <img src="img_2p/u3_cangilones_gravedad.webp" alt="Elevadores a cangilones continuos: descarga por gravedad libre vs. gravedad dirigida (U3 Filmina 62)" loading="lazy">
+          <figcaption>Elevadores a cangilones continuos: descarga por gravedad libre vs. gravedad dirigida (U3 Filmina 62)</figcaption>
+        </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 4 <span>3 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 4 <span>4 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -1569,6 +1647,24 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="2"><strong>Materiales Muy Húmedos o Cohesivos:</strong> (Como arcillas húmedas o lodos) que al no soltarse fácilmente por fuerza centrífuga requieren vaciarse suavemente por gravedad invertida.</li>
 <li class="ol-item" value="3"><strong>Materiales de Alta Granulometría:</strong> Trozos de mineral o rocas grandes que trabarían o romperían el cangilón si se intentara cargarlos por dragado.</li>
 <p></ol>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 21 bis: Elevador por Cangilones Continuo: Descarga por Gravedad Libre vs. Gravedad Dirigida</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso), Diapositivas Oficiales G-UT03-01 (Filminas 62 y 64).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>En los elevadores a cangilones continuos de baja velocidad ($0{,}5\text{ a }1\text{ m/s}$, utilizados para materiales frágiles, muy húmedos o de alta granulometría con carga directa desde tolva), la diferencia entre ambos sistemas de descarga radica en el montaje de los cangilones y la trayectoria de caída:
+<ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Descarga por Gravedad Libre:</strong></li>
+</ol><ul class="guide-list"><li class="ul-item">Los cangilones se montan con un <strong>pequeño espaciado</strong> entre sí.</li>
+<li class="ul-item">Para lograr que el material caiga limpio hacia la boca de salida sin chocar con el cangilón inferior, <strong>la rama libre (ramal de retorno) debe desviarse de la vertical</strong> mediante una polea deflectora.</li>
+</ul><ol class="guide-ordered-list"><li class="ol-item" value="2"><strong>Descarga por Gravedad Dirigida:</strong></li>
+</ol><ul class="guide-list"><li class="ul-item">Los cangilones (tipo <strong>de escamas</strong>, con base sin redondear) se montan <strong>en forma continua sin espaciamiento</strong> entre ellos.</li>
+<li class="ul-item">Al girar sobre el tambor de cabeza, el material cae suavemente utilizando <strong>el lomo (parte inferior/posterior) del cangilón precedente como plano inclinado o tolva de descarga</strong> que dirige el grano hacia la boca de salida, ideal para materiales extremadamente frágiles.</li></p>
+<p></ul>---</p>
           </div>
         </details>
         <details class="q">
@@ -1738,7 +1834,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   <header class="uh">
     <span class="un">U4</span>
     <h2>Manejo en Unidades e Intralogística</h2>
-    <span class="uq">43 preguntas</span>
+    <span class="uq">46 preguntas</span>
   </header>
   <p class="lead">Colchón de aire, ruedas Mecanum, Power &amp; Free, pasos de cadena aérea, EOM, MDR, cables, eslingas y trabajo en altura</p>
   <div class="ub">
@@ -1754,9 +1850,13 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <img src="img_2p/u4_colchon_aire_etapas.webp" alt="Fases operativas del cojín de aire: reposo, inflado, sustentación y almohadillas landing pads" loading="lazy">
           <figcaption>Fases operativas del cojín de aire: reposo, inflado, sustentación y almohadillas landing pads</figcaption>
         </figure>
+        <figure class="chart" onclick="openLB('img_2p/u4_colchon_seccion_fuga.webp','Colchón de aire: Fuerza de sustentación (F = p·S) y Sección de fuga (Sf = l·h) — U4.1 Filmina 6')">
+          <img src="img_2p/u4_colchon_seccion_fuga.webp" alt="Colchón de aire: Fuerza de sustentación (F = p·S) y Sección de fuga (Sf = l·h) — U4.1 Filmina 6" loading="lazy">
+          <figcaption>Colchón de aire: Fuerza de sustentación (F = p·S) y Sección de fuga (Sf = l·h) — U4.1 Filmina 6</figcaption>
+        </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 1 <span>5 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 1 <span>6 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -1788,6 +1888,24 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item">Es <strong>inversamente proporcional</strong> al perímetro del cojín ($L$), dado que al aumentar la superficie del colchón la presión específica requerida disminuye.</li>
 <li class="ul-item"><strong>Razón de la geometría circular:</strong> Los módulos circulares son los más eficientes energéticamente porque maximizan la relación Superficie/Perímetro ($S/L = D/4$), reduciendo al mínimo la fuga perimetral de aire.</li>
 <p></ul>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 1 bis: Sección de Fuga de un Colchón de Aire y Autorregulación de Estabilidad</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso), Diapositivas Oficiales G-UT04-01 (Filminas 6, 7 y 8).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Fuerza de Sustentación:</strong> $F = p \cdot S$, donde $p$ es la presión efectiva del colchón y $S$ la superficie efectiva de apoyo.</li>
+<li class="ol-item" value="2"><strong>Sección de Fuga ($S_f$):</strong> Es el área perimetral lateral por donde escapa el aire comprimido entre el borde inferior de la campana y el suelo:</li>
+     </ol>$$S_f = l \cdot h$$
+     Donde:
+<ul class="guide-list"><li class="ul-item"><strong>$h$:</strong> Luz o altura libre entre el borde inferior del colchón y el piso (función del caudal de aire de alimentación).</li>
+<li class="ul-item"><strong>$l$:</strong> Longitud del perímetro del colchón de aire.</li>
+</ul><ol class="guide-ordered-list"><li class="ol-item" value="3"><strong>Estabilidad automática y potencia:</strong> A un incremento de carga corresponde una reducción instantánea de $h$ y, por ende, de la sección de fuga $S_f$, lo que eleva la presión interna $p$ hasta restablecer automáticamente el equilibrio (siempre que la rugosidad del piso no supere a $h$). La potencia requerida es <strong>directamente proporcional a la carga y a la altura de fuga ($h$)</strong> e <strong>inversamente proporcional al perímetro ($l$)</strong>; por ello predominan los colchones circulares (máxima relación superficie/perímetro).</li>
+<p></ol>---</p>
           </div>
         </details>
         <details class="q">
@@ -2013,6 +2131,14 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <img src="img_2p/u4_eom_monorriel.webp" alt="Electric Overhead Monorail (EOM): carros autopropulsados con control box trifásico inteligente" loading="lazy">
           <figcaption>Electric Overhead Monorail (EOM): carros autopropulsados con control box trifásico inteligente</figcaption>
         </figure>
+        <figure class="chart" onclick="openLB('img_2p/u4_perfiles_power_vs_pf.webp','Perfiles de sustentación: Power (I-Beam) vs. Power &amp; Free (vía arrastre + 2 perfiles U enfrentados) — U4.3 Filmina 34')">
+          <img src="img_2p/u4_perfiles_power_vs_pf.webp" alt="Perfiles de sustentación: Power (I-Beam) vs. Power &amp; Free (vía arrastre + 2 perfiles U enfrentados) — U4.3 Filmina 34" loading="lazy">
+          <figcaption>Perfiles de sustentación: Power (I-Beam) vs. Power &amp; Free (vía arrastre + 2 perfiles U enfrentados) — U4.3 Filmina 34</figcaption>
+        </figure>
+        <figure class="chart" onclick="openLB('img_2p/u4_trolleys_power_free.webp','Trolleys Power &amp; Free: Trolley empujador/arrastre y Trolley porta-carga (delantero arrastrado + trasero desenganche) — U4.3 Filmina 35')">
+          <img src="img_2p/u4_trolleys_power_free.webp" alt="Trolleys Power &amp; Free: Trolley empujador/arrastre y Trolley porta-carga (delantero arrastrado + trasero desenganche) — U4.3 Filmina 35" loading="lazy">
+          <figcaption>Trolleys Power &amp; Free: Trolley empujador/arrastre y Trolley porta-carga (delantero arrastrado + trasero desenganche) — U4.3 Filmina 35</figcaption>
+        </figure>
         <figure class="chart" onclick="openLB('img_2p/u4_pasos_cadena_aerea.webp','Clases de pasos en transportadores aéreos: Paso de la cadena (Pc: 2&quot;, 3&quot;, 4&quot;, 6&quot;)')">
           <img src="img_2p/u4_pasos_cadena_aerea.webp" alt="Clases de pasos en transportadores aéreos: Paso de la cadena (Pc: 2&quot;, 3&quot;, 4&quot;, 6&quot;)" loading="lazy">
           <figcaption>Clases de pasos en transportadores aéreos: Paso de la cadena (Pc: 2&quot;, 3&quot;, 4&quot;, 6&quot;)</figcaption>
@@ -2023,7 +2149,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 3 <span>10 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 3 <span>11 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -2064,6 +2190,25 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
      <em> <strong>Principio de Acumulación:</strong> Cuando un trole se detiene en un puesto de trabajo mediante un retén neumático (</em>stop* mecánico) o hace contacto con el carro precedente, el carro delantero del trole que viene detrás monta su balancín sobre la leva inclinada trasera del carro detenido. Esto hace <strong>pivotar hacia abajo el perno de enganche, desacoplándolo mecánicamente del empujador de la cadena</strong>.
      <em> <strong>Resultado Operativo:</strong> La cadena motriz superior sigue marchando ininterrumpidamente a velocidad constante, mientras los troles inferiores se acumulan en fila sin golpearse (</em>buffer* de acumulación en pulmones de pintura, hornos de secado o inspección).
 <p>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 12 bis: Perfiles de Sustentación y Trolleys en Power vs. Power &amp; Free</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Exámenes impresos), Diapositivas Oficiales G-UT04-03 (Filminas 34 y 35).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Diferencias en el Perfil de Sustentación (Esquema Estructural):</strong></li>
+     </ol><em> <strong>Sistema Power (Simple):</strong> Utiliza un <strong>único perfil estructural</strong> (típicamente perfil doble T / </em>I-Beam* o perfil cerrado Unibilt) que sirve simultáneamente de vía de rodadura para los trolleys y sostén de la cadena y la carga.
+<ul class="guide-list"><li class="ul-item"><strong>Sistema Power & Free (Doble Vía):</strong> Combina <strong>dos perfiles superpuestos</strong>:</li>
+</ul><ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Vía superior (de arrastre / Power):</strong> Perfil similar al del sistema Power (viga <em>I-Beam</em>) donde corre la cadena motriz con sus trolleys empujadores.</li>
+<li class="ol-item" value="2"><strong>Vía inferior (de trolley / Free):</strong> Compuesta por <strong>dos perfiles U enfrentados</strong> que forman una pista cerrada de rodadura independiente para los trolleys porta-carga (permitiendo desvíos, cambios de velocidad y acumulación).</li>
+<li class="ol-item" value="2"><strong>Tipos de Trolleys en un Sistema Power & Free:</strong></li>
+</ol><ul class="guide-list"><li class="ul-item"><strong>Trolley Empujador o de Arrastre (vía superior):</strong> Sostiene la cadena principal motriz y posee un empujador (perrillo) que transmite el movimiento a los carros inferiores.</li>
+<li class="ul-item"><strong>Trolleys Porta-Carga (vía inferior):</strong> Conjunto de <strong>dos trolleys unidos por una barra de carga (Load Bar)</strong> donde el <strong>trolley delantero</strong> es el arrastrado por el empujador y el <strong>trolley trasero</strong> incorpora la leva o dispositivo mecánico de desenganche que desacopla el conjunto cuando alcanza a otro carro detenido (acumulación).</li>
+<p></ul>---</p>
           </div>
         </details>
         <details class="q">
@@ -2281,9 +2426,13 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <img src="img_2p/u4_rodillos_mdr_acumulacion.webp" alt="Rodillos motorizados MDR con tecnología ZPA (Zero Pressure Accumulation) para cajas y bultos" loading="lazy">
           <figcaption>Rodillos motorizados MDR con tecnología ZPA (Zero Pressure Accumulation) para cajas y bultos</figcaption>
         </figure>
+        <figure class="chart" onclick="openLB('img_2p/u4_flat_top_liviano.webp','Transportadores de piso Flat Top / Slat Top Livianos: bandas plásticas modulares 3D — U4.4 Filmina 11')">
+          <img src="img_2p/u4_flat_top_liviano.webp" alt="Transportadores de piso Flat Top / Slat Top Livianos: bandas plásticas modulares 3D — U4.4 Filmina 11" loading="lazy">
+          <figcaption>Transportadores de piso Flat Top / Slat Top Livianos: bandas plásticas modulares 3D — U4.4 Filmina 11</figcaption>
+        </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 4 <span>8 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 4 <span>9 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -2338,6 +2487,20 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <div class="qbody">
             <div class="table-responsive"><table class="guide-table"><thead><tr><th>Característica / Parámetro</th><th>Flat-Top Conveyor (Placas Rasantes)</th><th>Slat Conveyor (Tablillas Sobreelevadas)</th></tr></thead><tbody><tr><td><strong>Cota de Montaje</strong></td><td><strong>Rasante al piso:</strong> Se instala soterrado dentro de una fosa de hormigón para que la cara superior coincida exactamente con el nivel de piso.</td><td><strong>Sobreelevado:</strong> Se instala sobre patas estructurales elevadas respecto del suelo de la nave.</td></tr><tr><td><strong>Superficie de Trabajo</strong></td><td>Placas planas unidas continuas de acero o fundición que forman una cinta sólida sobre la cual <strong>pueden caminar personas y pisar ruedas de autos</strong>.</td><td>Tablillas de acero, madera o plástico montadas sobre cadenas, con separaciones físicas entre sí.</td></tr><tr><td><strong>Flexibilidad de Trayecto</strong></td><td><strong>Nula / Rigidez Absoluta:</strong> Limitado casi exclusivamente a trayectorias rectas horizontales.</td><td><strong>Alta Flexibilidad Espacial:</strong> Admite trayectos tridimensionales, con cambios de nivel, ascensos, descensos y curvas.</td></tr><tr><td><strong>Impacto en el Layout</strong></td><td><strong>Excelente tránsito transversal:</strong> Autoelevadores y zorras pueden cruzar por encima del transportador sin dañarlo ni detenerlo.</td><td><strong>Barrera Física Continua:</strong> Divide la nave al medio e impide el tránsito peatonal o de vehículos rodantes transversales.</td></tr><tr><td><strong>Costo de Instalación</strong></td><td>Muy alto costo inicial debido a las obras civiles de apertura de fosas de hormigón y canaletas de retorno.</td><td>Bajo a moderado; se amura directamente sobre la losa existente sin obras civiles destructivas.</td></tr><tr><td><strong>Aplicación Típica</strong></td><td>Fin de línea de montaje automotriz, prueba de rodadura e inspección final de vehículos.</td><td>Transporte de partes, motores, prensas, ensamble de electrodomésticos y embotelladoras.</td></tr></tbody></table></div>
 <p>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 22 bis: Transportador de Piso Tipo Flat Top Liviano (Flat Top / Slat Top Livianos)</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso), Diapositivas Oficiales G-UT04-04 (Filminas 11 y 12).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <ul class="guide-list"><li class="ul-item"><strong>Definición constructiva:</strong> Son básicamente <strong>bandas plásticas cerradas formadas por eslabones encadenados</strong> de diseño modular (en contraste con el Flat Top pesado de placas metálicas embutidas al ras del piso para vehículos).</li>
+<li class="ul-item"><strong>Capacidades de trazado:</strong> Su diseño modular permite <strong>rutas complejas en el espacio tridimensional</strong> (curvas horizontales, pendientes, espirales), realizando desconexión de puntos, transiciones y acumulaciones con un <strong>único transportador</strong>.</li>
+<li class="ul-item"><strong>Ventajas operativas:</strong> Equipos de altísima flexibilidad frente a cambios en las líneas de producción (packaging, botellas, cajas, piezas livianas), con implementaciones rápidas, silenciosas, higiénicas y económicas.</li>
+<p></ul>---</p>
           </div>
         </details>
         <details class="q">
@@ -2787,7 +2950,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   <header class="uh">
     <span class="un">U5</span>
     <h2>Manejo y Transporte de Fluidos</h2>
-    <span class="uq">29 preguntas</span>
+    <span class="uq">30 preguntas</span>
   </header>
   <p class="lead">Caños vs. tubos normalizados, Schedule, ASME B31.3, costuras, bridas, válvulas, cavitación, tanques techo flotante y aire comprimido</p>
   <div class="ub">
@@ -3222,7 +3385,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 6 <span>3 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 6 <span>4 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -3266,6 +3429,20 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="5"><strong>Válvula de Retención (Check Valve):</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Mecanismo automático accionado por la propia energía cinética y presión del fluido. La clapeta bascula con el flujo hacia adelante; si el fluido se detiene o intenta retornar, el propio peso del disco y la presión inversa sellan la válvula sobre su asiento protegiendo a las bombas de la rotación inversa y el golpe de ariete.</li>
 <p></ul>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 20 bis: Válvulas Aptas para Regular Flujos (Esclusa vs. Globo vs. Aguja vs. Mariposa)</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso, opción múltiple), Diapositivas Oficiales G-UT05-01 (Filminas 59 a 62).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>Ante la pregunta de examen: <em>"Indicar con cuáles de las siguientes válvulas se puede regular flujos: a) Esclusa, b) Globo, c) Aguja, d) Mariposa"</em>:
+<ul class="guide-list"><li class="ul-item"><strong>SÍ permiten regular flujo:</strong> <strong>b) Globo</strong> (diseñada para interrumpir o regular flujo con control y estanqueidad), <strong>c) Aguja</strong> (control muy preciso de caudal en diámetros pequeños) y <strong>d) Mariposa</strong> (apertura de cuarto de vuelta utilizada para obturar y regular flujo, ideal en grandes diámetros).</li>
+  </ul><em> <strong>NO permite regular flujo:</strong> <strong>a) Esclusa (Compuerta)</strong> — únicamente trabaja en posición normal abierta o normal cerrada (</em>On/Off*); si se la deja semiabierta para estrangular, el disco vibra, sufre erosión y cavitación.</p>
+<p>---</p>
           </div>
         </details>
         <details class="q">
@@ -3502,7 +3679,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   <header class="uh">
     <span class="un">U6</span>
     <h2>Gestión de Residuos, Efluentes y Emisiones</h2>
-    <span class="uq">27 preguntas</span>
+    <span class="uq">30 preguntas</span>
   </header>
   <p class="lead">Ley 24.051, Manifiesto, incompatibilidades, patogénicos 5 pasos, PCBs, radiactivos (actividad Bq), CEAMSE, barros y mangas</p>
   <div class="ub">
@@ -3664,7 +3841,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 3 <span>3 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 3 <span>4 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -3685,6 +3862,23 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="3"><strong>Techo y Ventilación:</strong> Techo para evitar que el agua de lluvia llene las bateas de contención y ventilación natural cruzada a cuatro vientos (o forzada antideflagrante ATEX) para evitar acumulación de vapores explosivos o tóxicos.</li>
 <li class="ol-item" value="4"><strong>Instalación Eléctrica Antiexplosiva:</strong> Luminarias, tomas e interruptores antiexplosivos con clasificación de área según norma NEC / IEC.</li>
 <li class="ol-item" value="5"><strong>Elementos de Seguridad Inmediata:</strong> Duchas de emergencia con lavaojos en el exterior del depósito, kit absorbente para derrames (arena, sepiolita o vermiculita), extintores triclase ABC o de espuma y sistema de alarma.</li></p>
+<p></ol>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 8 bis: Plan de Contingencia para el Almacenamiento de Residuos Peligrosos</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso), Presentación Oficial G-UT06-01 (Filmina 14).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>Según las filminas de cátedra (Filmina 14), el <strong>Plan de Contingencia</strong> en depósitos de almacenamiento de residuos peligrosos debe cumplir las siguientes características obligatorias:
+<ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Específico por tipo de residuo:</strong> Debe existir un plan contemplando los riesgos concretos de <strong>cada tipo de residuo almacenado</strong> (inflamable, corrosivo, tóxico, reactivo).</li>
+<li class="ol-item" value="2"><strong>Accesibilidad inmediata:</strong> Debe estar disponible en <strong>lugar visible y de fácil acceso</strong> dentro o junto al depósito para cualquier operario o brigadista.</li>
+<li class="ol-item" value="3"><strong>Procedimientos operativos claros:</strong> Debe detallar paso a paso los <strong>procedimientos de actuación ante accidentes, incendios o derrames</strong> (contención, neutralización, evacuación y disposición del material absorbente contaminado).</li>
+<li class="ol-item" value="4"><strong>Contactos y equipo de respuesta:</strong> Debe indicar explícitamente los <strong>teléfonos/contactos de emergencia</strong> (bomberos, centro toxicológico, ART, responsable ambiental) y el <strong>equipo de respuesta</strong> disponible (kits antiderrame, EPP químicos, duchas/lavaojos, extintores).</li>
+<li class="ol-item" value="5"><strong>Complemento documental (Registro de Inventario):</strong> Acompañado de un registro actualizado y verificable de áreas diferenciadas, posiciones ocupadas y cantidades recibidas, almacenadas y despachadas a disposición de la autoridad.</li></p>
 <p></ol>---</p>
           </div>
         </details>
@@ -4027,7 +4221,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 9 <span>4 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 9 <span>5 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -4067,6 +4261,28 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="4"><strong>pH y Temperatura:</strong> Límites admisibles: $pH$ entre $6{,}5$ y $8{,}5$ y temperatura $< 35^\circ\text{C}$ (para evitar choques térmicos y acidificación del cuerpo receptor).</li>
 <li class="ol-item" value="5"><strong>Contaminantes Inorgánicos y Metales Pesados:</strong> Cromo hexavalente ($Cr^{+6}$), Plomo, Cadmio, Mercurio, Arsénico, Cianuros y Fenoles; son tóxicos acumulativos con límites normativos estrictos del orden de microgramos o fracciones de miligramo por litro.</li></p>
 <p></ol>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 22 bis: Principales Contaminantes Orgánicos e Inorgánicos de las Aguas Residuales</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Examen impreso), Presentación Oficial G-UT06-01 (Filminas 55 y 56).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>Según la clasificación de cátedra (Filminas 55 y 56), los contaminantes de los efluentes líquidos se dividen en:
+<ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Contaminantes Orgánicos:</strong></li>
+</ol><ul class="guide-list"><li class="ul-item"><strong>Aceites y grasas:</strong> Compuestos orgánicos inmiscibles con el agua y de menor densidad que flotan formando películas superficiales que impiden la difusión del oxígeno atmosférico hacia el agua, dificultando la vida acuática.</li>
+<li class="ul-item"><strong>Detergentes (tensoactivos):</strong> Productos orgánicos (generalmente biodegradables) que reducen la tensión superficial del agua y generan espumas.</li>
+<li class="ul-item"><strong>Pesticidas y compuestos orgánicos sintéticos:</strong> Derivados de actividad agroindustrial (persistentes y tóxicos).</li>
+<li class="ul-item"><strong>Materia orgánica biodegradable (carbohidratos, proteínas):</strong> Consumidora de oxígeno disuelto (medida por $\text{DBO}_5$ y $\text{DQO}$).</li>
+</ul><ol class="guide-ordered-list"><li class="ol-item" value="2"><strong>Contaminantes Inorgánicos y Fisicoquímicos:</strong></li>
+</ol><ul class="guide-list"><li class="ul-item"><strong>Acidez y Alcalinidad ($pH$):</strong> El agua neutra tiene $pH = 7$; soluciones con $pH < 7$ (ácidas) o $pH > 7$ (básicas/alcalinas) resultan contaminantes y corrosivas para redes y fauna.</li>
+<li class="ul-item"><strong>Temperatura:</strong> Las aguas residuales industriales suelen salir calientes; por normativa de cátedra la temperatura de volcado <strong>no debe superar los $60^\circ - 65^\circ\text{C}$</strong> (o límites menores según cuerpo receptor) para evitar contaminación térmica y caída del oxígeno disuelto.</li>
+<li class="ul-item"><strong>Sólidos Totales:</strong> Residuo resultante del ensayo de secado de una muestra en estufa a $103^\circ - 105^\circ\text{C}$ (incluye sólidos suspendidos y disueltos).</li>
+<li class="ul-item"><strong>Metales pesados y sales tóxicas:</strong> Cromo ($Cr^{+6}$), Plomo, Mercurio, Cadmio, Arsénico, Cianuros, Nitratos y Fosfatos.</li></p>
+<p></ul>---</p>
           </div>
         </details>
         <details class="q">
@@ -4131,7 +4347,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Tema 10 <span>3 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Tema 10 <span>4 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -4151,6 +4367,28 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="2"><strong>Inmisión (Calidad de Aire Ambiente):</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Es la <strong>concentración de contaminantes presente en el aire atmosférico respirable</strong>, a nivel de suelo o en el entorno circundante, resultante del transporte, dispersión, dilución y transformaciones químicas de todas las emisiones gaseosas presentes en la región geográfica.</li>
 <li class="ul-item"><strong>Unidades típicas:</strong> Microgramos por metro cúbico de aire ambiental $[\mu\text{g/m}^3]$ o partes por millón $[\text{ppm}]$, medidas en estaciones de monitoreo continuo. Está regulada por las "Normas de Calidad de Aire Ambiente" para proteger la salud de la población y el ecosistema receptor.</li></p>
+<p></ul>---</p>
+          </div>
+        </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>Pregunta 25 bis: Clasificación de los Contaminantes Atmosféricos y Ejemplos de Cada Clase</div>
+              <div class="qmeta"><span class="qtag">Parcial / Final Grimolizzi (Tomado en 2 exámenes impresos), Presentación Oficial G-UT06-01 (Filminas 65 a 68).</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>De acuerdo con las filminas de cátedra (Filminas 65 a 68), los contaminantes atmosféricos se clasifican según su <strong>origen</strong>, su <strong>formación</strong> y su <strong>regulación sanitaria</strong>:
+<ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Según su Origen:</strong></li>
+     </ol><em> <strong>Contaminantes Naturales:</strong> Provenientes de fenómenos de la naturaleza sin intervención humana. </em>Ejemplos:* cenizas y gases de erupciones volcánicas ($SO_2$), incendios forestales naturales, polen, esporas, polvo desértico en suspensión, descargas eléctricas (relámpagos) y aerosoles marinos.
+     <em> <strong>Contaminantes Antropogénicos:</strong> Generados por la actividad humana (industria, transporte, energía y agricultura). </em>Ejemplos:* monóxido de carbono ($CO$), dióxido de azufre ($SO_2$), óxidos de nitrógeno ($NO_x$), compuestos orgánicos volátiles ($COV$), material particulado industrial ($PM_{10}$ y $PM_{2{,}5}$) y gases de efecto invernadero ($CO_2$, $CH_4$).
+<ol class="guide-ordered-list"><li class="ol-item" value="2"><strong>Según su Mecanismo de Formación:</strong></li>
+     </ol><em> <strong>Contaminantes Primarios:</strong> Emitidos directamente a la atmósfera desde la fuente emisora. </em>Ejemplos:* $CO$, $SO_2$, $NO$, hollín / material particulado, hidrocarburos no quemados.
+     <em> <strong>Contaminantes Secundarios:</strong> No se emiten directamente sino que se forman en la atmósfera por reacciones químicas o fotoquímicas entre contaminantes primarios. </em>Ejemplos:* ozono troposférico ($O_3$, smog fotoquímico), ácido sulfúrico ($H_2SO_4$) y ácido nítrico ($HNO_3$, lluvia ácida).
+<ol class="guide-ordered-list"><li class="ol-item" value="3"><strong>Categorías Regulatorias Adicionales (Filmina 68):</strong></li>
+</ol><ul class="guide-list"><li class="ul-item"><strong>Contaminantes Prioritarios (Criterio EPA / OMS):</strong> Elementos comunes en el aire respirable considerados más peligrosos y regulados globalmente (ej. $PM_{2{,}5}$, $PM_{10}$, $O_3$, $NO_2$, $SO_2$, $CO$, Plomo).</li>
+<li class="ul-item"><strong>Contaminantes No Cancerígenos:</strong> Se admite legalmente su existencia en emisiones siempre que se mantengan por debajo de niveles umbral sin efectos significativos sobre la salud (ej. ciertos solventes o gases irritantes por debajo de su límite admisible).</li>
+<li class="ul-item"><strong>Contaminantes Cancerígenos / Tóxicos Peligrosos (HAPs):</strong> Sustancias con potencial carcinogénico sujetas a restricción máxima (ej. benceno, dioxinas, furanos, asbesto).</li></p>
 <p></ul>---</p>
           </div>
         </details>
@@ -5745,7 +5983,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
   <header class="uh">
     <span class="un">U7.5</span>
     <h2>Sistemas de Almacenaje y Almacenes Autoportantes</h2>
-    <span class="uq">15 preguntas</span>
+    <span class="uq">16 preguntas</span>
   </header>
   <p class="lead">Cross Docking, almacenamiento en bloque (Drive-In/Through, Push-Back, Dinámicas a rodillos, Pallet Shuttle), selectivas, Cantilever, elevador trilateral vs. transelevador y almacenes autoportantes.</p>
   <div class="ub">
@@ -5771,7 +6009,7 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
         </figure>
       </div>
       <div class="qa">
-        <h4>Preguntas de examen · Unidad 7.5 <span>15 · tocá cada una para ver la respuesta</span></h4>
+        <h4>Preguntas de examen · Unidad 7.5 <span>16 · tocá cada una para ver la respuesta</span></h4>
         <div class="qbar">
           <button type="button" data-qa="open">Mostrar respuestas</button>
           <button type="button" data-qa="close">Ocultar</button>
@@ -5998,13 +6236,28 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
       <p><strong>Carga nominal de apilado:</strong> Carga máxima que puede soportar el pallet inferior apoyado en el suelo durante el apilamiento estático. Es siempre mayor que la carga útil (ej: pallet soporta hasta 4.000 kg en apilamiento sólido sobre piso, pero 1.000–1.500 kg en movimiento o rack).</p>
           </div>
         </details>
+        <details class="q">
+          <summary>
+            <div>
+              <div>FINAL GRIMOLIZZI: Indicar los procesos de picking en las estanterías de pequeñas piezas, describiendo cada uno de estos.</div>
+              <div class="qmeta"><span class="qtag">🔥 PARCIAL / FINAL GRIMOLIZZI (G-UT07-05 Filminas 14 a 16)</span></div>
+            </div>
+          </summary>
+          <div class="qbody">
+            <p>Las estanterías para pequeñas piezas se utilizan para unidades de carga menores a un pallet y se clasifican en <strong>dos procesos de picking</strong> según quién se desplaza:</p>
+<ul>
+  <li><b>1. Proceso Hombre a Producto:</b> El <strong>operario se mueve hacia la pieza</strong> para realizar la extracción. Cuando se procesa gran variedad de referencias con altos consumos, se utilizan <em>estanterías dinámicas para picking</em>: poseen la misma estructura que una estantería de base fija pero con plataformas inclinadas con roldanas o ruedas por donde deslizan las cajas por gravedad (sistema FIFO).</li>
+  <li><b>2. Proceso Producto a Hombre:</b> El <strong>producto se mueve automáticamente hacia el operario</strong> en un puesto ergonómico fijo. Se implementa mediante sistemas de almacenamiento vertical automatizado o <strong>Lanzaderas (Vertical Lift Modules)</strong> de <b>4 m a 15 m de alto</b>, <b>2 m a 4 m de ancho</b> y <b>hasta 2 m de profundidad</b>, que maximizan la densidad y eliminan recorridos del personal.</li>
+</ul>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <b>Aprobamos</b> · Manejo de Materiales y Distribución en Planta (UTN FRBA · Cátedra Grimolizzi) · Guía Maestra 2º Parcial actualizada a Diciembre 2026 (219 preguntas desplegables + esquemas oficiales).
+  <b>Aprobamos</b> · Manejo de Materiales y Distribución en Planta (UTN FRBA · Cátedra Grimolizzi) · Guía Maestra 2º Parcial actualizada a Diciembre 2026 (228 preguntas desplegables + esquemas oficiales).
 </footer>
 </main>
 
@@ -6066,6 +6319,91 @@ gSearch.addEventListener('input',()=>{
 });
 document.getElementById('expandAllBtn').onclick=()=>allQs.forEach(d=>{if(!d.classList.contains('hidden'))d.open=true});
 document.getElementById('collapseAllBtn').onclick=()=>allQs.forEach(d=>d.open=false);
+
+// Random Practice Simulator (Fisher-Yates shuffled deck)
+const unitLabels={nov2026:'🔥 Parcial Nov 2026',u3:'U3 · Graneles',u4:'U4 · Unidades',u5:'U5 · Fluidos',u6:'U6 · Residuos',u7:'U7.5 · Almacenaje',u11:'U11 · Transp. Ext.',u12:'U12 · IA'};
+const simBank=[];
+document.querySelectorAll('section[id] details.q').forEach(d=>{
+  const sec=d.closest('section[id]');
+  if(!sec||sec.id==='practica-tp4')return;
+  const titleEl=d.querySelector('summary > div > div:first-child');
+  const metaEl=d.querySelector('summary .qmeta');
+  const bodyEl=d.querySelector('.qbody');
+  if(!titleEl||!bodyEl)return;
+  simBank.push({
+    unit:sec.id,
+    unitLabel:unitLabels[sec.id]||sec.id.toUpperCase(),
+    title:titleEl.textContent.trim(),
+    metaHtml:metaEl?metaEl.innerHTML:'',
+    bodyHtml:bodyEl.innerHTML
+  });
+});
+let simFilter='ALL',simDeck=[],simIdx=0,simOk=0,simRep=0;
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function buildDeck(){
+  const pool=simFilter==='ALL'?simBank:simBank.filter(x=>x.unit===simFilter);
+  simDeck=shuffle(pool);
+  simIdx=0;
+  renderCard();
+}
+function renderCard(){
+  const qEl=document.getElementById('simQ'),aEl=document.getElementById('simAns'),mEl=document.getElementById('simMeta'),tBtn=document.getElementById('simToggle');
+  document.getElementById('simOk').textContent=simOk;
+  document.getElementById('simRep').textContent=simRep;
+  aEl.classList.remove('show');
+  tBtn.textContent='👁️ Ver respuesta';
+  if(!simDeck.length){
+    document.getElementById('simPos').textContent='0 / 0';
+    mEl.innerHTML='';qEl.textContent='No hay preguntas en este filtro.';aEl.innerHTML='';return;
+  }
+  if(simIdx>=simDeck.length){
+    simDeck=shuffle(simDeck);simIdx=0;
+  }
+  const item=simDeck[simIdx];
+  document.getElementById('simPos').textContent=(simIdx+1)+' / '+simDeck.length;
+  mEl.innerHTML='<span class="qtag utag">'+item.unitLabel+'</span>'+item.metaHtml;
+  qEl.textContent=item.title;
+  aEl.innerHTML=item.bodyHtml;
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([qEl,aEl]).catch(()=>{});}
+}
+function toggleSimAns(){
+  const aEl=document.getElementById('simAns'),tBtn=document.getElementById('simToggle');
+  const open=aEl.classList.toggle('show');
+  tBtn.textContent=open?'🙈 Ocultar respuesta':'👁️ Ver respuesta';
+  if(open&&window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([aEl]).catch(()=>{});}
+}
+document.getElementById('simToggle').onclick=toggleSimAns;
+document.getElementById('simNext').onclick=()=>{simIdx++;renderCard();};
+document.getElementById('simKnow').onclick=()=>{simOk++;simIdx++;renderCard();};
+document.getElementById('simAgain').onclick=()=>{
+  simRep++;
+  if(simDeck.length>1){
+    const cur=simDeck[simIdx];
+    const insertAt=Math.min(simIdx+4,simDeck.length);
+    simDeck.splice(insertAt,0,cur);
+  }
+  simIdx++;renderCard();
+};
+document.getElementById('simReset').onclick=()=>{simOk=0;simRep=0;buildDeck();};
+document.getElementById('simFilters').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-u]');if(!b)return;
+  document.querySelectorAll('#simFilters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+  simFilter=b.dataset.u;simOk=0;simRep=0;buildDeck();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(document.getElementById('super-esquema')?.classList.contains('is-overlay'))return;
+  const simSec=document.getElementById('simulador');
+  const r=simSec.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  if(e.code==='Space'){e.preventDefault();toggleSimAns();}
+  else if(e.code==='ArrowRight'){simIdx++;renderCard();}
+});
+buildDeck();
 
 // Scroll spy + progress bar
 const links=[...document.querySelectorAll('#toc a')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
@@ -6209,7 +6547,6 @@ function collectEsquemaData() {
   const blocks = [];
   const qCounter = { n: 0 };
 
-  // 1. Parcial Noviembre 2026
   const novSec = document.getElementById('nov2026');
   if (novSec) {
     const novQs = collectQuestionsFrom(novSec, 'nov2026', qCounter);
@@ -6235,7 +6572,6 @@ function collectEsquemaData() {
     }
   }
 
-  // 2. Práctica TP4
   const tp4Sec = document.getElementById('practica-tp4');
   if (tp4Sec) {
     const tp4Pasos = document.getElementById('tp4-pasos') || tp4Sec;
@@ -6263,7 +6599,6 @@ function collectEsquemaData() {
     }
   }
 
-  // 3. Unidades U3..U7.5
   document.querySelectorAll('section.unit').forEach(sec => {
     const unitId = sec.id;
     const code = (sec.querySelector('.un')?.textContent || unitId).trim();
@@ -6392,7 +6727,7 @@ function renderEsquemaTree() {
               <div class="esq-ttitle">${highlightEsqText(topic.title, rawQuery)}</div>
             </div>
             <div class="esq-t-r" onclick="event.stopPropagation()">
-              <span class="esq-tbadge">${qParts.length} ${qParts.length === 1 ? 'preg.' : 'preg.'}</span>
+              <span class="esq-tbadge">${qParts.length} preg.</span>
               ${topic.diagrams.length ? `<span class="esq-tbadge">🖼️ ${topic.diagrams.length}</span>` : ''}
               <button type="button" class="esq-go" onclick="esqJumpTo('${escapeEsqHtml(topic.id)}')" title="Ir a este tema en la guía">Ir ↗</button>
             </div>
