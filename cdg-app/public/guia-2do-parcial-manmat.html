@@ -1471,7 +1471,32 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
             <ul class="guide-list"><li class="ul-item"><strong>Concepto:</strong> Es el ángulo que adopta la superficie libre del granel respecto de la horizontal cuando el material entra en movimiento sobre un transportador dinámico (vibración, traslación sobre rodillos de una cinta transportadora).</li>
 <li class="ul-item"><strong>Comportamiento:</strong> Al ponerse en movimiento continuo, las sacudidas provocan un asentamiento y acomodamiento de los granos, lo que produce una <strong>disminución del ángulo de reposo que oscila entre $10^\circ$ y $15^\circ$</strong> respecto del valor estático ($\delta \approx \alpha - 10^\circ \text{ a } 15^\circ$).</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 155" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Pila estática (Ángulo de reposo α) -->
+  <polygon points="30,122 115,42 200,122" fill="#2563eb" opacity="0.22" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Pila dinámica (Ángulo de sobrecarga δ = α - 10° a 15°) -->
+  <polygon points="30,122 115,72 200,122" fill="#f59e0b" opacity="0.55" stroke="#d97706" stroke-width="2.5"/>
+  <line x1="16" y1="122" x2="215" y2="122" stroke="currentColor" stroke-width="2"/>
+  <text x="115" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">Ángulo de Reposo (α · estático)</text>
+  <text x="115" y="106" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#92400e">Dinámico δ ≈ α − (10° a 15°)</text>
+  <text x="115" y="142" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">En reposo varía hasta ±15° (5 factores)</text>
+
+  <!-- Divisor -->
+  <line x1="250" y1="18" x2="250" y2="140" stroke="currentColor" opacity="0.18" stroke-dasharray="4,3"/>
+
+  <!-- Ángulo de inclinación máxima λ -->
+  <line x1="286" y1="122" x2="520" y2="122" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="286" y1="122" x2="510" y2="54" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 355 122 A 70 70 0 0 0 351 102" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+  <text x="372" y="114" font-size="10" font-weight="bold" fill="#ef4444">λ máx (15°–22° lisa)</text>
+  <text x="410" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#059669">Ángulo de Inclinación Máxima (λ)</text>
+  <text x="410" y="142" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Si se supera λ, el granel rueda hacia atrás (tacos: hasta 30°–32°)</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Relación entre los tres ángulos del granel: <strong>Reposo (α)</strong>, <strong>Reacondicionamiento Dinámico (δ)</strong> e <strong>Inclinación Máxima del equipo (λ)</strong>.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1602,7 +1627,45 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <ol class="guide-ordered-list"><li class="ol-item" value="2"><strong>Control de Derrames Laterales:</strong> La concavidad actúa como pared de contención continua que impide que los granos o piedras caigan por los bordes laterales durante la marcha.</li>
 <li class="ol-item" value="3"><strong>Centrado Automático de la Carga:</strong> La gravedad dirige constantemente el árido hacia el fondo de la artesa, garantizando que el centro de masa permanezca alineado en el eje longitudinal de la banda y evitando el desalineamiento lateral.</li></p>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px">1. Banda Plana</div>
+    <svg viewBox="0 0 185 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 38 74 Q 92 48 146 74 Z" fill="#f59e0b" opacity="0.65"/>
+      <line x1="24" y1="76" x2="160" y2="76" stroke="#1e293b" stroke-width="5"/>
+      <rect x="26" y="81" width="132" height="12" rx="3" fill="#94a3b8"/>
+      <text x="92" y="114" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Menor sección · Riesgo derrame</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px">2. En Artesa (20° / 35° / 45°)</div>
+    <svg viewBox="0 0 185 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 34 46 L 64 82 L 120 82 L 150 46 Q 92 18 34 46 Z" fill="#f59e0b" opacity="0.7"/>
+      <polyline points="28,44 62,84 122,84 156,44" fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round"/>
+      <!-- 3 rodillos -->
+      <line x1="24" y1="50" x2="58" y2="90" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+      <line x1="64" y1="92" x2="120" y2="92" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+      <line x1="126" y1="90" x2="160" y2="50" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+      <text x="92" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">+Capacidad · Sin derrame · Centrado</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px">3. Tubular (Pipe Conveyor)</div>
+    <svg viewBox="0 0 185 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- 6 rodillos en hexágono -->
+      <polygon points="92,18 134,42 134,82 92,106 50,82 50,42" fill="none" stroke="#059669" stroke-width="5"/>
+      <!-- Banda cerrada en tubo -->
+      <circle cx="92" cy="62" r="32" fill="#f59e0b" opacity="0.55" stroke="#1e293b" stroke-width="5"/>
+      <path d="M 78 33 A 32 32 0 0 1 106 33" fill="none" stroke="#ef4444" stroke-width="3"/>
+      <text x="92" y="122" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Hermética · Curvas 3D · +Pendiente</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Comparativa de secciones transversales: Banda Plana, en <strong>Artesa</strong> (maximiza área <em>C</em>, evita derrames y centra la carga) y <strong>Tubular (Pipe Conveyor)</strong>.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -1803,7 +1866,47 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Estación de Impacto:</strong> Ubicada bajo la tolva de carga. Los rodillos están recubiertos de anillos de caucho amortiguadores con espaciamiento reducido (<strong>$80\text{ a }250\text{ mm}$</strong>) para absorber la energía cinética de caída del árido y proteger la banda.</li>
 <li class="ul-item"><strong>Estación Autocentrante:</strong> Estación basculante pivotante montada sobre un eje central que se orienta ante desvíos laterales, corrigiendo la trayectoria de la banda. Se coloca cada 30 a 50 metros.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 580 165" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tolva de carga a la izquierda -->
+  <polygon points="36,14 114,14 96,54 54,54" fill="#64748b" opacity="0.45" stroke="#334155" stroke-width="2"/>
+  <text x="75" y="34" text-anchor="middle" font-size="9.5" font-weight="bold" fill="currentColor">TOLVA</text>
+  <!-- Banda -->
+  <line x1="30" y1="68" x2="550" y2="68" stroke="#1e293b" stroke-width="5"/>
+
+  <!-- 1. Estación de IMPACTO (muy juntas bajo tolva, anillos goma) -->
+  <g fill="#ef4444">
+    <circle cx="50" cy="79" r="7"/><circle cx="67" cy="79" r="7"/><circle cx="84" cy="79" r="7"/><circle cx="101" cy="79" r="7"/>
+  </g>
+  <rect x="38" y="92" width="118" height="58" rx="6" fill="#ef4444" opacity="0.1" stroke="#ef4444" stroke-opacity="0.35"/>
+  <text x="97" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ef4444">1. De Impacto</text>
+  <text x="97" y="122" text-anchor="middle" font-size="8.5" fill="currentColor">Bajo tolva de carga</text>
+  <text x="97" y="134" text-anchor="middle" font-size="8.5" fill="currentColor">Anillos de caucho</text>
+  <text x="97" y="146" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Paso: 80–250 mm</text>
+
+  <!-- 2. Estación NORMAL (espaciadas uniformemente) -->
+  <g fill="#2563eb">
+    <circle cx="195" cy="79" r="7"/><circle cx="255" cy="79" r="7"/><circle cx="315" cy="79" r="7"/><circle cx="375" cy="79" r="7"/>
+  </g>
+  <rect x="195" y="92" width="175" height="58" rx="6" fill="#2563eb" opacity="0.1" stroke="#2563eb" stroke-opacity="0.35"/>
+  <text x="282" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">2. Estación Normal</text>
+  <text x="282" y="122" text-anchor="middle" font-size="8.5" fill="currentColor">Todo el tramo portante</text>
+  <text x="282" y="134" text-anchor="middle" font-size="8.5" fill="currentColor">Rodillos lisos de acero</text>
+  <text x="282" y="146" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">Paso: 1,0–1,5 m</text>
+
+  <!-- 3. Estación AUTOCENTRANTE (pivotante con rodillos guía) -->
+  <circle cx="468" cy="79" r="8" fill="#10b981"/>
+  <rect x="454" y="60" width="5" height="16" fill="#059669"/><rect x="477" y="60" width="5" height="16" fill="#059669"/>
+  <rect x="405" y="92" width="150" height="58" rx="6" fill="#10b981" opacity="0.1" stroke="#10b981" stroke-opacity="0.35"/>
+  <text x="480" y="108" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#059669">3. Autocentrante</text>
+  <text x="480" y="122" text-anchor="middle" font-size="8.5" fill="currentColor">Eje central pivotante</text>
+  <text x="480" y="134" text-anchor="middle" font-size="8.5" fill="currentColor">Corrige desvíos laterales</text>
+  <text x="480" y="146" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Cada 30–50 m</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Ubicación y espaciamiento de las 3 estaciones superiores: <strong>Impacto</strong> (80–250 mm bajo tolva), <strong>Normal</strong> (1–1,5 m) y <strong>Autocentrante</strong> (cada 30–50 m).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2131,7 +2234,54 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
           <div class="qbody">
             <div class="table-responsive"><table class="guide-table"><thead><tr><th>Parámetro / Característica</th><th>Fase Densa</th><th>Fase Fluida (Diluida)</th></tr></thead><tbody><tr><td><strong>Estado del Sólido</strong></td><td><strong>No está totalmente suspendido</strong>; avanza en masa, pistones, paquetes o dunas.</td><td><strong>Totalmente suspendido</strong> en la corriente aerodinámica de gas/aire.</td></tr><tr><td><strong>Velocidad del Gas (Aire)</strong></td><td><strong>Baja:</strong> $1\text{ a }5\text{ m/s}$.</td><td><strong>Alta:</strong> Mayor a $20\text{ m/s}$.</td></tr><tr><td><strong>Concentración de Sólidos</strong></td><td><strong>Alta:</strong> Mayor al $30\%$ en volumen.</td><td><strong>Baja:</strong> Menor al $1\%$ en volumen.</td></tr><tr><td><strong>Pérdida de Carga ($\Delta P / L$)</strong></td><td><strong>Alta:</strong> Mayor a $20\text{ mbar/m}$.</td><td><strong>Baja:</strong> Menor a $5\text{ mbar/m}$.</td></tr><tr><td><strong>Presión Requerida</strong></td><td><strong>Alta:</strong> $3\text{ a }7\text{ bar}$ (requiere compresores).</td><td><strong>Baja:</strong> $\le 1\text{ bar}$ (opera con sopladores Roots).</td></tr><tr><td><strong>Desgaste y Degradación</strong></td><td>Mínimo desgaste de cañerías y nula rotura de grano (baja velocidad).</td><td>Alto desgaste abrasivo en codos y riesgo de rotura por impacto.</td></tr><tr><td><strong>Aplicación Principal</strong></td><td>Graneles <strong>pesados, frágiles o muy abrasivos</strong>.</td><td>Graneles <strong>livianos, finos y no abrasivos</strong>.</td></tr><tr><td><strong>Ejemplos Típicos de Examen</strong></td><td>Azúcar granulada, sal, café en grano, legumbres, cemento, bentonita, arena de sílice.</td><td>Harina, almidón, malta molida, resinas plásticas, óxido de hierro, dióxido de titanio.</td></tr></tbody></table></div>
 <p>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">Fase Densa vs. Fase Fluida (en cañería)</div>
+    <svg viewBox="0 0 260 145" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fase Densa (arriba) -->
+      <text x="130" y="15" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">FASE DENSA: 1–5 m/s · 3–7 bar · &gt;30% vol.</text>
+      <rect x="16" y="22" width="228" height="34" rx="4" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <!-- Pistones/dunas -->
+      <path d="M 28 55 Q 52 24 76 55 Z M 102 55 Q 130 24 158 55 Z M 182 55 Q 208 24 234 55 Z" fill="#f59e0b" opacity="0.85"/>
+      <text x="130" y="68" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">En masa/dunas · Pesados, frágiles o abrasivos</text>
+
+      <!-- Fase Fluida (abajo) -->
+      <text x="130" y="88" text-anchor="middle" font-size="9" font-weight="bold" fill="#0d9488">FASE FLUIDA: &gt;20 m/s · ≤1 bar · &lt;1% vol.</text>
+      <rect x="16" y="94" width="228" height="34" rx="4" fill="none" stroke="#334155" stroke-width="2.5"/>
+      <!-- Partículas totalmente suspendidas -->
+      <g fill="#0d9488">
+        <circle cx="36" cy="105" r="2.5"/><circle cx="58" cy="118" r="2.5"/><circle cx="82" cy="103" r="2.5"/><circle cx="105" cy="115" r="2.5"/>
+        <circle cx="128" cy="108" r="2.5"/><circle cx="152" cy="120" r="2.5"/><circle cx="176" cy="104" r="2.5"/><circle cx="204" cy="114" r="2.5"/><circle cx="226" cy="106" r="2.5"/>
+      </g>
+      <text x="130" y="140" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.8">Totalmente suspendido · Livianos, finos, no abrasivos</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#7c3aed;margin-bottom:4px">Presión Positiva vs. Vacío (Topología)</div>
+    <svg viewBox="0 0 260 145" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Presión positiva: 1 origen -> N destinos -->
+      <text x="130" y="15" text-anchor="middle" font-size="9" font-weight="bold" fill="#7c3aed">PRESIÓN POSITIVA: 1 Origen → N Destinos</text>
+      <rect x="16" y="28" width="44" height="22" rx="3" fill="#7c3aed"/><text x="38" y="42" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">Soplad.</text>
+      <line x1="60" y1="39" x2="180" y2="39" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="180" y1="39" x2="210" y2="26" stroke="#7c3aed" stroke-width="2"/><line x1="180" y1="39" x2="210" y2="52" stroke="#7c3aed" stroke-width="2"/>
+      <rect x="210" y="20" width="34" height="14" rx="2" fill="#10b981"/><rect x="210" y="44" width="34" height="14" rx="2" fill="#10b981"/>
+      <text x="227" y="30" text-anchor="middle" font-size="7.5" fill="#fff">Silo 1</text><text x="227" y="54" text-anchor="middle" font-size="7.5" fill="#fff">Silo 2</text>
+
+      <!-- Vacío: N orígenes -> 1 destino -->
+      <text x="130" y="84" text-anchor="middle" font-size="9" font-weight="bold" fill="#059669">VACÍO: N Orígenes → 1 Destino (sin fuga polvo)</text>
+      <rect x="16" y="92" width="36" height="14" rx="2" fill="#f59e0b"/><rect x="16" y="114" width="36" height="14" rx="2" fill="#f59e0b"/>
+      <text x="34" y="102" text-anchor="middle" font-size="7.5" fill="#fff">Toma 1</text><text x="34" y="124" text-anchor="middle" font-size="7.5" fill="#fff">Toma 2</text>
+      <line x1="52" y1="99" x2="90" y2="111" stroke="#059669" stroke-width="2"/><line x1="52" y1="121" x2="90" y2="111" stroke="#059669" stroke-width="2"/>
+      <line x1="90" y1="111" x2="178" y2="111" stroke="#059669" stroke-width="2.5"/>
+      <rect x="178" y="98" width="66" height="26" rx="3" fill="#059669"/><text x="211" y="114" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">Silo + Vacío</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Transporte neumático: régimen en cañería (<strong>Fase Densa</strong> vs. <strong>Fase Fluida</strong>) y topología (<strong>Presión Positiva</strong> vs. <strong>Vacío</strong>).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2731,7 +2881,44 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
     </ul><em> Este desplazamiento acciona progresivamente un interruptor de fin de carrera (</em>microswitch*) que desenergiza el motor eléctrico de forma instantánea y segura.
 <ul class="guide-list"><li class="ul-item"><strong>Ventaja:</strong> Evita roturas mecánicas, no destruye pernos fusibles y reduce los tiempos de parada de línea. La diferencia económica frente al fijo es mínima.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#64748b;margin-bottom:4px">A) Caterpillar Fijo (Perno fusible)</div>
+    <svg viewBox="0 0 250 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <rect x="44" y="28" width="162" height="44" rx="6" fill="#475569" opacity="0.25" stroke="#334155" stroke-width="2"/>
+      <rect x="64" y="38" width="60" height="24" rx="3" fill="#475569"/><text x="94" y="53" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Motor</text>
+      <line x1="124" y1="50" x2="148" y2="50" stroke="#ef4444" stroke-width="4"/>
+      <circle cx="136" cy="50" r="6" fill="#ef4444"/><text x="136" y="22" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Perno fusible</text>
+      <rect x="148" y="36" width="46" height="28" rx="3" fill="#f59e0b"/><text x="171" y="53" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Oruga</text>
+      <!-- Anclaje rígido -->
+      <rect x="28" y="72" width="194" height="10" fill="#1e293b"/>
+      <text x="125" y="102" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Bancada rígida: ante atasco se corta el perno</text>
+      <text x="125" y="116" text-anchor="middle" font-size="8.5" fill="#ef4444" font-weight="bold">→ Parada brusca y reposición manual</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#059669;margin-bottom:4px">B) Caterpillar Flotante (Recomendado)</div>
+    <svg viewBox="0 0 250 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Resortes calibrados -->
+      <polyline points="18,50 26,42 32,58 38,42 44,50" fill="none" stroke="#10b981" stroke-width="2.5"/>
+      <text x="32" y="34" text-anchor="middle" font-size="8" font-weight="bold" fill="#059669">Resortes</text>
+      <!-- Bancada móvil -->
+      <rect x="44" y="28" width="144" height="44" rx="6" fill="#10b981" opacity="0.18" stroke="#059669" stroke-width="2"/>
+      <rect x="56" y="38" width="54" height="24" rx="3" fill="#059669"/><text x="83" y="53" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Motor</text>
+      <rect x="124" y="36" width="52" height="28" rx="3" fill="#f59e0b"/><text x="150" y="53" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Oruga</text>
+      <!-- Microswitch fin de carrera -->
+      <rect x="196" y="40" width="38" height="20" rx="3" fill="#ef4444"/><text x="215" y="53" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">Switch</text>
+      <line x1="28" y1="76" x2="220" y2="76" stroke="#059669" stroke-width="3" stroke-dasharray="6,3"/>
+      <text x="125" y="102" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Sobretensión desplaza bancada → acciona</text>
+      <text x="125" y="116" text-anchor="middle" font-size="8.5" fill="#059669" font-weight="bold">microswitch y corta motor sin roturas</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Mando motriz <strong>Caterpillar Fijo</strong> (perno fusible de corte) vs. <strong>Flotante</strong> (bancada con resortes calibrados + fin de carrera eléctrico).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -2747,7 +2934,40 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
      </ol><em> <strong>Superación de la Capacidad Unitaria:</strong> Se utiliza obligatoriamente cuando el peso unitario de la carga a transportar excede la capacidad de carga nominal admisible de un solo trolley estándar (por ejemplo, si un trolley soporta $400\text{ lb}$ y la pieza pesa $700\text{ lb}$, la </em>load bar* reparte los $700\text{ lb}$ entre dos trolleys a razón de $350\text{ lb}$ cada uno).
 <ul class="guide-list"><li class="ul-item"><strong>Estabilidad y Geometría de Cargas Largas:</strong> Es indispensable para transportar cargas voluminosas, piezas estructurales o carrocerías de vehículos, ya que impide el cabeceo longitudinal y asegura el paso suave en las curvas verticales ascendentes y descendentes.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 540 165" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Riel -->
+  <rect x="30" y="20" width="310" height="12" rx="2" fill="currentColor" opacity="0.25"/>
+  <!-- 2 Trolleys -->
+  <circle cx="110" cy="26" r="7" fill="#f59e0b"/><rect x="102" y="33" width="16" height="22" rx="2" fill="#2563eb"/>
+  <circle cx="260" cy="26" r="7" fill="#f59e0b"/><rect x="252" y="33" width="16" height="22" rx="2" fill="#2563eb"/>
+  <text x="110" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">Trolley 1 (50% Q)</text>
+  <text x="260" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">Trolley 2 (50% Q)</text>
+
+  <!-- LOAD BAR uniendo ambos trolleys -->
+  <rect x="96" y="58" width="178" height="12" rx="3" fill="#ef4444"/>
+  <text x="185" y="67" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">LOAD BAR (Barra de carga)</text>
+
+  <!-- Carga pesada colgada en el centro -->
+  <line x1="185" y1="70" x2="185" y2="96" stroke="currentColor" stroke-width="3"/>
+  <rect x="115" y="96" width="140" height="46" rx="5" fill="#10b981" opacity="0.88"/>
+  <text x="185" y="116" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fff">CARGA PESADA</text>
+  <text x="185" y="131" text-anchor="middle" font-size="9" fill="#ecfdf5">(Qc + Qpc &gt; Qadm trolley)</text>
+
+  <!-- Regla derecha -->
+  <rect x="358" y="20" width="166" height="122" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="441" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">¿Cuándo se exige?</text>
+  <text x="368" y="60" font-size="8.5" fill="currentColor">1) Cuando <strong>Qc + Qpc &gt; Qadm</strong></text>
+  <text x="374" y="72" font-size="8.5" fill="currentColor">de un solo trolley (reparte ½).</text>
+  <text x="368" y="92" font-size="8.5" fill="currentColor">2) Piezas largas/voluminosas</text>
+  <text x="374" y="104" font-size="8.5" fill="currentColor">(evita cabeceo en curvas).</text>
+  <text x="368" y="124" font-size="8.5" font-weight="bold" fill="#2563eb">En TP4: suma +1 trolley</text>
+  <text x="368" y="135" font-size="8.5" font-weight="bold" fill="#2563eb">y el peso de la Load Bar.</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center"><strong>Load Bar (Barra de Carga)</strong>: vincula 2 trolleys para repartir cargas que superan la capacidad unitaria del trolley y estabilizar piezas largas.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -3628,7 +3848,42 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ol><ul class="guide-list"><li class="ul-item">Dispositivos que vinculan la argolla del arnés con el punto de anclaje (cabos de amarre dobles en Y, líneas de vida retráctiles).</li>
 <li class="ul-item"><strong>Absorbedor de Energía de Impacto:</strong> Es obligatorio en cabos fijos; consiste en una cinta cosida con costuras de desgarro controlado. Su función es disipar la energía cinética de la caída deformándose plásticamente, para que la desaceleración máxima transmitida al cuerpo humano <strong>no supere nunca los $6\text{ kN}$ ($600\text{ kgf}$)</strong> (máximo legal admisible).</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 540 165" style="width:100%;max-width:580px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- A: Anclaje -->
+  <rect x="24" y="26" width="144" height="114" rx="8" fill="#2563eb" opacity="0.1" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="96" cy="54" r="16" fill="#2563eb"/><text x="96" y="59" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">A</text>
+  <text x="96" y="86" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#2563eb">ANCLAJE</text>
+  <text x="96" y="102" text-anchor="middle" font-size="8.5" fill="currentColor">Punto fijo / línea de vida</text>
+  <text x="96" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">Resistencia ≥ 22 kN</text>
+  <text x="96" y="129" text-anchor="middle" font-size="8" fill="currentColor" opacity="0.75">(≈ 2.268 kg / 5.000 lb)</text>
+
+  <text x="184" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor" opacity="0.5">+</text>
+
+  <!-- B: Body Arnés -->
+  <rect x="198" y="26" width="144" height="114" rx="8" fill="#059669" opacity="0.1" stroke="#059669" stroke-width="2"/>
+  <circle cx="270" cy="54" r="16" fill="#059669"/><text x="270" y="59" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">B</text>
+  <text x="270" y="86" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#059669">BODY (ARNÉS)</text>
+  <text x="270" y="102" text-anchor="middle" font-size="8.5" fill="currentColor">Arnés de cuerpo completo</text>
+  <text x="270" y="116" text-anchor="middle" font-size="8.5" fill="currentColor">Argolla dorsal anticaída</text>
+  <text x="270" y="129" text-anchor="middle" font-size="8" font-weight="bold" fill="#059669">Reparte impacto en muslos/hombros</text>
+
+  <text x="358" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="currentColor" opacity="0.5">+</text>
+
+  <!-- C: Conector -->
+  <rect x="372" y="26" width="144" height="114" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="2"/>
+  <circle cx="444" cy="54" r="16" fill="#d97706"/><text x="444" y="59" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">C</text>
+  <text x="444" y="86" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#d97706">CONECTOR</text>
+  <text x="444" y="102" text-anchor="middle" font-size="8.5" fill="currentColor">Cabo de vida + amortiguador</text>
+  <text x="444" y="116" text-anchor="middle" font-size="8.5" fill="currentColor">o dispositivo retráctil</text>
+  <text x="444" y="129" text-anchor="middle" font-size="8" font-weight="bold" fill="#d97706">Mosquetón doble traba</text>
+
+  <text x="270" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ef4444">Decreto 911/96 (Argentina): Trabajo en Altura = ≥ 2 metros de altura sobre el nivel inferior</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Sistema Anticaídas <strong>ABC</strong> obligatorio a partir de <strong>2 metros</strong> (Decreto Nacional 911/96).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -3952,6 +4207,76 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="1"><strong>Soldadura por Resistencia Eléctrica Longitudinal (ERW - Electric Resistance Welding):</strong> El fleje continuo se conforma progresivamente en cilindro mediante rodillos conformadores; los bordes enfrentados se calientan por resistencia al paso de corriente de alta frecuencia (HF) y se forjan mecánicamente a presión sin material de aporte.</li>
 <li class="ol-item" value="2"><strong>Soldadura por Arco Sumergido Longitudinal (L-SAW):</strong> Chapas gruesas conformadas mediante prensa en U y luego en O (proceso UOE), unidas longitudinalmente por arco sumergido automático con material de aporte por el interior y exterior.</li>
 <li class="ol-item" value="3"><strong>Soldadura por Arco Sumergido Helicoidal o en Espiral (H-SAW):</strong> El fleje se bobina helicoidalmente con un ángulo determinado formando el tubo, y la costura espiral se suelda por arco sumergido continuo. Permite fabricar cañerías de gran diámetro ($> 24''$ hasta $100''$) a partir de flejes de ancho moderado.</li>
+<figure data-esquema-svg="3" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+    <div style="text-align:center">
+      <div style="font-size:11px;font-weight:700;color:#2563eb;margin-bottom:4px">SIN COSTURA · Proceso Mannesmann (E = 1,00)</div>
+      <svg viewBox="0 0 240 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tocho caliente entrando -->
+        <rect x="16" y="42" width="70" height="44" rx="4" fill="#ef4444" opacity="0.78"/>
+        <text x="51" y="67" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">Tocho 1200°C</text>
+        <!-- Rodillos oblicuos -->
+        <ellipse cx="104" cy="28" rx="22" ry="11" fill="#475569"/>
+        <ellipse cx="104" cy="100" rx="22" ry="11" fill="#475569"/>
+        <!-- Tubo hueco saliendo -->
+        <rect x="86" y="42" width="136" height="10" fill="#f97316"/>
+        <rect x="86" y="76" width="136" height="10" fill="#f97316"/>
+        <!-- Mandril perforador -->
+        <polygon points="88,64 114,53 114,75" fill="#2563eb"/>
+        <line x1="114" y1="64" x2="226" y2="64" stroke="#2563eb" stroke-width="5"/>
+        <text x="166" y="59" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2563eb">Mandril perforador</text>
+        <text x="120" y="122" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Sin soldadura · Hasta Ø 24" · Alta presión</text>
+      </svg>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;font-weight:700;color:#d97706;margin-bottom:4px">CON COSTURA 1 · ERW (E = 0,85)</div>
+      <svg viewBox="0 0 240 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fleje bobinado -->
+        <rect x="14" y="54" width="46" height="20" rx="2" fill="#94a3b8"/>
+        <text x="37" y="48" text-anchor="middle" font-size="8" fill="currentColor">Fleje</text>
+        <!-- Rodillos conformadores -> cilindro -->
+        <path d="M 60 54 L 116 42 H 222 V 86 H 116 L 60 74 Z" fill="#f59e0b" opacity="0.28" stroke="#d97706" stroke-width="2"/>
+        <!-- Costura longitudinal por resistencia HF -->
+        <line x1="116" y1="64" x2="222" y2="64" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,3"/>
+        <circle cx="116" cy="64" r="6" fill="#ef4444"/>
+        <text x="168" y="58" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Soldadura HF sin aporte</text>
+        <text x="120" y="112" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Resistencia eléctrica longitudinal + forja</text>
+      </svg>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px">CON COSTURA 2 · L-SAW (Proceso UOE)</div>
+      <svg viewBox="0 0 240 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <!-- Chapa -> U -> O -->
+        <rect x="16" y="60" width="38" height="8" fill="#059669"/>
+        <text x="35" y="52" text-anchor="middle" font-size="8" font-weight="bold" fill="#059669">Chapa</text>
+        <text x="64" y="68" font-size="10" font-weight="bold" fill="currentColor">→</text>
+        <path d="M 78 44 V 74 A 18 18 0 0 0 114 74 V 44" fill="none" stroke="#059669" stroke-width="5"/>
+        <text x="96" y="36" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Prensa U</text>
+        <text x="126" y="68" font-size="10" font-weight="bold" fill="currentColor">→</text>
+        <circle cx="164" cy="64" r="22" fill="none" stroke="#059669" stroke-width="5"/>
+        <circle cx="164" cy="42" r="4.5" fill="#ef4444"/>
+        <text x="164" y="31" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Prensa O + SAW</text>
+        <text x="120" y="112" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Arco sumergido longitudinal (int. + ext.)</text>
+      </svg>
+    </div>
+    <div style="text-align:center">
+      <div style="font-size:11px;font-weight:700;color:#7c3aed;margin-bottom:4px">CON COSTURA 3 · H-SAW (Helicoidal / Espiral)</div>
+      <svg viewBox="0 0 240 130" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+        <!-- Fleje entrando en ángulo -->
+        <polygon points="14,96 58,64 70,78 26,110" fill="#94a3b8"/>
+        <text x="34" y="72" text-anchor="middle" font-size="8" fill="currentColor">Fleje</text>
+        <!-- Tubo de gran diámetro con costura helicoidal -->
+        <rect x="64" y="30" width="156" height="58" rx="4" fill="#7c3aed" opacity="0.2" stroke="#7c3aed" stroke-width="2.5"/>
+        <line x1="82" y1="88" x2="118" y2="30" stroke="#ef4444" stroke-width="3"/>
+        <line x1="128" y1="88" x2="164" y2="30" stroke="#ef4444" stroke-width="3"/>
+        <line x1="174" y1="88" x2="210" y2="30" stroke="#ef4444" stroke-width="3"/>
+        <text x="144" y="22" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Costura en espiral (arco sumergido)</text>
+        <text x="120" y="112" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.85">Grandes diámetros (&gt;24" hasta 100")</text>
+      </svg>
+    </div>
+  </div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Fabricación de cañerías: <strong>Sin Costura (Mannesmann, E=1)</strong> vs. los 3 métodos <strong>Con Costura (ERW, L-SAW y H-SAW)</strong>.</figcaption>
+</figure>
 <p></ol>---</p>
           </div>
         </details>
@@ -4095,7 +4420,43 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="2"><strong>Extremos Roscados (TE - Threaded Ends):</strong> Mecanizados con rosca cónica para cañerías según norma ANSI/ASME B1.20.1 (<strong>NPT - National Pipe Taper</strong>). La conicidad de $1:16$ ($0{,}75''/\text{pie}$) asegura que los filetes se acuñen entre sí al apretar; se utiliza en diámetros chicos ($D_n \le 2''$) y bajas presiones.</li>
 <li class="ol-item" value="3"><strong>Extremos Planos (PE - Plain Ends):</strong> Corte recto perpendicular a $90^\circ$ sin biselar; se utiliza para soldadura por enchufe (<strong>Socket Weld - SW</strong>) en diámetros pequeños o para acoples mecánicos con bridas deslizantes o manguitos.</li></p>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">Extremos de Cañerías (BE / TE / PE)</div>
+    <svg viewBox="0 0 260 140" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- 1. Biselado BE -->
+      <polygon points="16,18 90,18 106,30 16,30" fill="#2563eb" opacity="0.75"/>
+      <text x="116" y="28" font-size="9" font-weight="bold" fill="#2563eb">Biselado (BE · 37,5°): Soldadura a tope</text>
+      <!-- 2. Roscado TE -->
+      <rect x="16" y="54" width="66" height="14" fill="#d97706" opacity="0.75"/>
+      <polyline points="82,54 87,51 92,55 97,52 102,56 102,68 82,68" fill="#f59e0b"/>
+      <text x="116" y="65" font-size="9" font-weight="bold" fill="#d97706">Roscado (TE · NPT): Ø ≤ 2", baja P</text>
+      <!-- 3. Plano PE -->
+      <rect x="16" y="92" width="88" height="14" fill="#059669" opacity="0.75"/>
+      <text x="116" y="103" font-size="9" font-weight="bold" fill="#059669">Plano (PE · 90°): Enchufe (SW) / Slip-On</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#7c3aed;margin-bottom:4px">Caras de Bridas (RF / FF / RTJ)</div>
+    <svg viewBox="0 0 260 140" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- RF -->
+      <path d="M 16 14 H 54 V 20 H 62 V 32 H 54 V 38 H 16 Z" fill="#2563eb" opacity="0.75"/>
+      <text x="72" y="28" font-size="9" font-weight="bold" fill="#2563eb">RF (Resalte): concentra apriete</text>
+      <!-- FF -->
+      <rect x="16" y="54" width="44" height="24" fill="#059669" opacity="0.75"/>
+      <text x="72" y="69" font-size="9" font-weight="bold" fill="#059669">FF (Plana): fundición / plástico</text>
+      <!-- RTJ -->
+      <path d="M 16 94 H 58 V 102 H 50 V 110 H 58 V 118 H 16 Z" fill="#7c3aed" opacity="0.75"/>
+      <circle cx="55" cy="106" r="4" fill="#ef4444"/>
+      <text x="72" y="109" font-size="9" font-weight="bold" fill="#7c3aed">RTJ (Anillo metálico): alta P/T</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Terminaciones de extremos de caños (<strong>Biselado</strong>, <strong>Roscado NPT</strong> y <strong>Plano</strong>) y tipos de caras de bridas (<strong>RF</strong>, <strong>FF</strong>, <strong>RTJ</strong>).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -4135,7 +4496,41 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Regla crítica en aspiración de bombas centrífugas:</strong> En la cañería horizontal de aspiración de una electrobomba se debe instalar obligatoriamente una <strong>reducción excéntrica con el lomo plano arriba (Flat on Top)</strong>.</li>
 <li class="ul-item"><strong>Justificación hidráulica:</strong> Si se utilizara una reducción concéntrica o excéntrica con lomo hacia abajo, se formaría en la parte superior una bolsa de aire/vapor atrapado que viajaría hacia el impulsor provocando descebado de la bomba, turbulencia severa y fenómeno de cavitación.</li>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#059669;margin-bottom:4px">Aspiración de Bomba: Excéntrica (Lomo Plano Arriba)</div>
+    <svg viewBox="0 0 260 135" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Correcto: Flat on Top -->
+      <polygon points="18,32 104,32 152,32 152,58 104,76 18,76" fill="#10b981" opacity="0.28" stroke="#059669" stroke-width="2.5"/>
+      <circle cx="182" cy="48" r="24" fill="#2563eb" opacity="0.25" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="182" y="52" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">BOMBA</text>
+      <text x="88" y="23" text-anchor="middle" font-size="9" font-weight="bold" fill="#059669">✓ Lomo plano ARRIBA (Flat on Top)</text>
+      <text x="130" y="102" text-anchor="middle" font-size="8.5" fill="currentColor">Evita formación de bolsa de aire/vapor</text>
+      <text x="130" y="116" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ef4444">Previene descebado y CAVITACIÓN</text>
+    </svg>
+  </div>
+  <div style="text-align:center">
+    <div style="font-size:11.5px;font-weight:700;color:#2563eb;margin-bottom:4px">Bombas en Serie (+Presión) vs. Paralelo (+Caudal)</div>
+    <svg viewBox="0 0 260 135" style="width:100%;height:auto;display:block;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+      <!-- Serie -->
+      <text x="130" y="16" text-anchor="middle" font-size="9" font-weight="bold" fill="#ef4444">SERIE: Suma Presión (H1 + H2) · Mismo Q</text>
+      <line x1="20" y1="36" x2="240" y2="36" stroke="#ef4444" stroke-width="2.5"/>
+      <circle cx="90" cy="36" r="12" fill="#ef4444"/><text x="90" y="40" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">B1</text>
+      <circle cx="170" cy="36" r="12" fill="#ef4444"/><text x="170" y="40" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">B2</text>
+
+      <!-- Paralelo -->
+      <text x="130" y="72" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">PARALELO: Suma Caudal (Q1 + Q2) · Misma H</text>
+      <path d="M 20 102 H 64 M 64 86 H 196 M 64 118 H 196 M 64 86 V 118 M 196 86 V 118 M 196 102 H 240" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <circle cx="130" cy="86" r="10" fill="#2563eb"/><text x="130" y="89" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">B1</text>
+      <circle cx="130" cy="118" r="10" fill="#2563eb"/><text x="130" y="121" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">B2</text>
+    </svg>
+  </div>
+</div>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center"><strong>Reducción excéntrica con lomo plano arriba</strong> en aspiración de bombas centrífugas + configuración de bombeo en <strong>Serie</strong> vs. <strong>Paralelo</strong>.</figcaption>
+</figure>
+</div>
         </details>
       </div>
     </div>
@@ -4503,7 +4898,32 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Justificación técnica:</strong> Dado que el condensado líquido y los sedimentos de óxido circulan pegados al fondo de la cañería por gravedad, acometer desde la parte superior garantiza que a la herramienta neumática ingrese aire totalmente limpio y seco, evitando que el agua arruine el herramental.</li>
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="3"><strong>Extremo ciego de purga:</strong> Al final de cada bajada vertical se debe prolongar el caño unos $15-20\text{ cm}$ por debajo del punto de toma de la máquina formando un bolsillo de purga con una válvula de drenaje manual o automática.</li>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 175" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cañería matriz inclinada 1-2% hacia la derecha -->
+  <line x1="30" y1="42" x2="490" y2="66" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+  <text x="220" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#2563eb">Cañería matriz con pendiente 1%–2% en sentido del flujo →</text>
+
+  <!-- Toma superior en CUELLO DE CISNE -->
+  <path d="M 210 51 V 22 A 14 14 0 0 1 238 22 V 112" fill="none" stroke="#10b981" stroke-width="4"/>
+  <text x="250" y="24" font-size="9.5" font-weight="bold" fill="#059669">Cuello de cisne (toma por ARRIBA)</text>
+  <text x="250" y="36" font-size="8.5" fill="currentColor" opacity="0.8">Impide que baje agua condensada</text>
+
+  <!-- Unidad FRL en la bajada -->
+  <rect x="210" y="112" width="56" height="24" rx="4" fill="#0d9488"/>
+  <text x="238" y="127" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">F · R · L</text>
+  <text x="238" y="152" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0d9488">Filtro · Regulador · Lubricador → Herramienta</text>
+
+  <!-- Purga de condensado al final bajo -->
+  <line x1="485" y1="66" x2="485" y2="128" stroke="#ef4444" stroke-width="4"/>
+  <rect x="466" y="128" width="38" height="18" rx="3" fill="#ef4444"/>
+  <text x="485" y="140" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">PURGA</text>
+  <text x="485" y="160" text-anchor="middle" font-size="8.5" fill="#ef4444" font-weight="bold">Trampa condensado</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Red de aire comprimido: cañería matriz inclinada (1–2%), bajada en <strong>cuello de cisne</strong> por la parte superior, unidad <strong>FRL</strong> y <strong>purga</strong> en el punto más bajo.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -4726,7 +5146,49 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ol-item" value="4"><strong>Instalación Eléctrica Antiexplosiva:</strong> Luminarias, tomas e interruptores antiexplosivos con clasificación de área según norma NEC / IEC.</li>
 <li class="ol-item" value="5"><strong>Elementos de Seguridad Inmediata:</strong> Duchas de emergencia con lavaojos en el exterior del depósito, kit absorbente para derrames (arena, sepiolita o vermiculita), extintores triclase ABC o de espuma y sistema de alarma.</li></p>
 <p></ol>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 175" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Techo -->
+  <polygon points="24,34 195,12 366,34" fill="#64748b" opacity="0.35" stroke="#334155" stroke-width="2"/>
+  <text x="195" y="29" text-anchor="middle" font-size="9" font-weight="bold" fill="currentColor">Techo + Ventilación cruzada + Inst. Eléctrica ATEX</text>
+  <!-- Paredes laterales abiertas/ventiladas -->
+  <line x1="34" y1="34" x2="34" y2="144" stroke="#334155" stroke-width="3" stroke-dasharray="6,4"/>
+  <line x1="356" y1="34" x2="356" y2="144" stroke="#334155" stroke-width="3" stroke-dasharray="6,4"/>
+
+  <!-- Batea 1 (Ácidos) -->
+  <rect x="52" y="114" width="120" height="28" fill="#0ea5e9" opacity="0.22" stroke="#0284c7" stroke-width="2.5"/>
+  <rect x="66" y="64" width="36" height="48" rx="3" fill="#ef4444"/><text x="84" y="92" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">200 L</text>
+  <rect x="114" y="64" width="36" height="48" rx="3" fill="#ef4444"/><text x="132" y="92" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">200 L</text>
+  <text x="112" y="132" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#0284c7">Batea Ácidos</text>
+
+  <!-- Muro separador de incompatibles -->
+  <rect x="188" y="68" width="14" height="74" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+  <text x="195" y="60" text-anchor="middle" font-size="8" font-weight="bold" fill="#b45309">Separación</text>
+
+  <!-- Batea 2 (Inflamables / Álcalis) -->
+  <rect x="218" y="114" width="120" height="28" fill="#10b981" opacity="0.22" stroke="#059669" stroke-width="2.5"/>
+  <rect x="234" y="64" width="36" height="48" rx="3" fill="#f59e0b"/><text x="252" y="92" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">200 L</text>
+  <rect x="282" y="64" width="36" height="48" rx="3" fill="#f59e0b"/><text x="300" y="92" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">200 L</text>
+  <text x="278" y="132" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#059669">Batea Bases/Solv.</text>
+
+  <!-- Piso epoxi -->
+  <rect x="24" y="144" width="342" height="10" fill="#1e293b" opacity="0.7"/>
+  <text x="195" y="166" text-anchor="middle" font-size="8.5" font-weight="bold" fill="currentColor">Piso hormigón impermeable revestido en epoxi (sin juntas abiertas)</text>
+
+  <!-- Regla batea derecha -->
+  <rect x="382" y="24" width="164" height="128" rx="8" fill="currentColor" opacity="0.07" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="464" y="44" text-anchor="middle" font-size="10" font-weight="bold" fill="#ef4444">Regla de Contención</text>
+  <text x="392" y="64" font-size="9" font-weight="bold" fill="#2563eb">V batea ≥ 110%</text>
+  <text x="396" y="77" font-size="8.5" fill="currentColor">del recipiente mayor</text>
+  <text x="464" y="94" text-anchor="middle" font-size="8.5" font-weight="bold" fill="currentColor" opacity="0.7">— ó —</text>
+  <text x="392" y="110" font-size="9" font-weight="bold" fill="#059669">V batea ≥ 20%</text>
+  <text x="396" y="123" font-size="8.5" fill="currentColor">del total almacenado</text>
+  <text x="464" y="142" text-anchor="middle" font-size="8" font-weight="bold" fill="#d97706">(el que resulte mayor)</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Depósito seguro de residuos peligrosos: piso impermeable epoxi, bateas de contención secundaria (<strong>≥110% del mayor</strong> o <strong>≥20% total</strong>) y segregación de incompatibles.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -4848,7 +5310,51 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="5"><strong>Paso 5: Tratamiento y Disposición Final:</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Transformación del residuo patogénico en material biológicamente inerte e inocuo para su entierro en celdas especiales o asimilación a residuo domiciliario.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 580 165" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <text x="290" y="18" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#dc2626">Circuito Hospitalario Obligatorio de 5 Pasos (Residuos Patogénicos)</text>
+  <!-- 5 cajas conectadas -->
+  <g font-size="8.5" text-anchor="middle">
+    <rect x="12" y="30" width="102" height="58" rx="6" fill="#ef4444" opacity="0.14" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="63" y="46" font-weight="bold" fill="#dc2626">1. Segregación</text>
+    <text x="63" y="60" fill="currentColor">Bolsa roja 60–120μm</text>
+    <text x="63" y="73" fill="currentColor">Rígido punz. (75%)</text>
+
+    <rect x="126" y="30" width="102" height="58" rx="6" fill="#f59e0b" opacity="0.14" stroke="#d97706" stroke-width="1.8"/>
+    <text x="177" y="46" font-weight="bold" fill="#d97706">2. Envasado</text>
+    <text x="177" y="60" fill="currentColor">Cierre al 75% con</text>
+    <text x="177" y="73" fill="currentColor">precinto + rótulo</text>
+
+    <rect x="240" y="30" width="102" height="58" rx="6" fill="#2563eb" opacity="0.14" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="291" y="46" font-weight="bold" fill="#2563eb">3. Acopio Int.</text>
+    <text x="291" y="60" fill="currentColor">Prim./Sec./Central</text>
+    <text x="291" y="73" fill="currentColor">Cámara &lt; 4 °C</text>
+
+    <rect x="354" y="30" width="102" height="58" rx="6" fill="#7c3aed" opacity="0.14" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="405" y="46" font-weight="bold" fill="#7c3aed">4. Transporte</text>
+    <text x="405" y="60" fill="currentColor">Carros exclusivos y</text>
+    <text x="405" y="73" fill="currentColor">furgón refrigerado</text>
+
+    <rect x="468" y="30" width="100" height="58" rx="6" fill="#059669" opacity="0.14" stroke="#059669" stroke-width="1.8"/>
+    <text x="518" y="46" font-weight="bold" fill="#059669">5. Tratamiento</text>
+    <text x="518" y="60" fill="currentColor">Autoclave 134°C o</text>
+    <text x="518" y="73" fill="currentColor">Incineración 1200°C</text>
+  </g>
+  <!-- Flechas -->
+  <text x="120" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="234" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="348" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="462" y="63" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+
+  <!-- Cadena del Manifiesto abajo -->
+  <rect x="12" y="106" width="556" height="46" rx="8" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="290" y="123" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#2563eb">Trazabilidad Legal (Manifiesto — Responsabilidad "de la cuna a la tumba"):</text>
+  <text x="290" y="140" text-anchor="middle" font-size="9" fill="currentColor"><strong>Generador</strong> (emite y retiene copia) → <strong>Transportista</strong> (firma retiro) → <strong>Operador</strong> (trata y devuelve Certificado en ≤30 días)</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Circuito de 5 pasos de residuos patogénicos y trazabilidad legal del <strong>Manifiesto</strong> (Generador → Transportista → Operador).</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -5040,7 +5546,38 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 </ul><ol class="guide-ordered-list"><li class="ol-item" value="4"><strong>Operación Diaria y Cobertura Final:</strong></li>
 </ol><ul class="guide-list"><li class="ul-item">Distribución de los residuos en capas delgadas, compactación mecánica intensiva con topadoras pata de cabra y <strong>cobertura diaria con $15\text{ cm}$ de suelo</strong> para evitar proliferación de plagas (roedores, moscas, aves), dispersión de voladuras y malos olores. Al agotar la capacidad volumétrica, se ejecuta la cobertura final con suelo vegetal, drenaje pluvial superficial y parquización.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 560 180" style="width:100%;max-width:600px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Cubierta final / cobertura diaria 15 cm -->
+  <polygon points="70,42 150,24 340,24 410,42" fill="#10b981" opacity="0.65"/>
+  <text x="245" y="36" text-anchor="middle" font-size="9" font-weight="bold" fill="#064e3b">Cobertura diaria (15 cm suelo) / Suelo vegetal final</text>
+
+  <!-- Masa de RSU compactada -->
+  <polygon points="48,112 70,42 410,42 432,112" fill="#94a3b8" opacity="0.35" stroke="#475569" stroke-width="1.5"/>
+  <text x="160" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">RSU Compactados en celdas</text>
+
+  <!-- Chimenea vertical de Biogás -->
+  <rect x="300" y="12" width="16" height="96" fill="#f59e0b" opacity="0.8" stroke="#92400e" stroke-width="1.5"/>
+  <text x="372" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#d97706">Chimenea Biogás (CH₄)</text>
+
+  <!-- Lecho drenante de grava + caños lixiviados -->
+  <rect x="48" y="112" width="384" height="16" fill="#38bdf8" opacity="0.35"/>
+  <circle cx="130" cy="120" r="5" fill="#0284c7"/><circle cx="240" cy="120" r="5" fill="#0284c7"/><circle cx="350" cy="120" r="5" fill="#0284c7"/>
+  <text x="442" y="123" font-size="8.5" font-weight="bold" fill="#0284c7">Drenaje lixiviados (30 cm)</text>
+
+  <!-- Geotextil + Geomembrana HDPE -->
+  <line x1="42" y1="131" x2="438" y2="131" stroke="#1e293b" stroke-width="4"/>
+  <text x="442" y="136" font-size="8.5" font-weight="bold" fill="currentColor">Geomembrana HDPE + Geotextil</text>
+
+  <!-- Capa de arcilla impermeable -->
+  <rect x="38" y="136" width="404" height="18" fill="#b45309" opacity="0.55"/>
+  <text x="240" y="149" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Arcilla compactada 0,6–1 m (k ≤ 10⁻⁷ cm/s)</text>
+  <text x="240" y="170" text-anchor="middle" font-size="8.5" fill="#ef4444" font-weight="bold">Protege las napas freáticas (Pampeano / Puelche) contra contaminación por lixiviados</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Corte en capas de un <strong>Relleno Sanitario</strong>: arcilla impermeable, geomembrana HDPE + geotextil, drenaje de lixiviados, chimenea de biogás y cobertura diaria de 15 cm.</figcaption>
+</figure>
+</div>
         </details>
       </div>
     </div>
@@ -5174,7 +5711,55 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
 <li class="ul-item"><strong>Remoción de Nutrientes:</strong> Procesos anóxicos de desnitrificación biológica (conversión de nitratos en gas $N_2$) y precipitación de fósforo.</li>
 <li class="ul-item"><strong>Desinfección Final:</strong> Eliminación de bacterias patógenas y coliformes mediante cloración con hipoclorito de sodio, radiación con lámparas ultravioleta (UV) u ozonización, antes del vuelco final al cuerpo receptor.</li></p>
 <p></ul>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 580 165" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <g font-size="8.5" text-anchor="middle">
+    <!-- 1. Pretratamiento -->
+    <rect x="14" y="24" width="106" height="58" rx="6" fill="#64748b" opacity="0.16" stroke="#475569" stroke-width="1.8"/>
+    <text x="67" y="42" font-weight="bold" fill="currentColor">Pretratamiento</text>
+    <text x="67" y="56" fill="currentColor">Rejas, tamices,</text>
+    <text x="67" y="69" fill="currentColor">desaren., ecualiz.</text>
+
+    <!-- 2. Primario -->
+    <rect x="134" y="24" width="106" height="58" rx="6" fill="#2563eb" opacity="0.15" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="187" y="42" font-weight="bold" fill="#2563eb">1° Primario</text>
+    <text x="187" y="56" fill="currentColor">Físico-químico:</text>
+    <text x="187" y="69" fill="currentColor">sedim., coag./floc.</text>
+
+    <!-- 3. Secundario -->
+    <rect x="254" y="24" width="106" height="58" rx="6" fill="#059669" opacity="0.15" stroke="#059669" stroke-width="1.8"/>
+    <text x="307" y="42" font-weight="bold" fill="#059669">2° Secundario</text>
+    <text x="307" y="56" fill="currentColor">Biológico (barros</text>
+    <text x="307" y="69" fill="currentColor">activados · baja DBO)</text>
+
+    <!-- 4. Terciario -->
+    <rect x="374" y="24" width="100" height="58" rx="6" fill="#0ea5e9" opacity="0.15" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="424" y="42" font-weight="bold" fill="#0284c7">3° Terciario</text>
+    <text x="424" y="56" fill="currentColor">Filtración, carbón,</text>
+    <text x="424" y="69" fill="currentColor">desinfección (Cl/UV)</text>
+
+    <!-- Salida 1: Efluente tratado -->
+    <rect x="488" y="24" width="80" height="58" rx="6" fill="#10b981"/>
+    <text x="528" y="48" font-weight="bold" fill="#fff">Efluente</text>
+    <text x="528" y="61" font-weight="bold" fill="#fff">Tratado</text>
+    <text x="528" y="74" font-size="7.5" fill="#ecfdf5">→ Cuerpo recep.</text>
+  </g>
+  <text x="127" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="247" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="367" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+  <text x="481" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">→</text>
+
+  <!-- Línea inferior de Barros / Lodos -->
+  <line x1="187" y1="82" x2="187" y2="112" stroke="#b45309" stroke-width="2"/>
+  <line x1="307" y1="82" x2="307" y2="112" stroke="#b45309" stroke-width="2"/>
+  <rect x="120" y="112" width="354" height="38" rx="6" fill="#f59e0b" opacity="0.18" stroke="#b45309" stroke-width="1.8"/>
+  <text x="297" y="128" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">Línea de Barros / Lodos (2° producto obtenido):</text>
+  <text x="297" y="142" text-anchor="middle" font-size="8.5" fill="currentColor">Espesamiento → Digestión → Deshidratación → Disposición final (relleno / landfarming)</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Tren completo de tratamiento de aguas residuales y sus 2 productos finales: <strong>Efluente Tratado</strong> (vuelco con permiso ADA/ACUMAR/AySA) y <strong>Barros/Lodos</strong>.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
@@ -5887,7 +6472,44 @@ mark.esq-hl{background:var(--PNC2);color:inherit;padding:0 2px;border-radius:3px
      </ol><em> </em>Globales:* Shanghai, Singapur, Rotterdam, Hamburgo, Algeciras, Busan, Dubai.
      <em> </em>Regionales en Sudamérica (según Cátedra):* Santos, San Pablo, Santiago (San Antonio/Valparaíso), Lima (Callao).
 <p>---</p>
-          </div>
+          
+<figure data-esquema-svg="2" style="margin:14px 0;padding:12px;border:1px solid rgba(148,163,184,0.3);border-radius:12px;background:rgba(15,23,42,0.03)">
+<svg viewBox="0 0 580 175" style="width:100%;max-width:620px;height:auto;display:block;margin:0 auto;border-radius:8px;background:rgba(148,163,184,0.06)" xmlns="http://www.w3.org/2000/svg">
+  <!-- Buque Madre ULCS / Neo-Panamax -->
+  <rect x="14" y="64" width="112" height="44" rx="6" fill="#1e3a8a"/>
+  <text x="70" y="83" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">Buque Madre</text>
+  <text x="70" y="97" text-anchor="middle" font-size="8" fill="#bfdbfe">ULCS / 14k–24k TEU</text>
+
+  <!-- Ruta troncal oceánica -->
+  <line x1="126" y1="86" x2="188" y2="86" stroke="#2563eb" stroke-width="4"/>
+  <text x="157" y="76" text-anchor="middle" font-size="8" font-weight="bold" fill="#2563eb">Ruta troncal</text>
+
+  <!-- PUERTO HUB -->
+  <circle cx="236" cy="86" r="46" fill="#2563eb" opacity="0.18" stroke="#2563eb" stroke-width="3"/>
+  <text x="236" y="81" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">PUERTO</text>
+  <text x="236" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">HUB</text>
+  <text x="236" y="148" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Gran calado · Transbordo</text>
+
+  <!-- Rutas Feeder hacia Spokes -->
+  <line x1="278" y1="64" x2="364" y2="34" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <line x1="282" y1="86" x2="364" y2="86" stroke="#0d9488" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="326" y="42" text-anchor="middle" font-size="8" font-weight="bold" fill="#0d9488">Feeder</text>
+  <text x="326" y="78" text-anchor="middle" font-size="8" font-weight="bold" fill="#0d9488">500–2500 TEU</text>
+
+  <!-- Puertos Spoke -->
+  <rect x="366" y="18" width="96" height="32" rx="5" fill="#0d9488"/><text x="414" y="38" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Puerto Spoke 1</text>
+  <rect x="366" y="70" width="96" height="32" rx="5" fill="#0d9488"/><text x="414" y="90" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">Puerto Spoke 2</text>
+
+  <!-- Conexión terrestre (Tren/Camión) a PUERTO SECO -->
+  <line x1="274" y1="112" x2="364" y2="140" stroke="#d97706" stroke-width="3"/>
+  <text x="314" y="140" text-anchor="middle" font-size="8" font-weight="bold" fill="#d97706">Tren / Camión</text>
+  <rect x="366" y="122" width="196" height="38" rx="6" fill="#f59e0b" opacity="0.2" stroke="#d97706" stroke-width="2"/>
+  <text x="464" y="138" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b45309">PUERTO SECO (Interior)</text>
+  <text x="464" y="151" text-anchor="middle" font-size="8" fill="currentColor">Aduana interior · Intermodal</text>
+</svg>
+  <figcaption style="font-size:12px;opacity:0.82;margin-top:8px;text-align:center">Modelo <strong>Hub &amp; Spoke</strong> (buque madre → Puerto Hub → buques <em>Feeder</em> → puertos secundarios) y conexión terrestre con <strong>Puerto Seco</strong>.</figcaption>
+</figure>
+</div>
         </details>
         <details class="q">
           <summary>
