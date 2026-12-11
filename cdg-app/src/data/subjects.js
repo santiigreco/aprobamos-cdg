@@ -176,9 +176,9 @@ export const SUBJECTS = [
     guides: [
       {
         id: 'guia-final',
-        title: 'Guía Final',
+        title: 'Guía Final — Ing. Barbieri',
         author: 'S.G.',
-        description: 'Análisis Numérico',
+        description: 'Cátedra Ing. Julián Barbieri: teoría, condiciones de convergencia, algoritmos paso a paso, gráficos interactivos y 16 ejercicios reales de exámenes verificados (incluye Final Julio 2026).',
         htmlFile: './guia-final-an.html'
       }
     ]
@@ -210,7 +210,7 @@ export const SUBJECTS = [
       {
         id: 'guia-final',
         title: 'Guía para el Final',
-        author: 'S.G.',
+        author: ['S.G.', 'L.C.'],
         description: 'Práctica + Oral (Final 2026): 16 temas con fórmulas y calculadoras interactivas, teoría de las 8 unidades, 32 orales, 125 preguntas a desarrollar y entrenador V/F (143 ítems).',
         htmlFile: './procesos-industriales-final-2026.html'
       }

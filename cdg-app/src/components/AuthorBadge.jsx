@@ -43,6 +43,26 @@ const AUTHOR_PRESETS = {
 export default function AuthorBadge({ author, label, style: customStyle = {} }) {
   if (!author) return null;
 
+  if (Array.isArray(author)) {
+    const authors = author.filter(Boolean);
+    if (authors.length === 0) return null;
+    return (
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '0.4rem',
+          flexWrap: 'wrap',
+        }}
+      >
+        {authors.map((a) => (
+          <AuthorBadge key={a} author={a} label={label} style={customStyle} />
+        ))}
+      </span>
+    );
+  }
+
   const key = author.replace(/[\s.]/g, '').toUpperCase();
   const preset = AUTHOR_PRESETS[key] || AUTHOR_PRESETS.DEFAULT;
 

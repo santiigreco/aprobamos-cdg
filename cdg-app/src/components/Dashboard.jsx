@@ -60,14 +60,18 @@ function summarizeAuthors(subjects) {
   for (const subject of subjects) {
     for (const guide of subject.guides || []) {
       if (!guide.author || !guide.htmlFile) continue;
-      const existing = byAuthor.get(guide.author) || {
-        author: guide.author,
-        count: 0,
-        subjects: new Set(),
-      };
-      existing.count += 1;
-      existing.subjects.add(subject.shortName);
-      byAuthor.set(guide.author, existing);
+      const guideAuthors = Array.isArray(guide.author) ? guide.author : [guide.author];
+      for (const authorName of guideAuthors) {
+        if (!authorName) continue;
+        const existing = byAuthor.get(authorName) || {
+          author: authorName,
+          count: 0,
+          subjects: new Set(),
+        };
+        existing.count += 1;
+        existing.subjects.add(subject.shortName);
+        byAuthor.set(authorName, existing);
+      }
     }
   }
 
