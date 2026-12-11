@@ -318,6 +318,41 @@
     .fade-in{opacity:0;transform:translateY(18px);transition:opacity 0.5s ease,transform 0.5s ease;}
     .fade-in.visible{opacity:1;transform:translateY(0);}
 
+    /* COLLAPSIBLE ACCORDION SECTIONS & EXERCISES */
+    .global-ctrl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      background:rgba(99,102,241,0.08);border:1px solid var(--border);border-radius:var(--radius);
+      padding:12px 18px;margin-bottom:24px;}
+    .global-ctrl-text{font-size:0.86rem;color:var(--text-secondary);}
+    .global-ctrl-btns{display:flex;gap:8px;flex-wrap:wrap;}
+    .section-title.acc-hdr{cursor:pointer;user-select:none;padding:14px 18px;margin:20px 0 0;
+      background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+      transition:all 0.2s;}
+    .section-title.acc-hdr:hover{border-color:var(--border-glow);background:var(--bg-card-hover);}
+    .section-title.acc-hdr.open{border-radius:var(--radius) var(--radius) 0 0;border-bottom-color:rgba(99,102,241,0.28);margin-bottom:18px;}
+    .acc-chevron{margin-left:auto;font-size:1.1rem;color:#a5b4fc;transition:transform 0.25s;flex-shrink:0;
+      width:30px;height:30px;border-radius:50%;background:rgba(99,102,241,0.14);
+      display:flex;align-items:center;justify-content:center;}
+    .open > .acc-chevron{transform:rotate(90deg);background:rgba(99,102,241,0.28);}
+    .sec-body{padding-top:6px;}
+    .sec-body.collapsed,.algo-body.collapsed{display:none !important;}
+    .algo-header.ex-acc{cursor:pointer;user-select:none;transition:background 0.2s;}
+    .algo-header.ex-acc:hover{filter:brightness(1.12);}
+
+    /* SCREENSHOTS & LIGHTBOX */
+    .exam-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0 22px;}
+    .exam-thumb{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px;
+      cursor:pointer;transition:all 0.2s;text-align:center;}
+    .exam-thumb:hover{border-color:var(--accent-pink);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+    .exam-thumb img{width:100%;height:175px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid rgba(255,255,255,0.08);}
+    .exam-thumb .cap{font-size:0.78rem;color:#cbd5e1;margin-top:8px;font-weight:600;}
+    .exam-thumb .subcap{font-size:0.7rem;color:var(--text-muted);}
+    #imgLightbox{display:none;position:fixed;inset:0;z-index:10000;background:rgba(4,7,15,0.92);
+      backdrop-filter:blur(8px);padding:24px;align-items:center;justify-content:center;flex-direction:column;cursor:zoom-out;}
+    #imgLightbox.show{display:flex;}
+    #imgLightbox img{max-width:94vw;max-height:84vh;border-radius:10px;border:2px solid var(--border-glow);box-shadow:0 25px 80px rgba(0,0,0,0.8);}
+    #imgLightbox .lb-cap{color:#f1f5f9;font-size:0.95rem;font-weight:600;margin-top:14px;text-align:center;}
+    #imgLightbox .lb-hint{color:#94a3b8;font-size:0.78rem;margin-top:4px;}
+
     /* SECTION DIVIDER */
     .sec-divider{text-align:center;margin:56px 0 18px;position:relative;}
     .sec-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;
@@ -420,6 +455,14 @@
 </nav>
 
 <main>
+
+<div class="global-ctrl">
+  <div class="global-ctrl-text">💡 <strong>Menú colapsable:</strong> Todas las secciones arrancan cerradas para que navegues cómodo. Hacé clic en cualquier título (o en la barra superior) para abrirla.</div>
+  <div class="global-ctrl-btns">
+    <button class="iter-btn" onclick="toggleAllSections(true)">📂 Abrir todas</button>
+    <button class="iter-btn" onclick="toggleAllSections(false)">📁 Cerrar todas</button>
+  </div>
+</div>
 
 <!-- ══════════════════════════════════════════ MAPA ══════════════════════════════════════════ -->
 <section id="overview">
@@ -698,6 +741,13 @@
           </table>
         </div>
         <em>Nota:</em> <strong>N</strong> cuenta las iteraciones desde 1 (\(N = n + 1\)), <strong>n</strong> arranca en 0, y <strong>V</strong> verifica Bolzano (\(f(a)\cdot f(b)<0 \Rightarrow \checkmark\)).
+        <div style="margin-top:12px;">
+          <div class="exam-thumb" style="max-width:340px;" onclick="openLightbox('img_guia/barbieri_tabla_biseccion.png','Tabla manuscrita de Bisección del Ing. Barbieri (Unidad Raíces, pág. 21)')">
+            <img src="img_guia/barbieri_tabla_biseccion.png" alt="Tabla Bisección Barbieri"/>
+            <div class="cap">📸 Foto original — Tabla de Bisección de Barbieri (pág. 21)</div>
+            <div class="subcap">Clic para ampliar</div>
+          </div>
+        </div>
       </div>
       <div class="danger-box"><strong>⚠️ CHECKLIST DE TRAMPAS — Bisección</strong></div>
       <ul class="trap-list">
@@ -1043,13 +1093,42 @@
     <strong>🔎 Auditoría de errores en resueltos viejos:</strong> Todos los ejercicios fueron recalculados desde cero respetando el <strong>método exacto de Barbieri</strong>. Cuando los Excel/PDFs originales de alumnos tenían errores graves (como en <em>Bacterias</em>, <em>Spline E.10</em>, <em>Partículas EJ.7</em>, <em>Ajuste EJ.9</em> o <em>Final Nota 9 Ej.3b</em>), te lo señalamos explícitamente en una caja roja para que no te confundan al comparar.
   </div>
 
+  <!-- GALERÍA DE FOTOS REALES DE EXÁMENES DE BARBIERI -->
+  <div class="card info">
+    <div class="card-header"><span class="card-tag tag-exam">📸 Enunciados Reales</span><h3>Capturas originales de los exámenes de Barbieri (clic para ampliar)</h3></div>
+    <div class="exam-gallery">
+      <div class="exam-thumb" onclick="openLightbox('img_guia/final_jul2026_p1.jpg','Final Julio 2026 — Hoja 1 (Puntos 1, 2 y 3)')">
+        <img src="img_guia/final_jul2026_p1.jpg" alt="Final Julio 2026 Hoja 1"/>
+        <div class="cap">🏆 Final Julio 2026 (Hoja 1)</div>
+        <div class="subcap">Puntos 1, 2 y 3</div>
+      </div>
+      <div class="exam-thumb" onclick="openLightbox('img_guia/final_jul2026_p2.jpg','Final Julio 2026 — Hoja 2 (Tabla Cisterna y puntaje)')">
+        <img src="img_guia/final_jul2026_p2.jpg" alt="Final Julio 2026 Hoja 2"/>
+        <div class="cap">🏆 Final Julio 2026 (Hoja 2)</div>
+        <div class="subcap">Tabla Cisterna + Puntaje</div>
+      </div>
+      <div class="exam-thumb" onclick="openLightbox('img_guia/final_nota9_enunciado.png','Final Barbieri (Nota 9) — Enunciados')">
+        <img src="img_guia/final_nota9_enunciado.png" alt="Final Nota 9"/>
+        <div class="cap">📄 Final Barbieri (Nota 9)</div>
+        <div class="subcap">Pto Fijo · Politrópica · sen(x)</div>
+      </div>
+      <div class="exam-thumb" onclick="openLightbox('img_guia/parcial1_nota95_enunciado.png','1° Parcial Barbieri (Nota 9,5) — Enunciados')">
+        <img src="img_guia/parcial1_nota95_enunciado.png" alt="1er Parcial Nota 9.5"/>
+        <div class="cap">📄 1° Parcial Barbieri (Nota 9,5)</div>
+        <div class="subcap">Partículas · Caída libre · Fricción</div>
+      </div>
+    </div>
+  </div>
+
   <!-- FILTROS -->
-  <div class="filter-bar fade-in">
+  <div class="filter-bar">
     <button class="filter-btn active" onclick="filterEx('all', this)">📋 Todos (16)</button>
     <button class="filter-btn" onclick="filterEx('jul2026', this)">🏆 Final Julio 2026 (3)</button>
     <button class="filter-btn" onclick="filterEx('raices', this)">🌱 Raíces (5)</button>
-    <button class="filter-btn" onclick="filterEx('ajuste', this)">📈 Ajuste (5)</button>
-    <button class="filter-btn" onclick="filterEx('interp', this)">🔮 Interpolación y Deriv. (6)</button>
+    <button class="filter-btn" onclick="filterEx('ajuste', this)">📈 Ajuste (6)</button>
+    <button class="filter-btn" onclick="filterEx('interp', this)">🔮 Interpolación y Deriv. (5)</button>
+    <button class="iter-btn" style="margin-left:auto;" onclick="toggleAllExercises(true)">📂 Abrir ejercicios</button>
+    <button class="iter-btn" onclick="toggleAllExercises(false)">📁 Cerrar ejercicios</button>
   </div>
 
   <!-- ==================== EJERCICIO 1: FINAL JULIO 2026 - PUNTO 1 ==================== -->
@@ -1224,56 +1303,50 @@
   </div>
 
   <!-- ==================== EJERCICIO 3: FINAL JULIO 2026 - PUNTO 3 (CISTERNA) ==================== -->
-  <div class="algo-card ex-item" data-cat="jul2026 interp">
+  <div class="algo-card ex-item" data-cat="jul2026 ajuste">
     <div class="algo-header exam-hdr">
       <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#10b981);">F3</div>
       <div>
-        <div class="algo-title">Final Julio 2026 — Punto 3 (4 pts): Cisterna Industrial</div>
-        <div class="algo-subtitle">Interpolación por Newton DD (¡3ra diferencia dividida = 0 → parábola exacta!)</div>
+        <div class="algo-title">Final Julio 2026 — Punto 3 (4 pts): Cisterna Industrial (Cuadrados Mínimos Grado 2 y Grado 3)</div>
+        <div class="algo-subtitle">Ajuste Polinomial por Cuadrados Mínimos — ambos grados dan exactamente \(V(t) = -2t^2 - 5t + 88\)</div>
       </div>
-      <span class="card-tag tag-exam" style="margin-left:auto;">🏆 Final Julio 2026</span>
+      <span class="card-tag tag-exam" style="margin-left:auto;">🏆 Final Julio 2026 · Ajuste</span>
     </div>
     <div class="algo-body">
       <div class="enunciado-box">
-        <strong>Enunciado:</strong> Tabla de evolución del volumen en una cisterna: \((1\text{ h};\;81\text{ m}^3),\;(2\text{ h};\;70\text{ m}^3),\;(3\text{ h};\;55\text{ m}^3),\;(4\text{ h};\;36\text{ m}^3)\).<br/>
+        <strong>Enunciado:</strong> Tabla de evolución del volumen en una cisterna de un proceso industrial: \((1\text{ h};\;81\text{ m}^3),\;(2\text{ h};\;70\text{ m}^3),\;(3\text{ h};\;55\text{ m}^3),\;(4\text{ h};\;36\text{ m}^3)\).<br/>
         <strong>a)</strong> ¿En qué momento se queda sin líquido? &nbsp;
         <strong>b)</strong> ¿Cuál era el volumen a la hora cero? &nbsp;
         <strong>c)</strong> Defina la función que debe regular el ingreso de líquido para compensar los egresos y mantener constante el volumen de la hora cero.
       </div>
 
-      <p><strong>Paso 1 — Tabla de Diferencias Divididas de Newton:</strong></p>
+      <div class="highlight"><strong>¿Por qué se resuelve por Cuadrados Mínimos?</strong> Porque se trata de <em>información recolectada</em> de un proceso industrial (y en el examen ya hubo un ejercicio de interpolación en el Punto 1 y uno de raíces en el Punto 2; el Punto 3 evalúa <strong>Ajuste de Funciones</strong>). A continuación se muestran <strong>ambos ajustes (grado 2 y grado 3)</strong>.</div>
+
+      <p><strong>Paso 1 — Tabla completa de sumatorias (sirve para grado 2 y grado 3):</strong></p>
       <div class="table-wrap">
         <table class="t">
-          <tr><th>n</th><th>t [hs]</th><th>V [m³]</th><th>1° Dif. Div.</th><th>2° Dif. Div.</th><th>3° Dif. Div.</th></tr>
-          <tr>
-            <td>0</td><td>1</td>
-            <td class="dd-diag"><div class="dd-cell"><span class="dd-res">81 (a₀)</span></div></td>
-            <td>—</td><td>—</td><td>—</td>
-          </tr>
-          <tr>
-            <td>1</td><td>2</td><td>70</td>
-            <td class="dd-diag"><div class="dd-cell"><span class="dd-frac"><span class="dd-num">70 − 81</span><span class="dd-den">2 − 1</span></span><span class="dd-res">-11 (a₁)</span></div></td>
-            <td>—</td><td>—</td>
-          </tr>
-          <tr>
-            <td>2</td><td>3</td><td>55</td>
-            <td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">55 − 70</span><span class="dd-den">3 − 2</span></span><span class="dd-res">-15</span></div></td>
-            <td class="dd-diag"><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-15 − (-11)</span><span class="dd-den">3 − 1</span></span><span class="dd-res">-2 (a₂)</span></div></td>
-            <td>—</td>
-          </tr>
-          <tr>
-            <td>3</td><td>4</td><td>36</td>
-            <td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">36 − 55</span><span class="dd-den">4 − 3</span></span><span class="dd-res">-19</span></div></td>
-            <td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-19 − (-15)</span><span class="dd-den">4 − 2</span></span><span class="dd-res">-2</span></div></td>
-            <td class="dd-diag"><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-2 − (-2)</span><span class="dd-den">4 − 1</span></span><span class="dd-res">0 (a₃)</span></div></td>
-          </tr>
+          <tr><th>n</th><th>t</th><th>V</th><th>t²</th><th>t³</th><th>t⁴</th><th>t⁵</th><th>t⁶</th><th>t·V</th><th>t²·V</th><th>t³·V</th></tr>
+          <tr><td>1</td><td>1</td><td>81</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>81</td><td>81</td><td>81</td></tr>
+          <tr><td>2</td><td>2</td><td>70</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>140</td><td>280</td><td>560</td></tr>
+          <tr><td>3</td><td>3</td><td>55</td><td>9</td><td>27</td><td>81</td><td>243</td><td>729</td><td>165</td><td>495</td><td>1485</td></tr>
+          <tr><td>4</td><td>4</td><td>36</td><td>16</td><td>64</td><td>256</td><td>1024</td><td>4096</td><td>144</td><td>576</td><td>2304</td></tr>
+          <tr class="row-hi"><td>Σ (n=4)</td><td>10</td><td>242</td><td>30</td><td>100</td><td>354</td><td>1300</td><td>4890</td><td>530</td><td>1432</td><td>4430</td></tr>
         </table>
       </div>
-      <div class="success-box"><strong>Observación clave:</strong> Como la 3° diferencia dividida es exactamente \(0\), los datos siguen una <strong>función cuadrática exacta</strong> (también un ajuste cuadrático por mínimos cuadrados da \(S=0\) con el mismo polinomio).</div>
 
+      <p><strong>Opción A — Ajuste Polinomial de Grado 2 (\(V(t) = a_0 + a_1 t + a_2 t^2\)) — RECOMENDADO (\(m = 2 < n - 1\)):</strong></p>
       <div class="eq-block">
-        $$V(t) = 81 - 11(t-1) - 2(t-1)(t-2) = 81 - 11t + 11 - 2(t^2 - 3t + 2) = \boldsymbol{-2t^2 - 5t + 88}$$
+        <span class="eq-label">Sistema Normal 3×3 (Cuadrados Mínimos Grado 2)</span>
+        $$\begin{pmatrix} 4 & 10 & 30 \\ 10 & 30 & 100 \\ 30 & 100 & 354 \end{pmatrix} \begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix} = \begin{pmatrix} 242 \\ 530 \\ 1432 \end{pmatrix} \implies \begin{cases} a_0 = 88 \\ a_1 = -5 \\ a_2 = -2 \end{cases}$$
+        $$\boldsymbol{V(t) = -2t^2 - 5t + 88} \qquad \text{(Desvío total } S = \sum[V_i - V(t_i)]^2 = 0,\;\; R^2 = 1\text{)}$$
       </div>
+
+      <p><strong>Opción B — Ajuste Polinomial de Grado 3 (\(V(t) = a_0 + a_1 t + a_2 t^2 + a_3 t^3\)):</strong></p>
+      <div class="eq-block">
+        <span class="eq-label">Sistema Normal 4×4 (Con \(n=4\) y grado \(m=3=n-1\), coincide con interpolación exacta)</span>
+        $$\begin{pmatrix} 4 & 10 & 30 & 100 \\ 10 & 30 & 100 & 354 \\ 30 & 100 & 354 & 1300 \\ 100 & 354 & 1300 & 4890 \end{pmatrix} \begin{pmatrix} a_0 \\ a_1 \\ a_2 \\ a_3 \end{pmatrix} = \begin{pmatrix} 242 \\ 530 \\ 1432 \\ 4430 \end{pmatrix} \implies \begin{cases} a_0 = 88 \\ a_1 = -5 \\ a_2 = -2 \\ \boldsymbol{a_3 = 0} \end{cases}$$
+      </div>
+      <div class="success-box"><strong>Conclusión teórica:</strong> El coeficiente cúbico da <strong>\(a_3 = 0\)</strong> porque los 4 puntos pertenecen exactamente a la parábola \(V(t) = -2t^2 - 5t + 88\). Por eso el ajuste de grado 2 ya tiene desvío \(S = 0\) y es el modelo más parsimonioso y correcto.</div>
 
       <ul>
         <li><strong>a) Momento en que se queda sin líquido (\(V(t)=0\)):</strong>
@@ -1291,7 +1364,7 @@
       </ul>
 
       <div class="graph-card">
-        <div class="graph-header"><div class="graph-icon">🛢️</div><div><div class="graph-title">Gráfico Final Julio 2026 — Ej. 3: Vaciado de cisterna \(V(t)\) vs Compensación \(V_{\text{ing}}(t)\)</div></div></div>
+        <div class="graph-header"><div class="graph-icon">🛢️</div><div><div class="graph-title">Gráfico Final Julio 2026 — Ej. 3: Ajuste Cuadrático \(V(t)\) vs Compensación \(V_{\text{ing}}(t)\)</div></div></div>
         <div class="canvas-wrap"><canvas id="chartF3"></canvas></div>
       </div>
     </div>
@@ -2076,21 +2149,127 @@ function filterEx(cat, btn){
   });
 }
 
-/* ─────────────── NAV & SCROLL ─────────────── */
+/* ─────────────── LIGHTBOX FOR REAL EXAM SCREENSHOTS ─────────────── */
+function openLightbox(src, caption){
+  const lb = document.getElementById('imgLightbox');
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lbCap').textContent = caption || '';
+  lb.classList.add('show');
+}
+function closeLightbox(){
+  document.getElementById('imgLightbox').classList.remove('show');
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+/* ─────────────── RESIZE CHARTS WHEN REVEALED ─────────────── */
+function resizeVisibleCharts(){
+  setTimeout(()=>{
+    if(window.Chart && Chart.instances){
+      Object.values(Chart.instances).forEach(ch => { try { ch.resize(); } catch(_){} });
+    }
+  }, 40);
+}
+
+/* ─────────────── ACCORDION ENGINE (COLLAPSED BY DEFAULT) ─────────────── */
+function initAccordions(){
+  // 1. Wrap every <section> content after .section-title into a collapsible .sec-body
+  document.querySelectorAll('main > section').forEach(sec => {
+    const hdr = sec.querySelector(':scope > .section-title');
+    if(!hdr) return;
+    hdr.classList.add('acc-hdr', 'visible');
+    hdr.classList.remove('fade-in');
+
+    const chev = document.createElement('span');
+    chev.className = 'acc-chevron';
+    chev.textContent = '▸';
+    hdr.appendChild(chev);
+
+    const body = document.createElement('div');
+    body.className = 'sec-body collapsed';
+    const siblings = [];
+    let el = hdr.nextElementSibling;
+    while(el){ siblings.push(el); el = el.nextElementSibling; }
+    siblings.forEach(s => {
+      s.classList.remove('fade-in');
+      s.classList.add('visible');
+      body.appendChild(s);
+    });
+    sec.appendChild(body);
+
+    hdr.addEventListener('click', () => {
+      const opening = body.classList.contains('collapsed');
+      body.classList.toggle('collapsed', !opening);
+      hdr.classList.toggle('open', opening);
+      if(opening) resizeVisibleCharts();
+    });
+  });
+
+  // 2. Make every exercise card inside #s3-barbieri collapsible (collapsed by default)
+  document.querySelectorAll('.algo-card.ex-item').forEach(card => {
+    const hdr = card.querySelector(':scope > .algo-header');
+    const body = card.querySelector(':scope > .algo-body');
+    if(!hdr || !body) return;
+    hdr.classList.add('ex-acc');
+    body.classList.add('collapsed');
+
+    const chev = document.createElement('span');
+    chev.className = 'acc-chevron';
+    chev.style.marginLeft = '10px';
+    chev.textContent = '▸';
+    hdr.appendChild(chev);
+
+    hdr.addEventListener('click', () => {
+      const opening = body.classList.contains('collapsed');
+      body.classList.toggle('collapsed', !opening);
+      hdr.classList.toggle('open', opening);
+      if(opening) resizeVisibleCharts();
+    });
+  });
+}
+
+function toggleAllSections(open){
+  document.querySelectorAll('main > section').forEach(sec => {
+    const hdr = sec.querySelector(':scope > .section-title');
+    const body = sec.querySelector(':scope > .sec-body');
+    if(!hdr || !body) return;
+    body.classList.toggle('collapsed', !open);
+    hdr.classList.toggle('open', open);
+  });
+  if(open) resizeVisibleCharts();
+}
+
+function toggleAllExercises(open){
+  document.querySelectorAll('.algo-card.ex-item:not(.hidden)').forEach(card => {
+    const hdr = card.querySelector(':scope > .algo-header');
+    const body = card.querySelector(':scope > .algo-body');
+    if(!hdr || !body) return;
+    body.classList.toggle('collapsed', !open);
+    hdr.classList.toggle('open', open);
+  });
+  if(open) resizeVisibleCharts();
+}
+
+/* ─────────────── NAV & SCROLL (AUTO-OPENS TARGET SECTION) ─────────────── */
 function navScroll(btn, id){
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+  const sec = document.getElementById(id);
+  if(sec){
+    const hdr = sec.querySelector(':scope > .section-title');
+    const body = sec.querySelector(':scope > .sec-body');
+    if(body && body.classList.contains('collapsed')){
+      body.classList.remove('collapsed');
+      hdr?.classList.add('open');
+      resizeVisibleCharts();
+    }
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
 }
 window.addEventListener('scroll',()=>{
   const t=document.documentElement.scrollTop;
   const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-  document.getElementById('scroll-bar').style.width=(t/h*100)+'%';
+  document.getElementById('scroll-bar').style.width=(h>0?(t/h*100):0)+'%';
 });
-const ioFade=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ioFade.unobserve(e.target);}});
-},{threshold:0.05});
-document.querySelectorAll('.fade-in').forEach(el=>ioFade.observe(el));
 
 window.addEventListener('load',()=>{
   buildBisecChart();
@@ -2101,7 +2280,15 @@ window.addEventListener('load',()=>{
   buildNewtonDDChart();
   buildSplineChart();
   buildBarbieriCharts();
+  initAccordions();
 });
 </script>
+
+<!-- LIGHTBOX MODAL -->
+<div id="imgLightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="Vista ampliada"/>
+  <div class="lb-cap" id="lbCap"></div>
+  <div class="lb-hint">Clic en cualquier lado o presioná ESC para cerrar</div>
+</div>
 </body>
 </html>
