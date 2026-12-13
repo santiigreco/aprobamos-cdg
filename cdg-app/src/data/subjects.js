@@ -112,6 +112,13 @@ export const SUBJECTS = [
         author: 'S.G.',
         description: 'Guía definitiva basada en examen real 2026 (Nota 10): RCM, Selección Múltiple, GEP, Ultrasonido y técnicas que rotan.',
         htmlFile: './mantenimiento-recuperatorio-2do-parcial.html'
+      },
+      {
+        id: 'final',
+        title: 'FINAL MANTENIMIENTO',
+        author: 'B.R.',
+        description: 'Guía para el final (U1 a U6): teoría, 299 preguntas de parciales y finales con solución, 97 V/F y 59 multiple choice interactivos, gráficos, cuadro de RCM y ejercicios prácticos.',
+        htmlFile: './mantenimiento-final.html'
       }
     ]
   },
