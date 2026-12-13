@@ -1,6 +1,6 @@
 # 🎯 Aprobamos UTN
 
-Plataforma web de estudio interactivo para estudiantes de la **UTN FRBA**. Nacida originalmente para **Control de Gestión (CDG)**, evolucionó hacia un portal multi-materia que reúne **8 materias** y **20 guías interactivas** con teoría, bancos de preguntas, simulacros de examen, ejercicios resueltos paso a paso, diagramas y calculadoras.
+Plataforma web de estudio interactivo para estudiantes de la **UTN FRBA**. Nacida originalmente para **Control de Gestión (CDG)**, evolucionó hacia un portal multi-materia que reúne **8 materias** y **21 guías interactivas** con teoría, bancos de preguntas, simulacros de examen, ejercicios resueltos paso a paso, diagramas y calculadoras.
 
 ## ✨ Características Principales
 
@@ -16,7 +16,7 @@ Plataforma web de estudio interactivo para estudiantes de la **UTN FRBA**. Nacid
 | :--- | :---: | :--- |
 | **Control de Gestión** | `CDG` | • **1er Parcial** *(S.G.)* — Presupuestos, Ajuste por Inflación, Leasing y más.<br>• **2do Parcial** *(S.G.)* — Banco Maestro de Teoría (Unidades A a X, 285 preguntas con esquemas y gráficos).<br>• **2do Parcial — Teoría y Práctica** *(L.C.)* — Ciclos y NOF, balance corto, ratios, WACC y EVA, CMV, costeo estándar, pronósticos y análisis marginal (V/F y 23 ejercicios resueltos).<br>• **Las 5 Masas Patrimoniales** *(M.A.)* — 2º parcial (cátedra Pelaccini): balance consolidado interactivo, NOF, FM, ST, ratios, 75 fórmulas, teoría de 14 unidades y 66 preguntas. |
 | **Comercio Exterior** | `CE` | • **1er Parcial** *(S.G.)* — INCOTERMS, territorio aduanero, logística y más.<br>• **2do Parcial** *(S.G.)* — Exportación, contratos, medios de pago, costos FOB y más. |
-| **Mantenimiento** | `Mant.` | • **1er Parcial** *(S.G.)* — Teoría general de Mantenimiento.<br>• **2do Parcial** *(S.G.)* — Predictivo, Servicios y Tercerización (U4, U5 y U6), parciales reales, simulador y flashcards.<br>• **Recuperatorio** *(S.G.)* — Reconstrucción del examen real 2026 (Temas 1 a 4).<br>• **Recuperatorio 2do Parcial** *(S.G.)* — Basada en examen real 2026: RCM, Selección Múltiple, GEP, Ultrasonido y técnicas que rotan. |
+| **Mantenimiento** | `Mant.` | • **1er Parcial** *(S.G.)* — Teoría general de Mantenimiento.<br>• **2do Parcial** *(S.G.)* — Predictivo, Servicios y Tercerización (U4, U5 y U6), parciales reales, simulador y flashcards.<br>• **Recuperatorio** *(S.G.)* — Reconstrucción del examen real 2026 (Temas 1 a 4).<br>• **Recuperatorio 2do Parcial** *(S.G.)* — Basada en examen real 2026: RCM, Selección Múltiple, GEP, Ultrasonido y técnicas que rotan.<br>• **FINAL MANTENIMIENTO** *(B.R.)* — Guía para el final (U1 a U6): 299 preguntas de parciales y finales con solución, V/F y multiple choice interactivos, gráficos y ejercicios prácticos. |
 | **Manejo de Materiales y Distribución en Planta** | `Man. Mat.` | • **Guía Maestra** *(S.G.)* — Guía exhaustiva de parciales ordenada por frecuencia.<br>• **1er Parcial** *(S.G.)* — Manejo de Materiales y equipos.<br>• **2do Parcial — Banco Consolidado** *(M.A.)* — 356 preguntas ordenadas por probabilidad (U3 a U12), 28 diagramas SVG, modo examen y números clave.<br>• **2do Parcial — Guía Maestra** *(S.G.)* — Último parcial Nov 2026, práctica TP4 paso a paso, fórmulas, teoría, 208 preguntas y 76 diagramas técnicos.<br>• **2do Parcial — Simulacros de Examen** *(M.A.)* — 7 exámenes reales de práctica con corrección automática y puntaje. |
 | **Análisis Numérico y Cálculo Avanzado** | `AN` | • **Guía Final** *(S.G.)* — Contenidos de Análisis Numérico para el final. |
 | **Procesos Industriales** | `PI` | • **2do Parcial** *(L.C.)* — Mecanizado, tratamientos superficiales, utilajes y plásticos.<br>• **Guía para el Final** *(S.G.)* — Práctica + Oral (Final 2026): 16 temas con fórmulas y calculadoras, teoría de 8 unidades, 32 orales, 125 preguntas a desarrollar y entrenador V/F (143 ítems).<br>• *1er Parcial — Próximamente.* |
@@ -95,7 +95,7 @@ aprobamos-cdg/
 - **Santiago Greco (`S.G.`)** — Creador, desarrollador y autor de guías · GitHub: [@santiigreco](https://github.com/santiigreco)
 - **M.A.** — Guías y simulacros de *Control de Gestión* y *Manejo de Materiales*
 - **L.C.** — Guías de *Control de Gestión*, *Procesos Industriales*, *Mecánica de los Fluidos* y *Mecánica y Mecanismos*
-- **B.R.** — Guía de *Instalaciones Industriales*
+- **B.R.** — Guías de *Instalaciones Industriales* y *Mantenimiento*
 
 ---
 *Hecho con ❤️ para aprobar las materias de la UTN.*
