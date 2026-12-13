@@ -44,6 +44,13 @@ export const SUBJECTS = [
         author: 'M.A.',
         description: '2º parcial (cátedra Pelaccini): balance consolidado interactivo, NOF, FM, ST, ratios, 75 fórmulas con glosario, teoría de 14 unidades y 66 preguntas de examen.',
         htmlFile: './control-gestion-las-5-masas-patrimoniales.html'
+      },
+      {
+        id: 'final',
+        title: 'FINAL CONTROL DE GESTIÓN',
+        author: 'B.R.',
+        description: 'Guía para el final: ejercicios reales de finales (2012 a 2026) agrupados por tema, 285 preguntas teóricas con respuesta ordenadas por fecha, flashcards por tema y cuadro interactivo de variables de flujo y stock.',
+        htmlFile: './control-gestion-final.html'
       }
     ]
   },
