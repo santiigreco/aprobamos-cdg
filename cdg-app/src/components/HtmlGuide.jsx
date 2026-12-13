@@ -13,17 +13,20 @@ export default function HtmlGuide({ guide, htmlFile, onBack }) {
       zIndex: 50,
       background: '#0a0e1a',
     }}>
-      {/* Botón flotante para volver y distinción del autor */}
+      {/* Botón flotante para volver (izq.) y distinción del autor (der.) */}
       <div
         style={{
           position: 'absolute',
-          top: '1rem',
+          top: '0.85rem',
           left: '1rem',
+          right: '1rem',
           zIndex: 60,
           display: 'flex',
-          alignItems: 'center',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
           gap: '10px',
           flexWrap: 'wrap',
+          pointerEvents: 'none',
         }}
       >
         <button
@@ -32,6 +35,8 @@ export default function HtmlGuide({ guide, htmlFile, onBack }) {
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
+            flexShrink: 0,
+            pointerEvents: 'auto',
             background: 'rgba(10, 14, 26, 0.85)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
@@ -58,14 +63,25 @@ export default function HtmlGuide({ guide, htmlFile, onBack }) {
         </button>
 
         {guide?.author && (
-          <AuthorBadge
-            author={guide.author}
+          <div
             style={{
-              padding: '0.45rem 0.85rem',
-              fontSize: '0.82rem',
-              boxShadow: '0 4px 14px rgba(0, 0, 0, 0.4)',
+              pointerEvents: 'auto',
+              display: 'flex',
+              justifyContent: 'flex-end',
+              flexWrap: 'wrap',
+              gap: '6px',
+              marginLeft: 'auto',
             }}
-          />
+          >
+            <AuthorBadge
+              author={guide.author}
+              style={{
+                padding: '0.45rem 0.85rem',
+                fontSize: '0.82rem',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.4)',
+              }}
+            />
+          </div>
         )}
       </div>
 
