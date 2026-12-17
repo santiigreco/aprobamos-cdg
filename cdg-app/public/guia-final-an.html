@@ -787,19 +787,29 @@
   <div class="algo-card fade-in">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#06b6d4);">2</div>
-      <div><div class="algo-title">Newton-Raphson — Algoritmo paso a paso</div>
-      <div class="algo-subtitle">Requiere \(f'(x)\) y verificación de convergencia con \(f''(x)\)</div></div>
+      <div><div class="algo-title">Newton-Raphson — Receta paso a paso (estilo Barbieri)</div>
+      <div class="algo-subtitle">Qué fórmula usar, cómo verificar \(x_0\) y cómo armar la tabla de iteraciones</div></div>
     </div>
     <div class="algo-body">
+      <div class="highlight"><strong>🎯 ¿Qué estoy buscando?</strong> Un valor \(x^*\) donde \(f(x^*)=0\). Cada iteración traza la recta tangente a \(f(x)\) en \(x_n\) y toma como nuevo valor \(x_{n+1}\) el punto donde esa tangente corta al eje \(x\).</div>
       <ol class="step-list">
-        <li><span class="step-num">1</span><div><strong>VERIFICAR \(x_0\):</strong> Calcular \(f'(x)\) y \(f''(x)\). Comprobar \(\left|\dfrac{f(x_0)f''(x_0)}{[f'(x_0)]^2}\right| < 1\).</div></li>
-        <li><span class="step-num">2</span><div><strong>FÓRMULA ITERATIVA:</strong> \(x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}\).</div></li>
-        <li><span class="step-num">3</span><div><strong>PARADA:</strong> \(|x_{n+1}-x_n| < \delta\).</div></li>
+        <li><span class="step-num">1</span><div><strong>DERIVAR \(f(x)\) DOS VECES:</strong> Escribir explícitamente \(f(x)\), \(f'(x)\) y \(f''(x)\).</div></li>
+        <li><span class="step-num">2</span><div><strong>ELEGIR Y JUSTIFICAR \(x_0\) (OBLIGATORIO EN BARBIERI):</strong> Elegir un \(x_0\) cercano a la raíz (ej. por Bolzano) y comprobar la condición de convergencia:
+          <div class="eq-block">$$\left|\frac{f(x_0)\cdot f''(x_0)}{[f'(x_0)]^2}\right| < 1 \qquad (\text{y } f'(x_0) \neq 0)$$</div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>APLICAR LA FÓRMULA ITERATIVA EN TABLA:</strong>
+          <div class="eq-block">$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$</div>
+          Columnas de la tabla: <code>n | xₙ | f(xₙ) | f'(xₙ) | xₙ₊₁ | Error = |xₙ₊₁ − xₙ|</code>.
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>DETENERSE:</strong> Cuando \(|x_{n+1} - x_n| < \delta\) (o \(|f(x_{n+1})| < \delta\)).</div></li>
       </ol>
+      <div class="success-box"><strong>⚡ Mini-ejemplo exprés (\(f(x)=x^2-2,\; x_0=2\)):</strong> \(f'(x)=2x,\; f''(x)=2\). Verifico \(x_0=2\): \(|2\cdot 2 / 4^2| = 0.25 < 1\) ✓.<br/>
+        • \(x_1 = 2 - \frac{2^2-2}{2(2)} = 1.5\) &nbsp;→&nbsp; \(x_2 = 1.5 - \frac{1.5^2-2}{3} = 1.4167\) &nbsp;→&nbsp; \(x_3 = \boldsymbol{1.414216}\) (error \(0.0025\)).</div>
       <div class="danger-box"><strong>⚠️ CHECKLIST DE TRAMPAS — Newton-Raphson</strong></div>
       <ul class="trap-list">
-        <li><span class="trap-icon">🚨</span><div><strong>Calculadora en DEG en vez de RAD</strong> con funciones trigonométricas.</div></li>
-        <li><span class="trap-icon">🚨</span><div><strong>Olvidar elevar al cuadrado \(f'(x_0)\)</strong> en la verificación de convergencia.</div></li>
+        <li><span class="trap-icon">🚨</span><div><strong>Calculadora en DEG en vez de RAD</strong> con funciones trigonométricas (\(\operatorname{sen}, \cos, \tan\)).</div></li>
+        <li><span class="trap-icon">🚨</span><div><strong>Olvidar elevar al cuadrado \(f'(x_0)\)</strong> en la verificación de convergencia \(\left|\frac{f\cdot f''}{(f')^2}\right|<1\).</div></li>
+        <li><span class="trap-icon">⚠️</span><div><strong>Raíz múltiple (\(f'(x^*)=0\)):</strong> Newton sigue convergiendo pero pierde velocidad cuadrática y baja a lineal.</div></li>
       </ul>
     </div>
   </div>
@@ -831,15 +841,22 @@
   <div class="algo-card fade-in">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">3</div>
-      <div><div class="algo-title">Punto Fijo — Algoritmo paso a paso</div>
-      <div class="algo-subtitle">Despejar \(x=g(x)\), justificar \(|g'(x_0)|<1\), iterar</div></div>
+      <div><div class="algo-title">Punto Fijo — Receta paso a paso (estilo Barbieri)</div>
+      <div class="algo-subtitle">Cómo elegir una buena \(g(x)\), justificar \(x_0\) y detectar si diverge</div></div>
     </div>
     <div class="algo-body">
+      <div class="highlight"><strong>🎯 ¿Qué estoy buscando?</strong> Reescribir \(f(x)=0\) en la forma \(x = g(x)\) para iterar \(x_{n+1} = g(x_n)\) hasta que el valor "no se mueva más" (\(x^* = g(x^*)\)).</div>
       <ol class="step-list">
-        <li><span class="step-num">1</span><div><strong>DESPEJAR \(x = g(x)\)</strong> de \(f(x)=0\). Si hay varias raíces, probablemente necesites una \(g(x)\) distinta para cada raíz.</div></li>
-        <li><span class="step-num">2</span><div><strong>JUSTIFICAR CONVERGENCIA:</strong> Calcular \(g'(x)\) y verificar \(|g'(x_0)| < 1\) en el entorno de la raíz.</div></li>
-        <li><span class="step-num">3</span><div><strong>ITERAR:</strong> \(x_{n+1} = g(x_n)\) hasta que \(|x_{n+1} - x_n| < \delta\).</div></li>
+        <li><span class="step-num">1</span><div><strong>DESPEJAR UNA \(x\) DE \(f(x)=0\):</strong> Hay varias formas (ej. de \(x^2-x-12=0\) salen \(g_1(x)=\sqrt{x+12}\), \(g_2(x)=\frac{12}{x-1}\), \(g_3(x)=x^2-12\)).</div></li>
+        <li><span class="step-num">2</span><div><strong>DERIVAR \(g(x)\) Y PROBAR LA CONDICIÓN DE CONVERGENCIA (OBLIGATORIO):</strong>
+          <div class="eq-block">$$|g'(x_0)| < 1 \qquad (\text{y verificar que también } |g'(x)| < 1 \text{ cerca de la raíz})$$</div>
+          Si \(|g'(x_0)| \geq 1\), esa \(g(x)\) <strong>NO SIRVE</strong> (diverge o es poco adecuada). Volvé al Paso 1 y despejá otra \(x\).
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>ITERAR EN TABLA:</strong> \(x_{n+1} = g(x_n)\) y calcular en cada fila \(Error = |x_{n+1} - x_n|\).</div></li>
+        <li><span class="step-num">4</span><div><strong>DETENERSE:</strong> Cuando \(|x_{n+1} - x_n| < \delta\).</div></li>
       </ol>
+      <div class="success-box"><strong>⚡ Truco para elegir rápido la mejor \(g(x)\):</strong> Despejar siempre la \(x\) de la <strong>potencia más alta</strong> con raíz (ej. \(x = \sqrt[3]{\cdots}\) o \(x = \sqrt{\cdots}\)) casi siempre da \(|g'(x)| < 1\)!</div>
+      <div class="danger-box"><strong>⚠️ TRAMPA DE BARBIERI:</strong> Si el problema pide <em>todas las raíces</em>, una misma \(g(x)\) suele converger solo a una raíz; para la otra raíz tenés que despejar una segunda \(g(x)\) distinta.</div>
     </div>
   </div>
 </section>
@@ -863,16 +880,32 @@
   <div class="algo-card fade-in">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#6366f1);">4</div>
-      <div><div class="algo-title">Cuadrados Mínimos — Algoritmo paso a paso</div>
-      <div class="algo-subtitle">Tabla de sumatorias → Sistema normal → Recuperación de parámetros</div></div>
+      <div><div class="algo-title">Cuadrados Mínimos — Receta paso a paso (Recta, Parábola y Linealización)</div>
+      <div class="algo-subtitle">De la tabla de datos al sistema normal y a la curva \(f(x)\) final</div></div>
     </div>
     <div class="algo-body">
+      <div class="highlight"><strong>🎯 ¿Cuándo uso esto?</strong> Cuando los datos \((x_i, y_i)\) vienen de un experimento/proceso con ruido y la curva <strong>NO</strong> tiene que pasar por todos los puntos, sino minimizar \(S = \sum [y_i - f(x_i)]^2\).</div>
       <ol class="step-list">
-        <li><span class="step-num">1</span><div><strong>LINEALIZAR (si aplica):</strong> Transformar a \(Y = a_0 + a_1 X\) declarando explícitamente el cambio de variables.</div></li>
-        <li><span class="step-num">2</span><div><strong>ARMAR TABLA:</strong> \(X_i,\; Y_i,\; X_i^2,\; X_i Y_i\) y sumar cada columna (¡nunca multiplicar \(\sum X \cdot \sum Y\) en lugar de \(\sum X_i Y_i\)!).</div></li>
-        <li><span class="step-num">3</span><div><strong>RESOLVER SISTEMA NORMAL:</strong> Hallar \(a_0, a_1\) y deshacer la transformación si se linealizó.</div></li>
-        <li><span class="step-num">4</span><div><strong>EVALUAR DESVÍO:</strong> \(S = \sum [y_i - f(x_i)]^2\) en las variables originales.</div></li>
+        <li><span class="step-num">1</span><div><strong>IDENTIFICAR EL MODELO (Y LINEALIZAR SI NO ES POLINOMIO):</strong><br/>
+          • <strong>Recta:</strong> \(y = a_0 + a_1 x\) (sistema 2×2).<br/>
+          • <strong>Parábola:</strong> \(y = a_0 + a_1 x + a_2 x^2\) (sistema 3×3).<br/>
+          • <strong>Exponencial \(y = N_0 e^{bx}\):</strong> aplico \(\ln \implies \underbrace{\ln y}_{Y} = \underbrace{\ln N_0}_{a_0} + \underbrace{b}_{a_1}\underbrace{x}_{X}\).<br/>
+          • <strong>Potencial \(y = A x^b\):</strong> aplico \(\ln \implies \underbrace{\ln y}_{Y} = \underbrace{\ln A}_{a_0} + \underbrace{b}_{a_1}\underbrace{\ln x}_{X}\).
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>ARMAR LA TABLA DE SUMATORIAS:</strong><br/>
+          Para recta: columnas <code>X | Y | X² | X·Y</code> y fila final <code>Σ</code>.<br/>
+          Para parábola: agregar <code>X³ | X⁴ | X²·Y</code>.
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>REEMPLAZAR EN EL SISTEMA NORMAL Y RESOLVER:</strong>
+          <div class="eq-block">$$\text{Recta: }\begin{cases} n\,a_0 + (\sum X)a_1 = \sum Y \\ (\sum X)a_0 + (\sum X^2)a_1 = \sum XY \end{cases} \qquad \text{Parábola: }\begin{pmatrix} n & \sum X & \sum X^2 \\ \sum X & \sum X^2 & \sum X^3 \\ \sum X^2 & \sum X^3 & \sum X^4 \end{pmatrix}\begin{pmatrix} a_0 \\ a_1 \\ a_2 \end{pmatrix}=\begin{pmatrix} \sum Y \\ \sum XY \\ \sum X^2Y \end{pmatrix}$$</div>
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>RECUPERAR PARÁMETROS ORIGINALES (SI LINEALIZASTE):</strong> Ej. \(N_0 = e^{a_0}\) o \(C = 10^{a_0}\).</div></li>
+        <li><span class="step-num">5</span><div><strong>CALCULAR EL DESVÍO TOTAL \(S\):</strong> Evaluar \(\hat y_i = f(x_i)\) en los datos originales y sumar \(S = \sum (y_i - \hat y_i)^2\). Para comparar modelos, gana el de menor \(S\).</div></li>
       </ol>
+      <div class="success-box"><strong>⚡ Mini-ejemplo exprés (recta para \((1,2),\;(2,3),\;(3,5)\)):</strong><br/>
+        \(n=3,\; \sum X = 6,\; \sum Y = 10,\; \sum X^2 = 14,\; \sum XY = 1(2)+2(3)+3(5) = 23\).<br/>
+        Sistema: \(3a_0 + 6a_1 = 10\) y \(6a_0 + 14a_1 = 23 \implies a_1 = 1.5,\; a_0 = 0.3333 \implies \boldsymbol{y = 0.3333 + 1.5\,x}\).</div>
+      <div class="danger-box"><strong>⚠️ TRAMPA FATAL:</strong> Jamás confundas \(\sum (X_i Y_i)\) con \((\sum X_i)\cdot(\sum Y_i)\), ni \(\sum X_i^2\) con \((\sum X_i)^2\)!</div>
     </div>
   </div>
 </section>
@@ -896,15 +929,36 @@
   <div class="algo-card fade-in">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">5</div>
-      <div><div class="algo-title">Lagrange — Algoritmo paso a paso</div>
-      <div class="algo-subtitle">Elegir los \(k+1\) puntos más cercanos → calcular \(L_i(x)\) → sumar \(y_i L_i(x)\)</div></div>
+      <div><div class="algo-title">Lagrange — Receta paso a paso (¿Qué es el \(P(x)\) de Lagrange y cómo llego?)</div>
+      <div class="algo-subtitle">Cómo armar cada \(L_i(x)\), ensamblar \(P(x)\) y desarrollar a forma estándar</div></div>
     </div>
     <div class="algo-body">
-      <div class="highlight">
-        <strong>Para 3 puntos \((x_0,y_0),(x_1,y_1),(x_2,y_2)\):</strong><br/>
-        \(L_0(x) = \dfrac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}\), \(\quad L_1(x) = \dfrac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}\), \(\quad L_2(x) = \dfrac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}\)
+      <div class="highlight"><strong>🎯 ¿Cómo se ve el \(P(x)\) de Lagrange?</strong> Es una <strong>suma ponderada</strong> de cada valor \(y_i\) multiplicado por una fracción \(L_i(x)\) hecha solo con los otros \(x_j\):
+        $$P_{\text{Lagrange}}(x) = y_0\,L_0(x) + y_1\,L_1(x) + y_2\,L_2(x) + \cdots + y_{n-1}\,L_{n-1}(x)$$
+        <em>(No requiere tabla de diferencias ni resolver sistemas de ecuaciones).</em>
       </div>
-      <div class="danger-box"><strong>⚠️ TRAMPA:</strong> El denominador de \(L_i(x)\) usa \(x_i\) (constante), nunca la variable \(x\).</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>ORDENAR Y ELEGIR LOS PUNTOS:</strong> Si te piden grado \(k\), necesitás exactamente <strong>\(k+1\) puntos</strong> (los más cercanos al valor \(x^*\) que querés estimar, sin cruzar asíntotas). Los numerás \((x_0,y_0),\;(x_1,y_1),\ldots,(x_k,y_k)\).</div></li>
+        <li><span class="step-num">2</span><div><strong>CONSTRUIR CADA FRACCIÓN BASE \(L_i(x)\) (una por cada punto, salvo si \(y_i=0\)!):</strong><br/>
+          • <strong>Numerador:</strong> multiplicás \((x - x_j)\) usando <strong>todos los \(x_j\) EXCEPTO \(x_i\)</strong>.<br/>
+          • <strong>Denominador:</strong> copiás exactamente lo mismo que arriba, pero reemplazando la letra \(x\) por el número <strong>\(x_i\)</strong> (¡siempre da un número constante!).
+          <div class="eq-block">$$L_0(x) = \frac{(x-x_1)(x-x_2)}{(x_0-x_1)(x_0-x_2)}, \qquad L_1(x) = \frac{(x-x_0)(x-x_2)}{(x_1-x_0)(x_1-x_2)}, \qquad L_2(x) = \frac{(x-x_0)(x-x_1)}{(x_2-x_0)(x_2-x_1)}$$</div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>ARMAR \(P(x)\):</strong> Multiplicás cada \(L_i(x)\) por su \(y_i\) y sumás todo: \(P(x) = y_0 L_0(x) + y_1 L_1(x) + \cdots\).</div></li>
+        <li><span class="step-num">4</span><div><strong>EVALUAR O DESARROLLAR:</strong><br/>
+          • Si solo te piden \(P(x^*)\): reemplazás \(x = x^*\) directo en las fracciones (más rápido y menos chance de error).<br/>
+          • Si te piden <em>"demostrar que es idéntico a Newton"</em>: hacés distributiva en cada término y agrupás las potencias \(c_2 x^2 + c_1 x + c_0\).
+        </div></li>
+      </ol>
+      <div class="success-box">
+        <strong>⚡ Mini-ejemplo completo (3 puntos \((1,2),\;(2,5),\;(4,3)\) → grado 2):</strong><br/>
+        • \(L_0(x) = \dfrac{(x-2)(x-4)}{(1-2)(1-4)} = \dfrac{x^2-6x+8}{3}\) &nbsp;|&nbsp;
+        \(L_1(x) = \dfrac{(x-1)(x-4)}{(2-1)(2-4)} = \dfrac{x^2-5x+4}{-2}\) &nbsp;|&nbsp;
+        \(L_2(x) = \dfrac{(x-1)(x-2)}{(4-1)(4-2)} = \dfrac{x^2-3x+2}{6}\)<br/>
+        • \(P_{\text{Lagrange}}(x) = 2\cdot\dfrac{x^2-6x+8}{3} + 5\cdot\dfrac{x^2-5x+4}{-2} + 3\cdot\dfrac{x^2-3x+2}{6} = \boldsymbol{-\dfrac{4}{3}x^2 + 7x - \dfrac{11}{3}}\)<br/>
+        • Evaluando en \(x=3\): \(\boldsymbol{P(3) = 5.3333}\). (Mirá abajo en Newton DD que con los mismos 3 puntos llegamos al <strong>mismo</strong> polinomio!).
+      </div>
+      <div class="danger-box"><strong>⚠️ TRAMPAS — Lagrange:</strong> (1) Poner \(x\) en el denominador en vez de \(x_i\). (2) Incluir \((x - x_i)\) en \(L_i(x)\) (eso haría división por cero). (3) Si \(y_i = 0\), ¡no pierdas tiempo calculando \(L_i(x)\)!</div>
     </div>
   </div>
 </section>
@@ -1056,6 +1110,30 @@
         </svg>
       </div>
       <div class="success-box"><strong>Regla mnemotécnica infalible:</strong> Para cualquier celda en la columna \(k\) y fila \(i\): <strong>Numerador</strong> = celda de la izquierda (\(\text{misma fila}\)) <strong>menos</strong> celda de arriba a la izquierda (\(\text{fila } i-1\)). <strong>Denominador</strong> = \(x_i - x_{i-k}\) (el \(x\) de tu fila <strong>menos</strong> el \(x\) que está \(k\) filas más arriba).</div>
+
+      <div class="highlight" style="margin-top:16px;"><strong>🎯 ¿Cómo se ve el \(P(x)\) de Newton (y en qué se diferencia del de Lagrange)?</strong><br/>
+        El \(P(x)\) de Newton <strong>NO tiene fracciones con \(x\)</strong>: es una suma escalonada que usa los números de la <strong>diagonal dorada (\(a_0, a_1, a_2, a_3\))</strong> de tu tabla DD multiplicados por paréntesis acumulativos \((x-x_0),\; (x-x_0)(x-x_1),\ldots\):
+        $$P_{\text{Newton}}(x) = \boldsymbol{a_0} + \boldsymbol{a_1}(x - x_0) + \boldsymbol{a_2}(x - x_0)(x - x_1) + \boldsymbol{a_3}(x - x_0)(x - x_1)(x - x_2)$$
+        <em>¡IMPORTANTE!</em> Aunque se escriba distinto que el de Lagrange, al hacer distributiva <strong>SIEMPRE da exactamente el mismo polinomio estándar \(c_n x^n + \cdots + c_0\)</strong> (Teorema de Unicidad).
+      </div>
+
+      <ol class="step-list" style="margin-top:14px;">
+        <li><span class="step-num">1</span><div><strong>ELEGIR Y ORDENAR LOS \(k+1\) PUNTOS</strong> (igual que en Lagrange) y volcarlos en las columnas <code>n | x | y</code>.</div></li>
+        <li><span class="step-num">2</span><div><strong>LLENAR LA TABLA DE DIFERENCIAS DIVIDIDAS</strong> columna por columna siguiendo las flechas verdes/rojas del diagrama de arriba.</div></li>
+        <li><span class="step-num">3</span><div><strong>ENCERRAR EN UN CÍRCULO LA DIAGONAL SUPERIOR:</strong> El primer número que aparece en cada columna son los coeficientes \(a_0 = y_0,\; a_1,\; a_2,\; a_3\).</div></li>
+        <li><span class="step-num">4</span><div><strong>ESCRIBIR \(P_{\text{Newton}}(x)\):</strong> Copiás \(a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \cdots\). Fijate que el último \(x\) (\(x_k\)) <strong>NO aparece</strong> en los paréntesis.</div></li>
+        <li><span class="step-num">5</span><div><strong>EVALUAR (CON HORNER) O DESARROLLAR:</strong> Reemplazás \(x=x^*\) (o aplicás distributiva si te piden demostrar igualdad con Lagrange).</div></li>
+      </ol>
+
+      <div class="success-box">
+        <strong>⚡ Mismo mini-ejemplo que en Lagrange (\((1,2),\;(2,5),\;(4,3)\)):</strong><br/>
+        • \(a_0 = y_0 = \boldsymbol{2}\)<br/>
+        • 1° DD: \(\frac{5-2}{2-1} = \boldsymbol{3}\;(=a_1)\) &nbsp;y&nbsp; \(\frac{3-5}{4-2} = -1\)<br/>
+        • 2° DD: \(\frac{-1 - 3}{4 - 1} = \boldsymbol{-\frac{4}{3}}\;(=a_2)\)<br/>
+        • Armo \(P_{\text{Newton}}(x) = 2 + 3(x-1) - \dfrac{4}{3}(x-1)(x-2)\).<br/>
+        • Desarrollo: \(2 + 3x - 3 - \frac{4}{3}(x^2-3x+2) = \boldsymbol{-\dfrac{4}{3}x^2 + 7x - \dfrac{11}{3}}\) → <strong>¡IDÉNTICO A LAGRANGE ✓!</strong><br/>
+        • Evalúo en \(x=3\): \(P(3) = 2 + 3(2) - \frac{4}{3}(2)(1) = 8 - \frac{8}{3} = \boldsymbol{5.3333}\).
+      </div>
     </div>
   </div>
 </section>
@@ -1074,6 +1152,46 @@
       <div class="graph-sub">El polinomio global oscila en los extremos; el spline mantiene suavidad</div></div>
     </div>
     <div class="canvas-wrap"><canvas id="chartSpline"></canvas></div>
+  </div>
+
+  <div class="algo-card fade-in">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">7</div>
+      <div><div class="algo-title">Splines Cúbicos Naturales — Receta paso a paso (estilo exacto Barbieri)</div>
+      <div class="algo-subtitle">Cómo pasar de los puntos a \(h_i, d_i, u_i\), resolver el sistema en \(m_i\) y armar cada tramo \(S_i(x)\)</div></div>
+    </div>
+    <div class="algo-body">
+      <div class="highlight"><strong>🎯 ¿Qué estoy buscando?</strong> En vez de un único polinomio gigante, construyo <strong>un polinomio cúbico distinto \(S_i(x)\) para cada intervalo \([x_i, x_{i+1}]\)</strong>, empalmados con la misma posición, pendiente y curvatura (\(C^2\)):
+        $$S_i(x) = S_{i,0} + S_{i,1}(x-x_i) + S_{i,2}(x-x_i)^2 + S_{i,3}(x-x_i)^3 \qquad x \in [x_i,\; x_{i+1}]$$
+      </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>CALCULAR ANCHOS \(h_i\) Y PENDIENTES \(d_i\) DE CADA TRAMO:</strong>
+          $$h_i = x_{i+1} - x_i, \qquad d_i = \frac{y_{i+1} - y_i}{h_i} \qquad (i = 0, 1, \ldots, n-1)$$
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>CALCULAR LOS TÉRMINOS INDEPENDIENTES \(u_i\) (solo para nodos interiores \(i = 1,\ldots,n-1\)):</strong>
+          $$u_i = 6\,(d_i - d_{i-1})$$
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>PLANTAR Y RESOLVER EL SISTEMA TRIDIAGONAL EN \(m_i = S''(x_i)\):</strong><br/>
+          Por ser <strong>Spline Natural</strong>, los extremos valen cero: \(\boldsymbol{m_0 = 0}\) y \(\boldsymbol{m_n = 0}\). Para cada nodo interior \(i\):
+          <div class="eq-block">$$h_{i-1}\,m_{i-1} + 2(h_{i-1} + h_i)\,m_i + h_i\,m_{i+1} = u_i$$</div>
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>CALCULAR LOS 4 COEFICIENTES DE CADA TRAMO \(S_i(x)\):</strong>
+          <div class="eq-block">$$S_{i,0} = y_i, \qquad S_{i,1} = d_i - \frac{h_i}{6}(2m_i + m_{i+1}), \qquad S_{i,2} = \frac{m_i}{2}, \qquad S_{i,3} = \frac{m_{i+1} - m_i}{6h_i}$$</div>
+        </div></li>
+        <li><span class="step-num">5</span><div><strong>EVALUAR EN EL TRAMO CORRECTO:</strong> Para hallar \(S(x^*)\), primero mirás en qué intervalo \([x_i, x_{i+1}]\) cae \(x^*\) y usás <strong>únicamente ese \(S_i(x^*)\)</strong>.</div></li>
+      </ol>
+      <div class="success-box">
+        <strong>⚡ Mini-ejemplo completo (3 puntos \((0,1),\;(1,3),\;(2,2)\) → 2 tramos):</strong><br/>
+        • Paso 1: \(h_0=1,\; h_1=1\) &nbsp;|&nbsp; \(d_0 = \frac{3-1}{1}=2,\; d_1 = \frac{2-3}{1}=-1\).<br/>
+        • Paso 2: \(u_1 = 6(-1 - 2) = -18\).<br/>
+        • Paso 3: \(m_0=0,\; m_2=0\). Ecuación para \(m_1\): \(1(0) + 2(1+1)m_1 + 1(0) = -18 \implies 4m_1 = -18 \implies \boldsymbol{m_1 = -4.5}\).<br/>
+        • Paso 4:<br/>
+        &nbsp;&nbsp;– Tramo 0 (\([0,1]\)): \(S_0(x) = \boldsymbol{1 + 2.75x - 0.75x^3}\)<br/>
+        &nbsp;&nbsp;– Tramo 1 (\([1,2]\)): \(S_1(x) = \boldsymbol{3 + 0.5(x-1) - 2.25(x-1)^2 + 0.75(x-1)^3}\)<br/>
+        • Verificación en \(x=1\): \(S_0(1)=3=S_1(1)\), \(S_0'(1)=0.5=S_1'(1)\), \(S_0''(1)=-4.5=S_1''(1)\) ✓!
+      </div>
+      <div class="danger-box"><strong>⚠️ TRAMPA DE BARBIERI:</strong> Nunca evalúes un punto \(x^*\) usando un tramo \(S_i\) fuera de su intervalo \([x_i, x_{i+1}]\) (error típico al calcular derivadas centradas \(S(x+h)\)).</div>
+    </div>
   </div>
 </section>
 
