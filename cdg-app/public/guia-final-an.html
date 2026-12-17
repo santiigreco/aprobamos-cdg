@@ -389,6 +389,46 @@
     .iter-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;
       background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.3);color:#67e8f9;}
 
+    
+    /* ─── ANIMACIONES SUAVES & MODO PASO A PASO ─── */
+    @keyframes revealSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes stepPop {
+      from { opacity: 0; transform: translateX(-10px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .sec-body:not(.collapsed) { animation: revealSlide 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .algo-body:not(.collapsed) { animation: revealSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .algo-body:not(.collapsed) .step-list > li { animation: stepPop 0.35s ease both; }
+    .algo-body:not(.collapsed) .step-list > li:nth-child(2) { animation-delay: 0.06s; }
+    .algo-body:not(.collapsed) .step-list > li:nth-child(3) { animation-delay: 0.12s; }
+    .algo-body:not(.collapsed) .step-list > li:nth-child(4) { animation-delay: 0.18s; }
+    .algo-body:not(.collapsed) .step-list > li:nth-child(5) { animation-delay: 0.24s; }
+    .algo-body:not(.collapsed) .step-list > li:nth-child(6) { animation-delay: 0.30s; }
+
+    .ans-banner {
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(6,182,212,0.10));
+      border: 1px solid rgba(16,185,129,0.42);
+      border-left: 4px solid #10b981;
+      border-radius: var(--radius-sm);
+      padding: 13px 18px;
+      margin: 14px 0;
+      color: #ecfdf5;
+      font-size: 0.93rem;
+    }
+    .ans-banner strong { color: #6ee7b7; }
+
+    .step-walk-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin: 0 0 14px; padding: 8px 12px;
+      background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.22);
+      border-radius: 8px;
+    }
+    .step-walk-bar .sw-hint { font-size: 0.78rem; color: var(--text-muted); margin-left: auto; }
+    .step-hidden { display: none !important; }
+
     footer{text-align:center;padding:30px;color:var(--text-muted);font-size:0.82rem;
       border-top:1px solid var(--border);position:relative;z-index:1;}
   </style>
@@ -1876,8 +1916,8 @@
   <div class="section-title fade-in">
     <div class="section-icon ic-cyan">📚</div>
     <div>
-      <h2>Guías Tipo Parcial — Resolución Completa (32 Ejercicios)</h2>
-      <div class="sec-sub">Raíces (10) · Ajuste (10) · Interpolación (12) · Paso a paso con formato Barbieri y gráfico interactivo en CADA ejercicio</div>
+      <h2>Guías Tipo Parcial — Resolución Detallada Paso a Paso (32 Ejercicios)</h2>
+      <div class="sec-sub">Raíces (10) · Ajuste (10) · Interpolación (12) · Explicación completa, modo paso a paso interactivo y gráficos animados</div>
     </div>
   </div>
 
@@ -1893,637 +1933,978 @@
   <!-- ══════════════════ GUÍA 1: RAÍCES DE FUNCIONES (10 EJERCICIOS) ══════════════════ -->
 
   <!-- R1 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R1" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R1</div>
       <div><div class="algo-title">Raíces 1 — Punto Fijo para \(f(x) = x^2 - x - 12\) (raíz positiva \(x^*=4\))</div>
-      <div class="algo-subtitle">3 formas de \(g(x)\), criterio \(|g'(x)|<1\), 5 iteraciones y comparación</div></div>
+      <div class="algo-subtitle">Construcción de 3 funciones \(g(x)\), criterio \(|g'(x)|<1\), 5 iteraciones y animación</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <div class="enunciado-box"><strong>Enunciado:</strong> Aproximar la raíz positiva de \(f(x)=x^2-x-12\) por Punto Fijo: a) 3 formas de \(g(x)\), b) convergencia, c) 5 iteraciones desde \(x_0=3\) y comparación.</div>
-      <p><strong>a–b) Construcción de 3 funciones \(g(x)\) y análisis de \(|g'(x)| < 1\) cerca de \(x^*=4\):</strong></p>
-      <ul>
-        <li><strong>Opción 1:</strong> \(g_1(x) = \sqrt{x+12} \implies g_1'(x) = \dfrac{1}{2\sqrt{x+12}}\). En \(x^*=4\): \(|g_1'(4)| = \dfrac{1}{8} = 0.125 < 1 \implies\) <strong>CONVERGE RÁPIDO ✓</strong>.</li>
-        <li><strong>Opción 2:</strong> \(g_2(x) = \dfrac{12}{x-1} \implies g_2'(x) = \dfrac{-12}{(x-1)^2}\). En \(x^*=4\): \(|g_2'(4)| = \dfrac{12}{9} = 1.333 > 1 \implies\) <strong>DIVERGE</strong> de \(x=4\) (converge a \(x=-3\)).</li>
-        <li><strong>Opción 3:</strong> \(g_3(x) = x^2 - 12 \implies g_3'(x) = 2x\). En \(x^*=4\): \(|g_3'(4)| = 8 > 1 \implies\) <strong>DIVERGE</strong> (salta a \(-3\)).</li>
-      </ul>
-      <p><strong>c) 5 iteraciones partiendo de \(x_0 = 3\):</strong></p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>Iter</th><th>\(g_1(x)=\sqrt{x+12}\) (Converge ✓)</th><th>\(g_2(x)=12/(x-1)\) (Oscila/Diverge ✗)</th><th>\(g_3(x)=x^2-12\) (Salta a -3 ✗)</th></tr>
-          <tr><td>0</td><td>3.000000</td><td>3.000000</td><td>3.000000</td></tr>
-          <tr><td>1</td><td>3.872983</td><td>6.000000</td><td>-3.000000</td></tr>
-          <tr><td>2</td><td>3.984091</td><td>2.400000</td><td>-3.000000</td></tr>
-          <tr><td>3</td><td>3.998011</td><td>8.571429</td><td>-3.000000</td></tr>
-          <tr><td>4</td><td>3.999751</td><td>1.584906</td><td>-3.000000</td></tr>
-          <tr class="row-hi"><td>5</td><td>3.999969 (err = 3.1×10⁻⁵)</td><td>20.516129</td><td>-3.000000 (otra raíz)</td></tr>
-        </table>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Se quiere encontrar la aproximación a la raíz positiva de \(f(x)=x^2-x-12\) mediante Punto Fijo: a) Plantear al menos 3 formas distintas de \(g(x)\). b) Analizar el criterio de convergencia para cada una. c) Calcular las primeras 5 iteraciones y comparar.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R1', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R1" onclick="nextStepWalk('R1')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R1" onclick="showAllSteps('R1')">Ver todo</button>
+      <span class="sw-hint" id="hint_R1">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>UBICAR LA RAÍZ EXACTA (PARA SABER DÓNDE ANALIZAR):</strong> Factorizando \(x^2 - x - 12 = (x-4)(x+3) = 0\), las raíces son \(x^* = 4\) (la positiva que buscamos) y \(x_2 = -3\). Tomamos como punto de partida \(x_0 = 3\), cercano a \(4\).</div></li>
+        <li><span class="step-num">2</span><div><strong>DESPEJAR 3 FORMAS DISTINTAS DE \(x = g(x)\):</strong><br/>
+          • <strong>Forma 1:</strong> \(x^2 = x + 12 \implies \boldsymbol{g_1(x) = \sqrt{x + 12}}\).<br/>
+          • <strong>Forma 2:</strong> \(x(x - 1) = 12 \implies \boldsymbol{g_2(x) = \dfrac{12}{x - 1}}\).<br/>
+          • <strong>Forma 3:</strong> \(x = x^2 - 12 \implies \boldsymbol{g_3(x) = x^2 - 12}\).
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>VERIFICAR CRITERIO DE CONVERGENCIA \(|g'(x)| < 1\) EN LA ZONA DE \(x^*=4\):</strong><br/>
+          • \(g_1'(x) = \dfrac{1}{2\sqrt{x+12}} \implies |g_1'(4)| = \dfrac{1}{8} = \boldsymbol{0.125 < 1}\) → <strong>CONVERGE MUY RÁPIDO ✓</strong>.<br/>
+          • \(g_2'(x) = \dfrac{-12}{(x-1)^2} \implies |g_2'(4)| = \dfrac{12}{9} = \boldsymbol{1.333 > 1}\) → <strong>DIVERGE</strong> de \(x=4\) (oscila y escapa).<br/>
+          • \(g_3'(x) = 2x \implies |g_3'(4)| = \boldsymbol{8 > 1}\) → <strong>DIVERGE</strong> de \(x=4\) (salta a la raíz negativa \(-3\)).
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>EJECUTAR LAS 5 ITERACIONES DESDE \(x_0 = 3\):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>\(g_1(x)=\sqrt{x+12}\) (✓)</th><th>Error \(|x_n - 4|\)</th><th>\(g_2(x)=12/(x-1)\) (✗)</th><th>\(g_3(x)=x^2-12\) (✗)</th></tr>
+            <tr><td>0</td><td>3.000000</td><td>1.000000</td><td>3.000000</td><td>3.000000</td></tr>
+            <tr><td>1</td><td>3.872983</td><td>0.127017</td><td>6.000000</td><td>-3.000000</td></tr>
+            <tr><td>2</td><td>3.984091</td><td>0.015909</td><td>2.400000</td><td>-3.000000</td></tr>
+            <tr><td>3</td><td>3.998011</td><td>0.001989</td><td>8.571429</td><td>-3.000000</td></tr>
+            <tr><td>4</td><td>3.999751</td><td>0.000249</td><td>1.584906</td><td>-3.000000</td></tr>
+            <tr class="row-hi"><td>5</td><td>3.999969</td><td>0.000031 ✓</td><td>20.516129 (diverge)</td><td>-3.000000 (otra raíz)</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Conclusión:</strong> Solo \(g_1(x)=\sqrt{x+12}\) cumple \(|g'(4)|<1\). Como \(|g_1'(4)|=0.125 = 1/8\), el error se reduce <strong>8 veces en cada paso</strong>, logrando 4 decimales exactos en 5 iteraciones.</div>
+      <div class="graph-card">
+        <div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R1 — Curvas \(g_1, g_2, g_3\) vs \(y=x\) + Animación de convergencia</div></div></div>
+        <div class="canvas-wrap"><canvas id="ch_R1"></canvas></div>
+        <div class="iter-controls"><button class="iter-btn" onclick="animR1()">▶ Animar convergencia de g₁</button><span class="iter-info" id="animR1_txt" style="color:#6ee7b7;"></span></div>
       </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R1 — Comparación de \(g_1, g_2, g_3\) frente a la bisectriz \(y=x\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R1"></canvas></div></div>
     </div>
   </div>
 
   <!-- R2 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R2" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R2</div>
-      <div><div class="algo-title">Raíces 2 — Deducción de \(N\) en Bisección y tabla para \([0,1]\)</div>
-      <div class="algo-subtitle">Iteraciones para \(e = 10^{-3}, 10^{-4}, 10^{-7}, 10^{-8}\)</div></div>
+      <div><div class="algo-title">Raíces 2 — Deducción formal de \(N\) en Bisección y cálculo para \([0,1]\)</div>
+      <div class="algo-subtitle">Demostración paso a paso estilo Barbieri + tabla para \(10^{-3}, 10^{-4}, 10^{-7}, 10^{-8}\)</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p><strong>a) Deducción (estilo exacto Barbieri):</strong> En cada iteración \(n = 0, 1, 2, \ldots\), la longitud del intervalo se divide por 2, por lo que \(b_n - a_n = \frac{b_0 - a_0}{2^n}\) y el error de aproximación respecto al punto medio \(c_n\) cumple:</p>
-      <div class="eq-block">
-        $$|r - c_n| \leq \frac{b_0 - a_0}{2^{n+1}} \leq \delta \implies 2^{n+1} \geq \frac{b_0 - a_0}{\delta} \implies (n+1)\ln 2 \geq \ln(b_0 - a_0) - \ln(\delta)$$
-        $$\text{Definiendo } N = n + 1:\qquad \boldsymbol{N = \left\lceil \frac{\ln(b_0 - a_0) - \ln(\delta)}{\ln 2} \right\rceil}$$
-      </div>
-      <p><strong>b) Para \([a_0, b_0] = [0, 1]\) (\(\ln(1)=0\)):</strong></p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>Tolerancia \(\delta\)</th><th>Fórmula \(-\ln(\delta)/\ln 2\)</th><th>Iteraciones \(N\) (redondeo arriba)</th></tr>
-          <tr><td>i) \(10^{-3}\)</td><td>9.9658</td><td class="dd-diag">N = 10</td></tr>
-          <tr><td>ii) \(10^{-4}\)</td><td>13.2877</td><td class="dd-diag">N = 14</td></tr>
-          <tr><td>iii) \(10^{-7}\)</td><td>23.2535</td><td class="dd-diag">N = 24</td></tr>
-          <tr><td>iv) \(10^{-8}\)</td><td>26.5754</td><td class="dd-diag">N = 27</td></tr>
-        </table>
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R2 — Crecimiento de \(N\) al exigir más precisión (escala logarítmica)</div></div></div><div class="canvas-wrap"><canvas id="ch_R2"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> a) Deducir la fórmula de \(N\) en función del error \(\delta\) y la longitud inicial \(b_0-a_0\). b) Si el intervalo inicial es \([0,1]\), calcular \(N\) para \(e=10^{-3}, 10^{-4}, 10^{-7}, 10^{-8}\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R2', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R2" onclick="nextStepWalk('R2')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R2" onclick="showAllSteps('R2')">Ver todo</button>
+      <span class="sw-hint" id="hint_R2">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>EVOLUCIÓN DE LA LONGITUD DEL INTERVALO:</strong> En \(n=0\), la longitud es \(b_0-a_0\). En cada paso el intervalo se parte a la mitad, por lo que en la iteración \(n\): \(b_n - a_n = \dfrac{b_0 - a_0}{2^n}\).</div></li>
+        <li><span class="step-num">2</span><div><strong>COTA DE ERROR DEL PUNTO MEDIO \(c_n\):</strong> Como tanto la raíz \(r\) como \(c_n\) están dentro de \([a_n, b_n]\) y \(c_n\) es el punto medio, la distancia máxima entre ambos es la mitad del intervalo:
+          <div class="eq-block">$$|r - c_n| \leq \frac{b_n - a_n}{2} = \frac{b_0 - a_0}{2^{n+1}}$$</div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>DESPEJE LOGARÍTMICO (EXACTAMENTE COMO EN EL APUNTE DE BARBIERI, PÁG. 19):</strong> Imponemos que esa cota sea igual a la tolerancia \(\delta\) y definimos \(N = n + 1\) (cantidad total de filas):
+          <div class="eq-block">$$\frac{b_0 - a_0}{2^{n+1}} = \delta \implies 2^{n+1} = \frac{b_0 - a_0}{\delta} \implies (n+1)\ln 2 = \ln(b_0 - a_0) - \ln(\delta) \implies \boldsymbol{N = \left\lceil \frac{\ln(b_0 - a_0) - \ln(\delta)}{\ln 2} \right\rceil}$$</div>
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>APLICACIÓN A \([0, 1]\) (\(b_0 - a_0 = 1 \implies \ln(1) = 0\)):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>Inciso</th><th>Error \(\delta\)</th><th>Cálculo \(-\ln(\delta)/\ln 2\)</th><th>Redondeo hacia arriba \(N\)</th></tr>
+            <tr><td>i)</td><td>\(10^{-3}\)</td><td>\(-(-6.9078)/0.6931 = 9.9658\)</td><td class="dd-diag">N = 10</td></tr>
+            <tr><td>ii)</td><td>\(10^{-4}\)</td><td>\(-(-9.2103)/0.6931 = 13.2877\)</td><td class="dd-diag">N = 14</td></tr>
+            <tr><td>iii)</td><td>\(10^{-7}\)</td><td>\(-(-16.1181)/0.6931 = 23.2535\)</td><td class="dd-diag">N = 24</td></tr>
+            <tr><td>iv)</td><td>\(10^{-8}\)</td><td>\(-(-18.4207)/0.6931 = 26.5754\)</td><td class="dd-diag">N = 27</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Regla práctica:</strong> Cada dígito decimal extra de precisión en Bisección cuesta \(\log_2(10) \approx \boldsymbol{3.32\text{ iteraciones}}\) adicionales.</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico R2 — Iteraciones \(N\) necesarias vs tolerancia exigida</div></div></div><div class="canvas-wrap"><canvas id="ch_R2"></canvas></div></div>
     </div>
   </div>
 
   <!-- R3 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R3" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R3</div>
-      <div><div class="algo-title">Raíces 3 — Análisis de condiciones de Bisección (7 funciones)</div>
-      <div class="algo-subtitle">Continuidad y Bolzano \(f(a)\cdot f(b)<0\) para incisos a) hasta g)</div></div>
+      <div><div class="algo-title">Raíces 3 — Verificación de condiciones de Bisección (7 funciones)</div>
+      <div class="algo-subtitle">Chequeo riguroso de las 2 hipótesis: Continuidad en \([a,b]\) + Bolzano \(f(a)\cdot f(b)<0\)</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <div class="table-wrap">
-        <table class="t prose">
-          <tr><th>Inciso</th><th>\(f(a)\) y \(f(b)\)</th><th>¿Cumple Bisección?</th><th>Justificación</th></tr>
-          <tr><td>a) \(x^3-5x+6\) en \([1.5, 2.5]\)</td><td>\(f(1.5)=1.875,\; f(2.5)=9.125\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Continua, pero \(f(a)\cdot f(b) > 0\) (no hay cambio de signo).</td></tr>
-          <tr><td>b) \(x^2+1\) en \([-2, 2]\)</td><td>\(f(-2)=5,\; f(2)=5\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>\(f(x)\geq 1 > 0\) siempre; no tiene raíces reales.</td></tr>
-          <tr><td>c) \(|x|\) en \([-1, 1]\)</td><td>\(f(-1)=1,\; f(1)=1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Tiene raíz en \(x=0\), pero no cambia de signo (\(f(a)\cdot f(b)>0\)).</td></tr>
-          <tr><td>d) \((x-2)^2\) en \([1, 3]\)</td><td>\(f(1)=1,\; f(3)=1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Raíz doble en \(x=2\); toca el eje sin cruzarlo (\(f(a)\cdot f(b)>0\)).</td></tr>
-          <tr><td>e) \((x-2)^{-2}-1\) en \([1.5, 2.5]\)</td><td>\(f(1.5)=3,\; f(2.5)=3\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td><strong>Discontinua</strong> en \(x=2\) (asíntota vertical) y \(f(a)\cdot f(b)>0\).</td></tr>
-          <tr><td>f) \(e^x-1\) en \([0, 5]\)</td><td>\(f(0)=0,\; f(5)=147.41\)</td><td style="color:#fcd34d;"><strong>YA ES RAÍZ</strong></td><td>\(f(0)=0 \implies\) el extremo \(a=0\) ya es la raíz exacta (\(f(a)\cdot f(b)=0\)).</td></tr>
-          <tr><td>g) \(x^3-2\) en \([-1, 1]\)</td><td>\(f(-1)=-3,\; f(1)=-1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>\(f(a)\cdot f(b)=3 > 0\) (la raíz real es \(\sqrt[3]{2}\approx 1.26\), fuera de \([-1,1]\)).</td></tr>
-        </table>
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico R3 — Visualización de los casos clave (raíz doble, asíntota y extremo)</div></div></div><div class="canvas-wrap"><canvas id="ch_R3"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Justificar analítica y gráficamente cuáles de las 7 funciones cumplen las condiciones del Método de Bisección en el intervalo indicado.</div>
+      <div class="highlight"><strong>Las 2 condiciones que SIEMPRE tenés que verificar por escrito:</strong> (1) \(f(x)\) es continua en todo \([a,b]\); (2) \(f(a)\cdot f(b) < 0\) (signos opuestos en los extremos).</div>
+      <div class="table-wrap"><table class="t prose">
+        <tr><th>Inciso</th><th>Continuidad en \([a,b]\)</th><th>\(f(a)\) y \(f(b)\)</th><th>\(f(a)\cdot f(b)\)</th><th>¿Cumple?</th><th>Explicación detallada</th></tr>
+        <tr><td>a) \(x^3-5x+6\) en \([1.5, 2.5]\)</td><td>Sí (polinomio)</td><td>\(1.875\) y \(9.125\)</td><td>\(+17.11 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Ambos positivos. (Si hubiera sido \(x^2-5x+6\), tiene raíces en 2 y 3, pero con \(x^3\) no cambia de signo aquí).</td></tr>
+        <tr><td>b) \(x^2+1\) en \([-2, 2]\)</td><td>Sí (polinomio)</td><td>\(5\) y \(5\)</td><td>\(+25 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Siempre positiva (\(x^2+1 \geq 1\)); no tiene raíces reales.</td></tr>
+        <tr><td>c) \(|x|\) en \([-1, 1]\)</td><td>Sí (continua)</td><td>\(1\) y \(1\)</td><td>\(+1 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Tiene raíz en \(x=0\), pero rebota sin cruzar a negativo; Bolzano no la detecta.</td></tr>
+        <tr><td>d) \((x-2)^2\) en \([1, 3]\)</td><td>Sí (polinomio)</td><td>\(1\) y \(1\)</td><td>\(+1 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Raíz doble en \(x=2\); toca el eje \(x\) tangencialmente sin cambiar de signo.</td></tr>
+        <tr><td>e) \((x-2)^{-2}-1\) en \([1.5, 2.5]\)</td><td style="color:#fca5a5;"><strong>NO (asíntota en \(x=2\))</strong></td><td>\(3\) y \(3\)</td><td>\(+9 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Falla AMBAS condiciones: es discontinua en \(x=2 \in [1.5,2.5]\) y además no cambia de signo.</td></tr>
+        <tr><td>f) \(e^x-1\) en \([0, 5]\)</td><td>Sí</td><td>\(0\) y \(147.41\)</td><td>\(0\)</td><td style="color:#fcd34d;"><strong>EXTREMO = RAÍZ</strong></td><td>\(f(0)=0\): no hace falta iterar porque \(a=0\) ya es la raíz exacta (\(f(a)\cdot f(b)=0\)).</td></tr>
+        <tr><td>g) \(x^3-2\) en \([-1, 1]\)</td><td>Sí (polinomio)</td><td>\(-3\) y \(-1\)</td><td>\(+3 > 0\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Ambos negativos; la única raíz real es \(\sqrt[3]{2}\approx 1.26\), que está fuera de \([-1,1]\).</td></tr>
+      </table></div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico R3 — Visualización de los casos típicos donde falla Bolzano</div></div></div><div class="canvas-wrap"><canvas id="ch_R3"></canvas></div></div>
     </div>
   </div>
 
   <!-- R4 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R4" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#06b6d4);">R4</div>
       <div><div class="algo-title">Raíces 4 — Newton-Raphson vs Bisección en \(F(x)=x^2-1\)</div>
-      <div class="algo-subtitle">Deducción geométrica, orden de convergencia y comparación con \(x^*=1\)</div></div>
+      <div class="algo-subtitle">Deducción geométrica, análisis de orden de convergencia y cálculo de errores reales vs sucesivos</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p><strong>a) Deducción:</strong> La recta tangente en \((x_n, f(x_n))\) es \(y - f(x_n) = f'(x_n)(x - x_n)\). Al intersectar el eje \(x\) (\(y=0\)): \(\boldsymbol{x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}}\).</p>
-      <p><strong>b) Orden de convergencia:</strong> Newton-Raphson tiene orden <strong>cuadrático (\(p=2\))</strong> frente al orden <strong>lineal (\(p=1\))</strong> de Bisección. Newton degrada a convergencia lineal (comparable a Bisección) cuando la raíz es <strong>múltiple</strong> (\(f'(x^*)=0\)).</p>
-      <p><strong>c) Newton-Raphson para \(F(x)=x^2-1\) con \(x_0=2\) (\(F'(x)=2x\), raíz exacta \(x^*=1\)):</strong></p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>n</th><th>xₙ</th><th>xₙ₊₁ = (xₙ²+1)/(2xₙ)</th><th>Error real |xₙ₊₁ − 1|</th><th>Error sucesivo |xₙ₊₁ − xₙ|</th></tr>
-          <tr><td>0</td><td>2.000000</td><td>1.250000</td><td>0.250000</td><td>0.750000</td></tr>
-          <tr><td>1</td><td>1.250000</td><td>1.025000</td><td>0.025000</td><td>0.225000</td></tr>
-          <tr><td>2</td><td>1.025000</td><td>1.000305</td><td>0.000305</td><td>0.024695</td></tr>
-          <tr class="row-hi"><td>3</td><td>1.000305</td><td>1.000000</td><td>4.6×10⁻⁸</td><td>0.000305</td></tr>
-        </table>
-      </div>
-      <p><strong>d–e) Bisección en \([0, 2]\) (tabla exacta Barbieri):</strong> \(f(0)=-1 < 0,\; f(2)=3 > 0\). ¡En la 1° iteración \(c_0 = (0+2)/2 = 1\) cae <strong>exactamente</strong> en la raíz (\(f(1)=0\)) por simetría del intervalo! (En un intervalo genérico asimétrico, Newton es mucho más veloz).</p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>f(a)</th><th>f(b)</th><th>V</th><th>f(c)</th><th>Error = (b₀−a₀)/2^(n+1)</th></tr>
-          <tr class="row-hi"><td>1</td><td>0</td><td>0</td><td>2</td><td>1.0000</td><td>-1</td><td>3</td><td class="v-ok">✓</td><td>0 (Raíz exacta!)</td><td>1.0000</td></tr>
-        </table>
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R4 — Convergencia del error real en Newton-Raphson para \(F(x)=x^2-1\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R4"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> a) Deducir Newton-Raphson. b) Orden de convergencia vs Bisección y cuándo son comparables. c) Aplicar Newton a \(F(x)=x^2-1\) con \(x_0=2\) calculando error real y error sucesivo. d–e) Repetir con Bisección en \([0,2]\) y comparar.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R4', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R4" onclick="nextStepWalk('R4')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R4" onclick="showAllSteps('R4')">Ver todo</button>
+      <span class="sw-hint" id="hint_R4">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>DEDUCCIÓN GEOMÉTRICA DE NEWTON-RAPHSON:</strong> La pendiente de la tangente en \((x_n, f(x_n))\) es \(f'(x_n) = \dfrac{f(x_n) - 0}{x_n - x_{n+1}}\). Despejando \(x_{n+1}\) queda \(\boldsymbol{x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}}\).</div></li>
+        <li><span class="step-num">2</span><div><strong>ORDEN DE CONVERGENCIA:</strong> Newton tiene orden <strong>cuadrático (\(p=2\))</strong> (\(e_{n+1}\approx C e_n^2\)) frente al orden <strong>lineal (\(p=1\))</strong> de Bisección (\(e_{n+1} = \frac{1}{2}e_n\)). Newton baja a orden lineal (comparable a Bisección) cuando la raíz es <strong>múltiple</strong> (\(f'(x^*)=0\)).</div></li>
+        <li><span class="step-num">3</span><div><strong>NEWTON EN \(F(x)=x^2-1\) (\(F'(x)=2x,\; F''(x)=2,\; x^*=1\)) DESDE \(x_0=2\):</strong><br/>
+          Verificación de Barbieri: \(\left|\frac{F(2)F''(2)}{[F'(2)]^2}\right| = \left|\frac{3\cdot 2}{16}\right| = 0.375 < 1\) ✓. Fórmula: \(x_{n+1} = x_n - \frac{x_n^2-1}{2x_n} = \frac{x_n^2+1}{2x_n}\).
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>xₙ</th><th>F(xₙ)</th><th>F'(xₙ)</th><th>xₙ₊₁</th><th>Error real |xₙ₊₁−1|</th><th>Error sucesivo |xₙ₊₁−xₙ|</th></tr>
+            <tr><td>0</td><td>2.000000</td><td>3.000000</td><td>4.000000</td><td>1.250000</td><td>0.250000</td><td>0.750000</td></tr>
+            <tr><td>1</td><td>1.250000</td><td>0.562500</td><td>2.500000</td><td>1.025000</td><td>0.025000</td><td>0.225000</td></tr>
+            <tr><td>2</td><td>1.025000</td><td>0.050625</td><td>2.050000</td><td>1.000305</td><td>0.000305</td><td>0.024695</td></tr>
+            <tr class="row-hi"><td>3</td><td>1.000305</td><td>0.000610</td><td>2.000610</td><td>1.000000</td><td>4.65×10⁻⁸ ✓</td><td>0.000305</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>BISECCIÓN EN \([0, 2]\) (TABLA BARBIERI) Y COMPARACIÓN:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>F(a)</th><th>F(b)</th><th>V</th><th>F(c)</th><th>Error = (b₀−a₀)/2^(n+1)</th></tr>
+            <tr class="row-hi"><td>1</td><td>0</td><td>0.000</td><td>2.000</td><td>1.000</td><td>-1.000</td><td>3.000</td><td class="v-ok">✓</td><td>0.000 (Exacta!)</td><td>1.000</td></tr>
+          </table></div>
+          <em>Comparación:</em> En este caso particular \([0,2]\) es simétrico respecto a \(x^*=1\), por lo que Bisección acierta en \(N=1\) por casualidad. En cualquier intervalo genérico asimétrico, Newton duplica decimales exactos en cada paso (0.25 → 0.025 → 0.0003 → 4.6×10⁻⁸).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R4 — Caída cuadrática del error de Newton (escala logarítmica)</div></div></div><div class="canvas-wrap"><canvas id="ch_R4"></canvas></div></div>
     </div>
   </div>
 
   <!-- R5 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R5" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#10b981);">R5</div>
       <div><div class="algo-title">Raíces 5 — Bisección vs Newton-Raphson en \(f(x)=x^3-9\) en \([2, 4]\)</div>
-      <div class="algo-subtitle">3 iteraciones de cada método, comparación con raíz exacta \(\sqrt[3]{9}\approx 2.080084\)</div></div>
+      <div class="algo-subtitle">3 iteraciones completas de cada método, errores reales y animación comparativa</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p><strong>Raíz exacta:</strong> \(x^* = \sqrt[3]{9} \approx 2.080084\). <em>(Nota: el enunciado dice "función cuadrática" por errata, pero la función es cúbica \(x^3-9\)).</em></p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>f(a)</th><th>f(b)</th><th>V</th><th>f(c)</th><th>Error cota</th><th>Error real |c−x*|</th></tr>
-          <tr><td>1</td><td>0</td><td>2.00</td><td>4.00</td><td>3.00</td><td>-1.00</td><td>55.00</td><td class="v-ok">✓</td><td>18.00</td><td>1.000</td><td>0.9199</td></tr>
-          <tr><td>2</td><td>1</td><td>2.00</td><td>3.00</td><td>2.50</td><td>-1.00</td><td>18.00</td><td class="v-ok">✓</td><td>6.625</td><td>0.500</td><td>0.4199</td></tr>
-          <tr class="row-hi"><td>3</td><td>2</td><td>2.00</td><td>2.50</td><td>2.25</td><td>-1.00</td><td>6.625</td><td class="v-ok">✓</td><td>2.391</td><td>0.250</td><td>0.1699</td></tr>
-        </table>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Para \(f(x)=x^3-9\) en \([2,4]\): a) Gráfico. b) Raíz en 3 iteraciones por Bisección y Newton (\(x_0=4\)). c–e) Calcular error en cada iteración respecto a la solución exacta y comparar velocidades.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R5', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R5" onclick="nextStepWalk('R5')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R5" onclick="showAllSteps('R5')">Ver todo</button>
+      <span class="sw-hint" id="hint_R5">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>SOLUCIÓN ANALÍTICA EXACTA:</strong> \(x^3 - 9 = 0 \implies x^* = \sqrt[3]{9} = \boldsymbol{2.080084}\). <em>(El enunciado dice "función cuadrática" por errata de la guía, pero la función es cúbica).</em></div></li>
+        <li><span class="step-num">2</span><div><strong>BISECCIÓN EN \([2, 4]\) (3 ITERACIONES, TABLA EXACTA DE BARBIERI):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>f(a)</th><th>f(b)</th><th>V</th><th>f(c)</th><th>Error cota</th><th>Error real |c−x*|</th></tr>
+            <tr><td>1</td><td>0</td><td>2.00</td><td>4.00</td><td>3.00</td><td>-1.00</td><td>55.00</td><td class="v-ok">✓</td><td>18.000</td><td>1.000</td><td>0.919916</td></tr>
+            <tr><td>2</td><td>1</td><td>2.00</td><td>3.00</td><td>2.50</td><td>-1.00</td><td>18.00</td><td class="v-ok">✓</td><td>6.625</td><td>0.500</td><td>0.419916</td></tr>
+            <tr class="row-hi"><td>3</td><td>2</td><td>2.00</td><td>2.50</td><td>2.25</td><td>-1.00</td><td>6.625</td><td class="v-ok">✓</td><td>2.391</td><td>0.250</td><td>0.169916</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>NEWTON-RAPHSON CON \(x_0 = 4\) (\(f'(x)=3x^2,\; f''(x)=6x\)):</strong><br/>
+          Verificación: \(\left|\frac{f(4)f''(4)}{[f'(4)]^2}\right| = \frac{55\cdot 24}{48^2} = 0.573 < 1\) ✓.
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f'(xₙ)</th><th>xₙ₊₁ = xₙ − f/f'</th><th>Error real |xₙ₊₁−x*|</th></tr>
+            <tr><td>0</td><td>4.000000</td><td>55.000000</td><td>48.000000</td><td>2.854167</td><td>0.774083</td></tr>
+            <tr><td>1</td><td>2.854167</td><td>14.250865</td><td>24.438802</td><td>2.271045</td><td>0.190961</td></tr>
+            <tr class="row-hi"><td>2</td><td>2.271045</td><td>2.713260</td><td>15.472940</td><td>2.095691</td><td>0.015607 ✓</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Comparación final:</strong> Tras 3 iteraciones, Bisección queda con error \(0.1699\) mientras Newton logra \(0.0156\) (<strong>11 veces más preciso</strong> por su convergencia cuadrática en una raíz simple).</div>
+      <div class="graph-card">
+        <div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R5 — \(f(x)=x^3-9\): carrera Bisección vs Newton</div></div></div>
+        <div class="canvas-wrap"><canvas id="ch_R5"></canvas></div>
+        <div class="iter-controls"><button class="iter-btn" onclick="animR5()">▶ Animar carrera (3 iteraciones)</button><span class="iter-info" id="animR5_txt" style="color:#67e8f9;"></span></div>
       </div>
-      <p><strong>Newton-Raphson (\(x_0=4\), \(f'(x)=3x^2\)):</strong> \(x_1 = 2.854167\) (err \(0.7741\)) \(\to x_2 = 2.271045\) (err \(0.1910\)) \(\to \boldsymbol{x_3 = 2.095691}\) (<strong>err \(0.0156\)</strong>). En solo 3 iteraciones Newton tiene un error <strong>11 veces menor</strong> que Bisección.</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R5 — \(f(x)=x^3-9\) y comparación de errores Bisección vs Newton</div></div></div><div class="canvas-wrap"><canvas id="ch_R5"></canvas></div></div>
     </div>
   </div>
 
   <!-- R6 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R6" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">R6</div>
-      <div><div class="algo-title">Raíces 6 — Raíz múltiple \(f(x)=x^2-6x+9=(x-3)^2\) en \([2,4]\)</div>
-      <div class="algo-subtitle">¡Trampa de parcial! Bisección NO aplica y Newton baja a convergencia lineal</div></div>
+      <div><div class="algo-title">Raíces 6 — Raíz múltiple \(f(x)=x^2-6x+9=(x-3)^2\) en \([2, 4]\)</div>
+      <div class="algo-subtitle">¡Clásico de final! Por qué falla Bisección y por qué Newton baja a convergencia lineal</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <div class="danger-box"><strong>Bisección en \([2, 4]\):</strong> \(f(2)=1 > 0\) y \(f(4)=1 > 0 \implies f(2)\cdot f(4) > 0\). <strong>NO cumple Bolzano</strong>, porque \(x^*=3\) es una raíz de multiplicidad par (la parábola rebota en el eje \(x\)).</div>
-      <p><strong>Newton-Raphson (\(x_0=4\)):</strong> \(x_{n+1} = x_n - \frac{(x_n-3)^2}{2(x_n-3)} = \frac{x_n + 3}{2}\):</p>
-      <ul>
-        <li>\(n=1: x_1 = 3.500\) (err \(= 0.500\)) &nbsp;|&nbsp; \(n=2: x_2 = 3.250\) (err \(= 0.250\)) &nbsp;|&nbsp; \(n=3: \boldsymbol{x_3 = 3.125}\) (err \(= 0.125\)).</li>
-      </ul>
-      <p><strong>Comparación con R5:</strong> A diferencia de R5 (raíz simple, convergencia cuadrática), aquí \(f'(3) = 0\), por lo que el error solo se divide a la mitad en cada paso: <strong>Newton pierde su convergencia cuadrática y pasa a ser lineal</strong> (\(e_{n+1} = \frac{1}{2}e_n\)).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R6 — \(f(x)=(x-3)^2\) tangente al eje \(x\) y convergencia lineal de Newton</div></div></div><div class="canvas-wrap"><canvas id="ch_R6"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Para \(f(x)=x^2-6x+9\) en \([2,4]\): a) Gráfico. b–d) 3 iteraciones por Bisección y Newton (\(x_0=4\)), errores. e) ¿Qué diferencias se observan respecto a R5 y cómo se explican?</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R6', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R6" onclick="nextStepWalk('R6')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R6" onclick="showAllSteps('R6')">Ver todo</button>
+      <span class="sw-hint" id="hint_R6">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>ANÁLISIS DE BISECCIÓN EN \([2, 4]\):</strong> Evaluamos extremos: \(f(2) = (2-3)^2 = +1 > 0\) y \(f(4) = (4-3)^2 = +1 > 0\). Como \(f(2)\cdot f(4) = +1 > 0\), <strong>NO SE CUMPLE BOLZANO</strong>. El método de Bisección <strong>NO puede aplicarse</strong> porque la raíz \(x^*=3\) tiene multiplicidad par (la curva toca el eje \(x\) sin cruzarlo).</div></li>
+        <li><span class="step-num">2</span><div><strong>NEWTON-RAPHSON CON \(x_0 = 4\) (\(f'(x)=2x-6\)):</strong><br/>
+          Simplificando la fórmula iterativa: \(x_{n+1} = x_n - \dfrac{(x_n-3)^2}{2(x_n-3)} = x_n - \dfrac{x_n-3}{2} = \boldsymbol{\dfrac{x_n + 3}{2}}\).
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f'(xₙ)</th><th>xₙ₊₁</th><th>Error real |xₙ₊₁ − 3|</th></tr>
+            <tr><td>0</td><td>4.000</td><td>1.0000</td><td>2.000</td><td>3.500</td><td>0.500 (mitad de 1)</td></tr>
+            <tr><td>1</td><td>3.500</td><td>0.2500</td><td>1.000</td><td>3.250</td><td>0.250 (mitad de 0.5)</td></tr>
+            <tr class="row-hi"><td>2</td><td>3.250</td><td>0.0625</td><td>0.500</td><td>3.125</td><td>0.125 (mitad de 0.25)</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>EXPLICACIÓN TEÓRICA DE LA DIFERENCIA CON R5:</strong> En R5 la raíz era simple (\(f'(x^*)\neq 0\)), así que \(g'(x^*)=0\) y Newton tenía convergencia <strong>cuadrática</strong>. Aquí \(f'(3) = 0\) (raíz de multiplicidad \(m=2\)), por lo que el factor de reducción del error pasa a ser \(1 - \frac{1}{m} = \frac{1}{2}\): <strong>Newton degrada a convergencia LINEAL</strong>, exactamente igual de lenta que Bisección.</div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Resultado:</strong> Bisección no aplica. Newton en 3 pasos da \(x_3 = \boldsymbol{3.125}\) con error final \(\boldsymbol{0.125}\) (convergencia lineal por raíz doble).</div>
+      <div class="graph-card">
+        <div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R6 — Parábola \((x-3)^2\) rebotando en el eje y pasos lineales de Newton</div></div></div>
+        <div class="canvas-wrap"><canvas id="ch_R6"></canvas></div>
+        <div class="iter-controls"><button class="iter-btn" onclick="animR6()">▶ Animar pasos lineales de Newton</button><span class="iter-info" id="animR6_txt" style="color:#fcd34d;"></span></div>
+      </div>
     </div>
   </div>
 
   <!-- R7 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R7" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R7</div>
       <div><div class="algo-title">Raíces 7 — Intersección de \(f(x)=x^3\) y \(g(x)=3x^2\)</div>
-      <div class="algo-subtitle">Raíz doble en \(x=0\) vs raíz simple en \(x=3\), Bisección en \([2, 5]\)</div></div>
+      <div class="algo-subtitle">Análisis de \(x=0\) (doble) vs \(x=3\) (simple), Bisección en \([2,5]\) y \(N\) para \(10^{-4}\)</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p><strong>a) Analíticamente:</strong> \(h(x) = x^3 - 3x^2 = x^2(x-3) = 0 \implies \boldsymbol{x_1 = 0}\) (raíz doble) y \(\boldsymbol{x_2 = 3}\) (raíz simple).</p>
-      <p><strong>b) Condiciones de Newton-Raphson:</strong> \(h'(x) = 3x^2 - 6x\). En \(x_1=0\), \(h'(0)=0\) (NO cumple condición simple). En \(\boldsymbol{x_s = 3}\), \(h'(3) = 9 \neq 0\) → <strong>SÍ cumple ✓</strong>.</p>
-      <p><strong>c) Bisección en \([a, b] = [2x_s/3,\; 5x_s/3] = [2,\; 5]\) (3 iteraciones, tabla Barbieri):</strong></p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>h(a)</th><th>h(b)</th><th>V</th><th>h(c)</th><th>Error cota</th><th>Error real |c−3|</th></tr>
-          <tr><td>1</td><td>0</td><td>2.00</td><td>5.00</td><td>3.500</td><td>-4.000</td><td>50.000</td><td class="v-ok">✓</td><td>6.125</td><td>1.500</td><td>0.500</td></tr>
-          <tr><td>2</td><td>1</td><td>2.00</td><td>3.50</td><td>2.750</td><td>-4.000</td><td>6.125</td><td class="v-ok">✓</td><td>-1.891</td><td>0.750</td><td>0.250</td></tr>
-          <tr class="row-hi"><td>3</td><td>2</td><td>2.75</td><td>3.50</td><td>3.125</td><td>-1.891</td><td>6.125</td><td class="v-ok">✓</td><td>1.221</td><td>0.375</td><td>0.125</td></tr>
-        </table>
-      </div>
-      <p><strong>d)</strong> Diferencia absoluta \(= |3.125 - 3| = \boldsymbol{0.125}\). Relativa \(= 0.125/3 = \boldsymbol{4.17\%}\).</p>
-      <p><strong>e)</strong> Para \(\delta = 10^{-4}\): \(N = \lceil (\ln 3 - \ln 10^{-4}) / \ln 2 \rceil = \lceil 14.87 \rceil = \boldsymbol{15\text{ iteraciones}}\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R7 — Intersección de \(x^3\) y \(3x^2\) en \(x=0\) (tangente) y \(x=3\) (cruce)</div></div></div><div class="canvas-wrap"><canvas id="ch_R7"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Intersecciones de \(f(x)=x^3\) y \(g(x)=3x^2\): a) Hallar analíticamente. b) En cuál se cumplen las condiciones de Newton-Raphson. c) Bisección en \([2x_s/3, 5x_s/3]\) en 3 iteraciones. d) Error absoluto y relativo. e) \(N\) para error \(< 10^{-4}\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R7', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R7" onclick="nextStepWalk('R7')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R7" onclick="showAllSteps('R7')">Ver todo</button>
+      <span class="sw-hint" id="hint_R7">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>PLANTEO ANALÍTICO:</strong> Igualamos \(f(x)=g(x) \implies h(x) = x^3 - 3x^2 = x^2(x - 3) = 0 \implies \boldsymbol{x_1 = 0}\) (raíz doble) y \(\boldsymbol{x_2 = 3}\) (raíz simple).</div></li>
+        <li><span class="step-num">2</span><div><strong>CONDICIONES DE NEWTON-RAPHSON:</strong> Calculamos \(h'(x) = 3x^2 - 6x\).<br/>
+          • En \(x_1 = 0\): \(h'(0) = 0 \implies\) <strong>NO cumple</strong> la condición de derivada no nula (división por cero en la raíz).<br/>
+          • En \(\boldsymbol{x_s = 3}\): \(h'(3) = 27 - 18 = 9 \neq 0 \implies\) <strong>SÍ cumple ✓</strong>.</div></li>
+        <li><span class="step-num">3</span><div><strong>BISECCIÓN EN \([a, b] = [2\cdot 3/3,\; 5\cdot 3/3] = [2,\; 5]\) (3 ITERACIONES, TABLA BARBIERI):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>h(a)</th><th>h(b)</th><th>V</th><th>h(c)</th><th>Error cota</th><th>Error real |c−3|</th></tr>
+            <tr><td>1</td><td>0</td><td>2.00</td><td>5.00</td><td>3.500</td><td>-4.000</td><td>50.000</td><td class="v-ok">✓</td><td>6.125</td><td>1.500</td><td>0.500</td></tr>
+            <tr><td>2</td><td>1</td><td>2.00</td><td>3.50</td><td>2.750</td><td>-4.000</td><td>6.125</td><td class="v-ok">✓</td><td>-1.891</td><td>0.750</td><td>0.250</td></tr>
+            <tr class="row-hi"><td>3</td><td>2</td><td>2.75</td><td>3.50</td><td>3.125</td><td>-1.891</td><td>6.125</td><td class="v-ok">✓</td><td>1.221</td><td>0.375</td><td>0.125</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>ERRORES Y CÁLCULO DE \(N\) PARA \(\delta = 10^{-4}\):</strong><br/>
+          • Error absoluto \(= |3.125 - 3| = \boldsymbol{0.125}\). &nbsp;|&nbsp; Error relativo \(= \dfrac{0.125}{3} = \boldsymbol{0.0417\; (4.17\%)}\).<br/>
+          • Iteraciones para \(10^{-4}\): \(N = \left\lceil\dfrac{\ln(5-2) - \ln(10^{-4})}{\ln 2}\right\rceil = \left\lceil\dfrac{1.0986 + 9.2103}{0.6931}\right\rceil = \lceil 14.87 \rceil = \boldsymbol{15\text{ iteraciones}}\).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R7 — \(x^3\) vs \(3x^2\): tangencia en \(x=0\) y cruce limpio en \(x=3\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R7"></canvas></div></div>
     </div>
   </div>
 
   <!-- R8 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R8" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#6366f1);">R8</div>
-      <div><div class="algo-title">Raíces 8 — Van der Waals para 4 gases (CO₂, Dimetilamina, He, NO)</div>
-      <div class="algo-subtitle">Volumen molar \(V\) a \(T=353\text{ K}\) para \(P=10, 20, 30, 100\text{ atm}\) (\(\varepsilon < 10^{-6}\))</div></div>
+      <div><div class="algo-title">Raíces 8 — Ecuación de Van der Waals para 4 gases reales a 353 K</div>
+      <div class="algo-subtitle">CO₂ · Dimetilamina · Helio · Óxido nítrico (\(P = 10, 20, 30, 100\text{ atm}\), \(\varepsilon < 10^{-6}\))</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p>Resolviendo \(F(V) = (P + a/V^2)(V-b) - RT = 0\) con \(R=0.08205,\; T=353\text{ K}\) (Newton-Raphson / Bisección, verificando \(V > b\)):</p>
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>Gas</th><th>a</th><th>b</th><th>P = 10 atm</th><th>P = 20 atm</th><th>P = 30 atm</th><th>P = 100 atm</th></tr>
-          <tr><td>CO₂</td><td>3.5990</td><td>0.04267</td><td>2.813036</td><td>1.362957</td><td>0.878150</td><td>0.179421</td></tr>
-          <tr><td>Dimetilamina</td><td>37.4900</td><td>0.19700</td><td>0.241293</td><td>0.240266</td><td>0.239304</td><td>0.233878</td></tr>
-          <tr><td>He</td><td>0.0341</td><td>0.23700</td><td>3.132359</td><td>1.684313</td><td>1.201696</td><td>0.526280</td></tr>
-          <tr><td>Óxido nítrico</td><td>1.3400</td><td>0.02789</td><td>2.878148</td><td>1.430137</td><td>0.947596</td><td>0.273533</td></tr>
-        </table>
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🧪</div><div><div class="graph-title">Gráfico R8 — Isotermas \(V(P)\) a 353 K para los 4 gases reales</div></div></div><div class="canvas-wrap"><canvas id="ch_R8"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Resolver \((P + a/V^2)(V-b) = RT\) a \(T=353\text{ K}\) (\(R=0.08205\)) para \(P=10, 20, 30, 100\text{ atm}\) con \(\varepsilon < 10^{-6}\) para los 4 gases de la tabla.</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>FUNCIÓN Y DERIVADA PARA NEWTON-RAPHSON (con restricción física \(V > b\)):</strong>
+          <div class="eq-block">$$F(V) = PV + \frac{a}{V} - Pb - \frac{ab}{V^2} - RT = 0, \qquad F'(V) = P - \frac{a}{V^2} + \frac{2ab}{V^3}$$</div>
+          <em>Tip físico:</em> Usar como semilla inicial el volumen de gas ideal \(V_0 = \frac{RT}{P} + b\) (para Dimetilamina, que está en fase condensada por su enorme \(a=37.49\), iniciar cerca de \(b + 0.05\) para no caer en raíces negativas).
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA DE VOLÚMENES MOLARES \(V\text{ [L/mol]}\) VERIFICADOS (\(\varepsilon < 10^{-6}\)):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>Gas</th><th>a</th><th>b</th><th>P = 10 atm</th><th>P = 20 atm</th><th>P = 30 atm</th><th>P = 100 atm</th></tr>
+            <tr><td>CO₂</td><td>3.5990</td><td>0.04267</td><td>2.813036</td><td>1.362957</td><td>0.878150</td><td>0.179421</td></tr>
+            <tr><td>Dimetilamina</td><td>37.4900</td><td>0.19700</td><td>0.241293</td><td>0.240266</td><td>0.239304</td><td>0.233878</td></tr>
+            <tr><td>He</td><td>0.0341</td><td>0.23700</td><td>3.132359</td><td>1.684313</td><td>1.201696</td><td>0.526280</td></tr>
+            <tr><td>Óxido nítrico</td><td>1.3400</td><td>0.02789</td><td>2.878148</td><td>1.430137</td><td>0.947596</td><td>0.273533</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🧪</div><div><div class="graph-title">Gráfico R8 — Isotermas \(V(P)\) a 353 K para los 4 gases</div></div></div><div class="canvas-wrap"><canvas id="ch_R8"></canvas></div></div>
     </div>
   </div>
 
   <!-- R9 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R9" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#10b981);">R9</div>
       <div><div class="algo-title">Raíces 9 — Factor de fricción turbulento \(f(Re)\) para \(Re \in [5000, 100000]\)</div>
-      <div class="algo-subtitle">Resolución de \(1/f = -0.4 + 1.74\ln(Re\sqrt{f})\) por Bisección</div></div>
+      <div class="algo-subtitle">Resolución de la ecuación implícita \(1/f = -0.4 + 1.74\ln(Re\sqrt{f})\)</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <div class="table-wrap">
-        <table class="t">
-          <tr><th>Re</th><th>5000</th><th>10000</th><th>20000</th><th>30000</th><th>50000</th><th>75000</th><th>100000</th></tr>
-          <tr class="row-hi"><td>f</td><td>0.081694</td><td>0.074794</td><td>0.068941</td><td>0.065912</td><td>0.062447</td><td>0.059940</td><td>0.058277</td></tr>
-        </table>
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌊</div><div><div class="graph-title">Gráfico R9 — Curva del factor de fricción \(f\) en función de \(Re\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R9"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Construir una tabla de valores del factor de fricción \(f\) resolviendo \(1/f = -0.4 + 1.74\ln(Re\,f^{1/2})\) para \(Re\) entre 5000 y 100000.</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>PASAR A FORMA \(g(f)=0\) Y DERIVAR:</strong> \(g(f) = -0.4 + 1.74\ln(Re\sqrt{f}) - \frac{1}{f} = 0\), con \(g'(f) = \frac{0.87}{f} + \frac{1}{f^2} > 0\) (estrictamente creciente para \(f>0\), lo que garantiza raíz única).</div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA DE RESULTADOS CONVERGIDOS (\(\varepsilon < 10^{-6}\)):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>Re</th><th>5000</th><th>10000</th><th>20000</th><th>30000</th><th>50000</th><th>75000</th><th>100000</th></tr>
+            <tr class="row-hi"><td>f</td><td>0.081694</td><td>0.074794</td><td>0.068941</td><td>0.065912</td><td>0.062447</td><td>0.059940</td><td>0.058277</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌊</div><div><div class="graph-title">Gráfico R9 — Factor de fricción \(f\) decreciendo con el número de Reynolds</div></div></div><div class="canvas-wrap"><canvas id="ch_R9"></canvas></div></div>
     </div>
   </div>
 
   <!-- R10 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+  <div class="algo-card ex-item g-item" id="card_R10" data-gcat="g-raices">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#f59e0b);">R10</div>
       <div><div class="algo-title">Raíces 10 — Equilibrio térmico de barra (Convección + Radiación)</div>
-      <div class="algo-subtitle">\(\pi D h(T-T_s) + \pi D \varepsilon \sigma(T^4 - T_s^4) - I^2 R = 0\) por Newton-Raphson</div></div>
+      <div class="algo-subtitle">Resolución por Newton-Raphson con tabla completa y animación</div></div>
       <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
     </div>
     <div class="algo-body">
-      <p>Con \(D=0.1\text{ m},\; h=20,\; \varepsilon=0.8,\; \sigma=5.67\times 10^{-8},\; T_s=299.15\text{ K},\; I^2R=100\text{ W/m}\):</p>
-      <div class="eq-block">
-        $$F(T) = 6.28319(T - 299.15) + 1.42503\times 10^{-8}(T^4 - 299.15^4) - 100 = 0$$
-        $$\text{Newton desde } T_0 = 310\text{ K}: \quad T_1 = 311.7977 \to T_2 = \boldsymbol{311.7943\text{ K}\;(38.64\,^\circ\text{C})}$$
+      <div class="enunciado-box"><strong>Enunciado:</strong> \(\pi D h(T-T_s) + \pi D \varepsilon \sigma(T^4 - T_s^4) - I^2 R = 0\), con \(D=0.1\text{ m},\; h=20,\; \varepsilon=0.8,\; \sigma=5.67\times 10^{-8},\; T_s=299.15\text{ K},\; I^2R=100\text{ W/m}\). Hallar \(T\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('R10', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_R10" onclick="nextStepWalk('R10')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_R10" onclick="showAllSteps('R10')">Ver todo</button>
+      <span class="sw-hint" id="hint_R10">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>REEMPLAZAR CONSTANTES Y DERIVAR \(F(T)\):</strong><br/>
+          • \(\pi D h = \pi(0.1)(20) = 6.283185\text{ W/(m·K)}\).<br/>
+          • \(\pi D \varepsilon \sigma = \pi(0.1)(0.8)(5.67\times 10^{-8}) = 1.425026\times 10^{-8}\text{ W/(m·K}^4\text{)}\).
+          <div class="eq-block">$$F(T) = 6.283185(T - 299.15) + 1.425026\times 10^{-8}(T^4 - 299.15^4) - 100 = 0$$
+          $$F'(T) = 6.283185 + 5.700104\times 10^{-8}\,T^3$$</div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>ITERACIONES DE NEWTON-RAPHSON DESDE \(T_0 = 310\text{ K}\):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>Tₙ [K]</th><th>F(Tₙ)</th><th>F'(Tₙ)</th><th>Tₙ₊₁ [K]</th><th>Error |Tₙ₊₁ − Tₙ|</th></tr>
+            <tr><td>0</td><td>310.00000</td><td>-14.347772</td><td>7.981304</td><td>311.797673</td><td>1.797673</td></tr>
+            <tr><td>1</td><td>311.79767</td><td>0.026656</td><td>8.011017</td><td>311.794345</td><td>0.003327</td></tr>
+            <tr class="row-hi"><td>2</td><td>311.79435</td><td>0.000000</td><td>8.010962</td><td>311.794345</td><td>1.15×10⁻⁸ ✓</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Respuesta:</strong> La barra alcanza el equilibrio térmico en \(\boldsymbol{T = 311.7943\text{ K}}\) (equivalente a \(\boldsymbol{38.64\,^\circ\text{C}}\)) en solo 2 iteraciones de Newton.</div>
+      <div class="graph-card">
+        <div class="graph-header"><div class="graph-icon">🔥</div><div><div class="graph-title">Gráfico R10 — Balance térmico \(F(T)=0\) y convergencia de Newton</div></div></div>
+        <div class="canvas-wrap"><canvas id="ch_R10"></canvas></div>
+        <div class="iter-controls"><button class="iter-btn" onclick="animR10()">▶ Animar convergencia a 311.79 K</button><span class="iter-info" id="animR10_txt" style="color:#6ee7b7;"></span></div>
       </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔥</div><div><div class="graph-title">Gráfico R10 — Balance térmico \(F(T)=0\) y temperatura de equilibrio \(311.79\text{ K}\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R10"></canvas></div></div>
     </div>
   </div>
 
   <!-- ══════════════════ GUÍA 2: AJUSTE DE FUNCIONES (10 EJERCICIOS) ══════════════════ -->
 
-  <!-- A1 & A2 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <!-- A1 -->
+  <div class="algo-card ex-item g-item" id="card_A1" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#10b981);">A1</div>
       <div><div class="algo-title">Ajuste 1 — Recta de Cuadrados Mínimos para \((1,3),\;(3,5),\;(5,6)\)</div>
-      <div class="algo-subtitle">Ecuación de la recta, distancias y desvío cuadrático total \(S\)</div></div>
+      <div class="algo-subtitle">Tabla de sumatorias, sistema normal, residuos y desvío total \(S\)</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>\(n=3,\; \sum x=9,\; \sum y=14,\; \sum x^2=35,\; \sum xy=48\).</p>
-      <div class="eq-block">
-        $$\begin{cases} 3a_0 + 9a_1 = 14 \\ 9a_0 + 35a_1 = 48 \end{cases} \implies \boldsymbol{y = 2.4167 + 0.75\,x}$$
-        $$\text{Distancias: } (0.1667,\; 0.3333,\; 0.1667) \implies \boldsymbol{S_{\text{lin}} = \frac{1}{6} = 0.1667}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A1 — Recta de ajuste y residuos para \((1,3), (3,5), (5,6)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A1"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Para \((1,3),\;(3,5),\;(5,6)\): a) Ecuación de la recta por cuadrados mínimos. b) Graficar. c) Distancia de cada punto a la recta. d) Desvío cuadrático total.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A1', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A1" onclick="nextStepWalk('A1')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A1" onclick="showAllSteps('A1')">Ver todo</button>
+      <span class="sw-hint" id="hint_A1">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>TABLA DE SUMATORIAS:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>i</th><th>xᵢ</th><th>yᵢ</th><th>xᵢ²</th><th>xᵢ·yᵢ</th><th>ŷᵢ = 2.4167 + 0.75xᵢ</th><th>Residuo (yᵢ−ŷᵢ)</th><th>(yᵢ−ŷᵢ)²</th></tr>
+            <tr><td>1</td><td>1</td><td>3</td><td>1</td><td>3</td><td>3.1667</td><td>-0.1667</td><td>0.02778</td></tr>
+            <tr><td>2</td><td>3</td><td>5</td><td>9</td><td>15</td><td>4.6667</td><td>+0.3333</td><td>0.11111</td></tr>
+            <tr><td>3</td><td>5</td><td>6</td><td>25</td><td>30</td><td>6.1667</td><td>-0.1667</td><td>0.02778</td></tr>
+            <tr class="row-hi"><td>Σ</td><td>9</td><td>14</td><td>35</td><td>48</td><td>—</td><td>0.0000 ✓</td><td>0.16667</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>SISTEMA NORMAL Y RESOLUCIÓN:</strong>
+          <div class="eq-block">$$\begin{cases} 3a_0 + 9a_1 = 14 \\ 9a_0 + 35a_1 = 48 \end{cases} \xrightarrow{F_2 - 3F_1} 8a_1 = 6 \implies \boldsymbol{a_1 = 0.75},\quad a_0 = \frac{14 - 9(0.75)}{3} = \boldsymbol{2.4167}$$</div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Respuesta:</strong> Recta \(\boldsymbol{y = 2.4167 + 0.75x}\). Distancias: \(0.1667,\; 0.3333,\; 0.1667\). Desvío total \(\boldsymbol{S_{\text{lin}} = \frac{1}{6} = 0.1667}\).</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A1 — Recta de ajuste y puntos experimentales</div></div></div><div class="canvas-wrap"><canvas id="ch_A1"></canvas></div></div>
     </div>
   </div>
 
   <!-- A2 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A2" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899);">A2</div>
-      <div><div class="algo-title">Ajuste 2 — Modelo Exponencial \(y = N e^{bx}\) vs Lineal para \((1,3),(3,5),(5,6)\)</div>
-      <div class="algo-subtitle">Linealización \(\ln y = \ln N + bx\) y comparación de desvíos</div></div>
+      <div><div class="algo-title">Ajuste 2 — Modelo Exponencial \(y = N e^{bx}\) vs Lineal</div>
+      <div class="algo-subtitle">Linealización logarítmica completa y comparación cuantitativa de desvíos</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Linealizando \(Y = \ln y\): \(Y = (1.0986,\; 1.6094,\; 1.7918)\), \(\sum Y = 4.4998\), \(\sum xY = 14.8858\).</p>
-      <div class="eq-block">
-        $$b = 0.173287,\qquad \ln N = 0.98008 \implies N = 2.6647 \implies \boldsymbol{y = 2.6647\,e^{0.1733\,x}}$$
-        $$\hat y = (3.1688,\; 4.4814,\; 6.3377) \implies \boldsymbol{S_{\text{exp}} = 0.4115} > S_{\text{lin}} = 0.1667$$
-      </div>
-      <div class="success-box"><strong>d) Conclusión:</strong> El <strong>modelo lineal</strong> (A1) ajusta mucho mejor (\(S=0.1667\) vs \(S=0.4115\)).</div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A2 — Comparación Recta (\(S=0.167\)) vs Exponencial (\(S=0.412\))</div></div></div><div class="canvas-wrap"><canvas id="ch_A2"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Con los puntos de A1 \((1,3),(3,5),(5,6)\): a) Hallar \(N\) y \(b\) de \(y=Ne^{bx}\). b) Distancias. c) Desvío total. d) Comparar con A1.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A2', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A2" onclick="nextStepWalk('A2')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A2" onclick="showAllSteps('A2')">Ver todo</button>
+      <span class="sw-hint" id="hint_A2">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>LINEALIZACIÓN:</strong> Aplicamos logaritmo natural: \(\ln y = \ln N + b\,x \implies Y = a_0 + a_1 X\) donde \(Y=\ln y,\; X=x,\; a_0=\ln N,\; a_1=b\).</div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA EN VARIABLES LINEALIZADAS:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>i</th><th>X = x</th><th>y</th><th>Y = ln(y)</th><th>X²</th><th>X·Y</th><th>ŷ = 2.665e^(0.1733x)</th><th>(y − ŷ)²</th></tr>
+            <tr><td>1</td><td>1</td><td>3</td><td>1.09861</td><td>1</td><td>1.09861</td><td>3.1688</td><td>0.0285</td></tr>
+            <tr><td>2</td><td>3</td><td>5</td><td>1.60944</td><td>9</td><td>4.82831</td><td>4.4814</td><td>0.2689</td></tr>
+            <tr><td>3</td><td>5</td><td>6</td><td>1.79176</td><td>25</td><td>8.95880</td><td>6.3377</td><td>0.1140</td></tr>
+            <tr class="row-hi"><td>Σ</td><td>9</td><td>—</td><td>4.49981</td><td>35</td><td>14.88572</td><td>—</td><td>0.4115</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>SISTEMA NORMAL Y RECUPERACIÓN DE \(N\):</strong>
+          <div class="eq-block">$$b = \frac{3(14.88572) - 9(4.49981)}{3(35) - 9^2} = \boldsymbol{0.173287}, \qquad a_0 = \frac{4.49981 - 0.173287(9)}{3} = 0.98008 \implies \boldsymbol{N = e^{0.98008} = 2.6647}$$</div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Conclusión:</strong> \(y = 2.6647\,e^{0.1733x}\) tiene \(S_{\text{exp}} = \boldsymbol{0.4115} > S_{\text{lin}} = \boldsymbol{0.1667}\). Gana claramente el <strong>modelo lineal (A1)</strong> porque los datos tienen concavidad hacia abajo, opuesta a una exponencial creciente.</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A2 — Recta (\(S=0.167\)) vs Exponencial (\(S=0.412\))</div></div></div><div class="canvas-wrap"><canvas id="ch_A2"></canvas></div></div>
     </div>
   </div>
 
   <!-- A3 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A3" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#6366f1);">A3</div>
-      <div><div class="algo-title">Ajuste 3 — Modelo Potencial \(y = A x^n\) para \((1,1),\;(2,6),\;(3,15)\)</div>
-      <div class="algo-subtitle">Linealización \(\ln y = \ln A + n \ln x\)</div></div>
+      <div><div class="algo-title">Ajuste 3 — Modelo Potencial \(y(x) = A\,x^n\) para \((1,1),\;(2,6),\;(3,15)\)</div>
+      <div class="algo-subtitle">Linealización doble logarítmica \(\ln y = \ln A + n\ln x\) paso a paso</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Tomando \(X=\ln x = (0,\; 0.6931,\; 1.0986)\) y \(Y=\ln y = (0,\; 1.7918,\; 2.7081)\):</p>
-      <div class="eq-block">
-        $$n = 2.47789,\qquad \ln A = 0.02001 \implies A = 1.02021 \implies \boldsymbol{y(x) = 1.0202\,x^{2.4779}}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A3 — Ajuste potencial \(y=1.020\,x^{2.478}\) sobre \((1,1), (2,6), (3,15)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A3"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Encontrar \(A\) y \(n\) de \(y(x)=Ax^n\) que mejor aproxima a \((1,1),\;(2,6),\;(3,15)\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A3', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A3" onclick="nextStepWalk('A3')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A3" onclick="showAllSteps('A3')">Ver todo</button>
+      <span class="sw-hint" id="hint_A3">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>LINEALIZACIÓN:</strong> \(\ln y = \ln A + n\ln x \implies Y = a_0 + n X\) con \(X = \ln x,\; Y = \ln y,\; a_0 = \ln A\).</div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA DE SUMATORIAS:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>i</th><th>x</th><th>y</th><th>X = ln(x)</th><th>Y = ln(y)</th><th>X²</th><th>X·Y</th></tr>
+            <tr><td>1</td><td>1</td><td>1</td><td>0.00000</td><td>0.00000</td><td>0.00000</td><td>0.00000</td></tr>
+            <tr><td>2</td><td>2</td><td>6</td><td>0.69315</td><td>1.79176</td><td>0.48045</td><td>1.24195</td></tr>
+            <tr><td>3</td><td>3</td><td>15</td><td>1.09861</td><td>2.70805</td><td>1.20695</td><td>2.97510</td></tr>
+            <tr class="row-hi"><td>Σ</td><td>—</td><td>—</td><td>1.79176</td><td>4.49981</td><td>1.68740</td><td>4.21705</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>RESOLUCIÓN:</strong>
+          <div class="eq-block">$$n = \frac{3(4.21705) - 1.79176(4.49981)}{3(1.68740) - (1.79176)^2} = \boldsymbol{2.47789}, \qquad \ln A = \frac{4.49981 - 2.47789(1.79176)}{3} = 0.02001 \implies \boldsymbol{A = 1.02021}$$</div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Respuesta:</strong> \(\boldsymbol{y(x) = 1.0202\,x^{2.4779}}\).</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A3 — Curva potencial \(1.020\,x^{2.478}\) sobre los 3 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_A3"></canvas></div></div>
     </div>
   </div>
 
   <!-- A4 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A4" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#06b6d4);">A4</div>
       <div><div class="algo-title">Ajuste 4 — Ecuaciones Normales Cuadráticas para \((1,3),(3,5),(5,6),(9,5)\)</div>
-      <div class="algo-subtitle">Sistema 3×3 y solución exacta \(y = -0.125x^2 + 1.5x + 1.625\)</div></div>
+      <div class="algo-subtitle">Tabla hasta \(x^4\), sistema 3×3 y solución exacta</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <div class="eq-block">
-        $$\begin{pmatrix} 7268 & 882 & 116 \\ 882 & 116 & 18 \\ 116 & 18 & 4 \end{pmatrix}\begin{pmatrix} a \\ b \\ c \end{pmatrix} = \begin{pmatrix} 603 \\ 93 \\ 19 \end{pmatrix} \implies \boldsymbol{y(x) = -0.125\,x^2 + 1.5\,x + 1.625}\quad (S = 0)$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A4 — Parábola de ajuste exacto sobre los 4 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_A4"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Escribir las ecuaciones normales que permiten encontrar los parámetros de \(y(x)=ax^2+bx+c\) para \((1,3),(3,5),(5,6),(9,5)\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A4', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A4" onclick="nextStepWalk('A4')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A4" onclick="showAllSteps('A4')">Ver todo</button>
+      <span class="sw-hint" id="hint_A4">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>TABLA DE SUMATORIAS HASTA \(x^4\):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>i</th><th>x</th><th>y</th><th>x²</th><th>x³</th><th>x⁴</th><th>x·y</th><th>x²·y</th></tr>
+            <tr><td>1</td><td>1</td><td>3</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td></tr>
+            <tr><td>2</td><td>3</td><td>5</td><td>9</td><td>27</td><td>81</td><td>15</td><td>45</td></tr>
+            <tr><td>3</td><td>5</td><td>6</td><td>25</td><td>125</td><td>625</td><td>30</td><td>150</td></tr>
+            <tr><td>4</td><td>9</td><td>5</td><td>81</td><td>729</td><td>6561</td><td>45</td><td>405</td></tr>
+            <tr class="row-hi"><td>Σ</td><td>18</td><td>19</td><td>116</td><td>882</td><td>7268</td><td>93</td><td>603</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>ECUACIONES NORMALES Y SOLUCIÓN:</strong>
+          <div class="eq-block">$$\begin{cases} 7268\,a + 882\,b + 116\,c = 603 \\ 882\,a + 116\,b + 18\,c = 93 \\ 116\,a + 18\,b + 4\,c = 19 \end{cases} \implies \boldsymbol{a = -0.125,\quad b = 1.5,\quad c = 1.625}$$</div>
+        </div></li>
+      </ol>
+      <div class="ans-banner"><strong>✅ Respuesta:</strong> \(\boldsymbol{y(x) = -0.125x^2 + 1.5x + 1.625}\) (curiosidad: ¡pasa exactamente por los 4 puntos con \(S=0\)!).</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A4 — Parábola de ajuste sobre los 4 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_A4"></canvas></div></div>
     </div>
   </div>
 
   <!-- A5 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A5" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#f59e0b);">A5</div>
       <div><div class="algo-title">Ajuste 5 — Ley de Hooke en Resorte (\(F = k\,x\), sin ordenada al origen)</div>
-      <div class="algo-subtitle">Minimización directa \(k = \sum(x_i F_i) / \sum x_i^2\)</div></div>
+      <div class="algo-subtitle">Deducción de la fórmula de 1 parámetro, tabla y estimaciones</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Como el modelo es \(F = kx\) (pasa por el origen), minimizando \(S(k) = \sum (F_i - kx_i)^2 \implies \frac{dS}{dk} = 0\):</p>
-      <div class="eq-block">
-        $$k = \frac{\sum x_i F_i}{\sum x_i^2} = \frac{5\,562\,000}{5\,500} = \boldsymbol{1011.27\text{ kg/s}^2}$$
-        $$\text{b) } F(25) = \boldsymbol{25\,281.82\text{ kg}\cdot\text{cm/s}^2}, \qquad \text{c) } x(70\,000) = \frac{70000}{1011.27} = \boldsymbol{69.22\text{ cm}}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">⚙️</div><div><div class="graph-title">Gráfico A5 — Recta \(F=1011.27\,x\) y estimaciones en 25 cm y 70000</div></div></div><div class="canvas-wrap"><canvas id="ch_A5"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Datos \((x\text{ [cm]}, F\text{ [kg·cm/s}^2\text{]})\): \((10,11000),(20,20500),(30,29500),(40,40800),(50,50500)\). a) Calcular \(k\) en \(F=kx\). b) Estimar \(F(25\text{ cm})\). c) Estimar \(x\) para \(F=70000\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A5', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A5" onclick="nextStepWalk('A5')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A5" onclick="showAllSteps('A5')">Ver todo</button>
+      <span class="sw-hint" id="hint_A5">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>DEDUCCIÓN PARA MODELO SIN ORDENADA (\(F=kx\)):</strong> Minimizamos \(S(k) = \sum (F_i - k x_i)^2 \implies \frac{dS}{dk} = -2\sum x_i(F_i - kx_i) = 0 \implies \boldsymbol{k = \dfrac{\sum x_i F_i}{\sum x_i^2}}\).</div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA Y CÁLCULO DE \(k\):</strong> \(\sum x_i^2 = 100+400+900+1600+2500 = \boldsymbol{5500}\); \(\sum x_i F_i = 110000+410000+885000+1632000+2525000 = \boldsymbol{5\,562\,000}\).
+          <div class="eq-block">$$k = \frac{5\,562\,000}{5\,500} = \boldsymbol{1011.27\text{ kg/s}^2}$$</div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>ESTIMACIONES:</strong><br/>
+          • b) \(F(25) = 1011.27 \times 25 = \boldsymbol{25\,281.82\text{ kg·cm/s}^2}\).<br/>
+          • c) \(x = \dfrac{70\,000}{1011.27} = \boldsymbol{69.22\text{ cm}}\) (extrapolación: válida solo si el resorte no superó su límite elástico).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">⚙️</div><div><div class="graph-title">Gráfico A5 — Recta \(F=1011.27\,x\) por el origen y predicciones</div></div></div><div class="canvas-wrap"><canvas id="ch_A5"></canvas></div></div>
     </div>
   </div>
 
   <!-- A6 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A6" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899);">A6</div>
       <div><div class="algo-title">Ajuste 6 — Crecimiento de Bacterias \(N = N_0 e^{bt}\)</div>
-      <div class="algo-subtitle">Idéntico a EJ.1 del Módulo Barbieri — \(N_0=2.332,\; b=0.0436,\; t(2\text{M})=-3.52\text{ h}\)</div></div>
+      <div class="algo-subtitle">Linealización logarítmica completa, predicción a 48 h y significado del tiempo negativo</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Linealizando \(\ln N = \ln N_0 + bt\): \(\sum t=75,\; \sum \ln N=7.5053,\; \sum t^2=1375,\; \sum t\ln N=123.4839\).</p>
-      <div class="eq-block">
-        $$\boldsymbol{N(t) = 2.3322\,e^{0.043618\,t}} \implies \text{b) } N(48) = \boldsymbol{18.924\text{ M}}, \quad \text{c) } t(2\text{M}) = \boldsymbol{-3.52\text{ hs}}\text{ (antes de }t=0\text{)}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🦠</div><div><div class="graph-title">Gráfico A6 — Crecimiento exponencial de bacterias</div></div></div><div class="canvas-wrap"><canvas id="ch_A6"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> \(N=N_0 e^{bt}\) con \((5,3),(10,3.6),(15,4.4),(20,5.1),(25,7.5)\). a) Hallar \(N_0\) y \(b\). b) Bacterias a las 48 h. c) Momento de 2 millones e interpretación.</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>LINEALIZACIÓN Y SUMATORIAS:</strong> \(\ln N = \ln N_0 + bt\). Con \(n=5\): \(\sum t=75,\; \sum \ln N=7.50529,\; \sum t^2=1375,\; \sum t\ln N=123.48385\).</div></li>
+        <li><span class="step-num">2</span><div><strong>PARÁMETROS Y PREDICCIONES:</strong> \(b = 0.043618\text{ h}^{-1}\), \(N_0 = e^{0.84679} = 2.3322\text{ M}\).<br/>
+          • \(N(48) = 2.3322\,e^{0.043618(48)} = \boldsymbol{18.924\text{ millones}}\).<br/>
+          • \(2 = 2.3322\,e^{0.043618\,t} \implies t = \boldsymbol{-3.52\text{ horas}}\) (significa 3,52 horas <em>antes</em> del instante \(t=0\)).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🦠</div><div><div class="graph-title">Gráfico A6 — Modelo exponencial \(N(t)=2.332\,e^{0.0436t}\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A6"></canvas></div></div>
     </div>
   </div>
 
   <!-- A7 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A7" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#f59e0b);">A7</div>
       <div><div class="algo-title">Ajuste 7 — Caída libre en otro planeta \(d = R t^2\)</div>
-      <div class="algo-subtitle">Idéntico a EJ.8 / 1° Parcial 9,5 — \(g = 3.976\text{ m/s}^2\) (linealizado) / \(4.010\) (directo)</div></div>
+      <div class="algo-subtitle">Linealización Barbieri con pendiente fija \(a=2\) + cálculo de \(g\) y tiempo de caída</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Con linealización Barbieri (\(\ln d = \ln R + 2\ln t\)): \(R = 1.9879 \implies \boldsymbol{g = 3.9759\text{ m/s}^2}\), y \(t(500\text{ m}) = \boldsymbol{15.86\text{ s}}\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🪐</div><div><div class="graph-title">Gráfico A7 — Caída libre \(d = 1.988\,t^2\) vs mediciones</div></div></div><div class="canvas-wrap"><canvas id="ch_A7"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> \(d=Rt^2\) (\(R=g/2\)) con \((2,8),(4,31),(6,71),(8,130),(10,200)\). a) Hallar \(g\). b) Tiempo desde \(500\text{ m}\).</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>LINEALIZACIÓN BARBIERI:</strong> \(\ln d = \ln R + 2\ln t \implies \ln R = \frac{\sum \ln d - 2\sum \ln t}{5} = \frac{19.94196 - 2(8.25323)}{5} = 0.68710\).</div></li>
+        <li><span class="step-num">2</span><div><strong>ACELERACIÓN Y TIEMPO:</strong> \(R = e^{0.68710} = 1.9879 \implies \boldsymbol{g = 2R = 3.9759\text{ m/s}^2}\). Desde \(500\text{ m}\): \(t = \sqrt{500/1.9879} = \boldsymbol{15.86\text{ s}}\).</div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🪐</div><div><div class="graph-title">Gráfico A7 — Caída libre \(d=1.988\,t^2\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A7"></canvas></div></div>
     </div>
   </div>
 
   <!-- A8 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A8" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#f59e0b);">A8</div>
       <div><div class="algo-title">Ajuste 8 — Combinación lineal general \(y = a(1+2x) + b(1-x)\)</div>
-      <div class="algo-subtitle">Ecuaciones normales con base no polinómica estándar</div></div>
+      <div class="algo-subtitle">Cómo armar ecuaciones normales con funciones base arbitrarias \(F_1, F_2\)</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Evaluamos \(F_1(x)=1+2x=(3,5,7,9,11)\) y \(F_2(x)=1-x=(0,-1,-2,-3,-4)\) en los 5 puntos \((1,1),(2,3),(3,3),(4,5),(5,5)\):</p>
-      <div class="eq-block">
-        $$\begin{pmatrix} \sum F_1^2 & \sum F_1 F_2 \\ \sum F_1 F_2 & \sum F_2^2 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} \sum F_1 y \\ \sum F_2 y \end{pmatrix} \implies \begin{pmatrix} 285 & -90 \\ -90 & 30 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 139 \\ -44 \end{pmatrix}$$
-        $$\boldsymbol{a = \frac{7}{15} \approx 0.4667,\qquad b = -\frac{1}{15} \approx -0.0667} \implies y(x) = 0.4 + x$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A8 — Ajuste \(y = \frac{7}{15}(1+2x) - \frac{1}{15}(1-x) = 0.4 + x\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A8"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Puntos \((1,1),(2,3),(3,3),(4,5),(5,5)\). Modelo \(y(x)=a F_1(x)+b F_2(x)\) con \(F_1=1+2x,\; F_2=1-x\). a) Ecuaciones normales. b) Hallar \(a\) y \(b\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('A8', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_A8" onclick="nextStepWalk('A8')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_A8" onclick="showAllSteps('A8')">Ver todo</button>
+      <span class="sw-hint" id="hint_A8">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>DERIVAR \(S(a,b) = \sum [y_i - aF_1(x_i) - bF_2(x_i)]^2\):</strong> Igualando \(\frac{\partial S}{\partial a}=0\) y \(\frac{\partial S}{\partial b}=0\) se obtiene el sistema normal general:
+          <div class="eq-block">$$\begin{pmatrix} \sum F_1^2 & \sum F_1 F_2 \\ \sum F_1 F_2 & \sum F_2^2 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} \sum F_1 y \\ \sum F_2 y \end{pmatrix}$$</div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>TABLA EVALUANDO \(F_1\) Y \(F_2\) EN LOS 5 PUNTOS:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>x</th><th>y</th><th>F₁=1+2x</th><th>F₂=1−x</th><th>F₁²</th><th>F₂²</th><th>F₁·F₂</th><th>F₁·y</th><th>F₂·y</th></tr>
+            <tr><td>1</td><td>1</td><td>3</td><td>0</td><td>9</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
+            <tr><td>2</td><td>3</td><td>5</td><td>-1</td><td>25</td><td>1</td><td>-5</td><td>15</td><td>-3</td></tr>
+            <tr><td>3</td><td>3</td><td>7</td><td>-2</td><td>49</td><td>4</td><td>-14</td><td>21</td><td>-6</td></tr>
+            <tr><td>4</td><td>5</td><td>9</td><td>-3</td><td>81</td><td>9</td><td>-27</td><td>45</td><td>-15</td></tr>
+            <tr><td>5</td><td>5</td><td>11</td><td>-4</td><td>121</td><td>16</td><td>-44</td><td>55</td><td>-20</td></tr>
+            <tr class="row-hi"><td>Σ</td><td>—</td><td>—</td><td>—</td><td>285</td><td>30</td><td>-90</td><td>139</td><td>-44</td></tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>RESOLVER EL SISTEMA 2×2:</strong> \(285a - 90b = 139\) y \(-90a + 30b = -44 \implies\) multiplicando la 2° por 3 y sumando: \(15a = 7 \implies \boldsymbol{a = 7/15 \approx 0.4667,\; b = -1/15 \approx -0.0667}\). Simplificando: \(\boldsymbol{y(x) = 0.4 + x}\).</div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A8 — Ajuste \(y(x) = 0.4 + x\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A8"></canvas></div></div>
     </div>
   </div>
 
   <!-- A9 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A9" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#f59e0b);">A9</div>
-      <div><div class="algo-title">Ajuste 9 — Deducción de Ecuaciones Normales trigonométricas \(\operatorname{sen}(x), \cos(x)\)</div>
+      <div><div class="algo-title">Ajuste 9 — Deducción de Ecuaciones Normales trigonométricas</div>
       <div class="algo-subtitle">Modelo armónico \(y(x) = a\operatorname{sen}(x) + b\cos(x)\)</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <p>Minimizando \(S(a,b) = \sum_{i=1}^n [y_i - a\operatorname{sen}(x_i) - b\cos(x_i)]^2\) mediante \(\frac{\partial S}{\partial a}=0\) y \(\frac{\partial S}{\partial b}=0\):</p>
-      <div class="eq-block">
-        $$\begin{cases} a\displaystyle\sum_{i=1}^n \operatorname{sen}^2(x_i) + b\displaystyle\sum_{i=1}^n \operatorname{sen}(x_i)\cos(x_i) = \displaystyle\sum_{i=1}^n y_i\operatorname{sen}(x_i) \\[10pt] a\displaystyle\sum_{i=1}^n \operatorname{sen}(x_i)\cos(x_i) + b\displaystyle\sum_{i=1}^n \cos^2(x_i) = \displaystyle\sum_{i=1}^n y_i\cos(x_i) \end{cases}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">〰️</div><div><div class="graph-title">Gráfico A9 — Ejemplo visual de ajuste armónico \(a\operatorname{sen}(x)+b\cos(x)\) sobre datos con ruido</div></div></div><div class="canvas-wrap"><canvas id="ch_A9"></canvas></div></div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>PLANTEAR LA FUNCIÓN DE ERROR:</strong> \(S(a,b) = \sum_{i=1}^n [y_i - a\operatorname{sen}(x_i) - b\cos(x_i)]^2\).</div></li>
+        <li><span class="step-num">2</span><div><strong>DERIVAR PARCIALMENTE E IGUALAR A CERO:</strong>
+          $$\frac{\partial S}{\partial a} = -2\sum [y_i - a\operatorname{sen}(x_i) - b\cos(x_i)]\operatorname{sen}(x_i) = 0, \qquad \frac{\partial S}{\partial b} = -2\sum [y_i - a\operatorname{sen}(x_i) - b\cos(x_i)]\cos(x_i) = 0$$
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>ECUACIONES NORMALES FINALES:</strong>
+          <div class="eq-block">$$\begin{cases} a\sum \operatorname{sen}^2(x_i) + b\sum \operatorname{sen}(x_i)\cos(x_i) = \sum y_i\operatorname{sen}(x_i) \\[6pt] a\sum \operatorname{sen}(x_i)\cos(x_i) + b\sum \cos^2(x_i) = \sum y_i\cos(x_i) \end{cases}$$</div>
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">〰️</div><div><div class="graph-title">Gráfico A9 — Ejemplo visual de ajuste armónico</div></div></div><div class="canvas-wrap"><canvas id="ch_A9"></canvas></div></div>
     </div>
   </div>
 
   <!-- A10 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+  <div class="algo-card ex-item g-item" id="card_A10" data-gcat="g-ajuste">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#f59e0b);">A10</div>
       <div><div class="algo-title">Ajuste 10 — Teoría clave: grado \(N\) vs cantidad de puntos \(n\)</div>
-      <div class="algo-subtitle">Condición \(N < n-1\), caso \(N=n-1\) y diferencia Ajuste vs Interpolación</div></div>
+      <div class="algo-subtitle">Pregunta fija en todos los finales orales y escritos de Barbieri</div></div>
       <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
     </div>
     <div class="algo-body">
-      <ul>
-        <li><strong>a) Condición:</strong> Debe cumplirse \(\boldsymbol{N \leq n - 1}\) (para un verdadero ajuste con suavizado, \(N < n - 1\)), ya que un polinomio de grado \(N\) tiene \(N+1\) incógnitas y se necesitan al menos \(N+1\) puntos para determinarlo de forma única.</li>
-        <li><strong>b) Si \(N = n - 1\):</strong> El polinomio de cuadrados mínimos coincide exactamente con el <strong>polinomio interpolador único</strong>, pasando por todos los puntos, por lo que el desvío total es \(\boldsymbol{S = 0}\).</li>
-        <li><strong>c) Diferencia fundamental:</strong> La <strong>interpolación</strong> pasa exactamente por todos los datos (para valores exactos sin ruido). <strong>Cuadrados mínimos</strong> busca la tendencia global minimizando \(S\) sin pasar por los puntos (para datos experimentales con error).</li>
-      </ul>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A10 — Ajuste lineal (\(N=1\)) vs Interpolación (\(N=n-1\)) sobre datos con ruido</div></div></div><div class="canvas-wrap"><canvas id="ch_A10"></canvas></div></div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>a) Condición entre \(n\) y \(N\):</strong> Debe cumplirse \(\boldsymbol{N \leq n-1}\) (y estrictamente \(N < n-1\) para que haya suavizado estadístico). Un polinomio de grado \(N\) tiene \(N+1\) incógnitas; si \(N \geq n\), el sistema normal es singular (infinitas soluciones).</div></li>
+        <li><span class="step-num">2</span><div><strong>b) Caso límite \(N = n - 1\):</strong> El sistema tiene solución única que <strong>pasa por todos los puntos</strong> (se convierte en el polinomio interpolador único), por lo que el desvío cuadrático total es exactamente \(\boldsymbol{S = 0}\).</div></li>
+        <li><span class="step-num">3</span><div><strong>c) Diferencia fundamental:</strong> <strong>Interpolación</strong> = datos exactos, la curva pasa por todos los puntos (\(S=0\)). <strong>Cuadrados Mínimos</strong> = datos experimentales con ruido, la curva NO pasa por los puntos sino que minimiza el error global \(S\) capturando la tendencia física.</div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A10 — Ajuste lineal (\(N=1\)) vs Sobreajuste/Interpolación (\(N=n-1\))</div></div></div><div class="canvas-wrap"><canvas id="ch_A10"></canvas></div></div>
     </div>
   </div>
 
   <!-- ══════════════════ GUÍA 3: INTERPOLACIÓN POLINÓMICA (12 EJERCICIOS) ══════════════════ -->
 
   <!-- I1 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I1" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">I1</div>
-      <div><div class="algo-title">Interp. 1 — Los 3 métodos + Horner + Agregar 4° punto en \((-2,19),(0,-5),(2,13)\)</div>
-      <div class="algo-subtitle">Coef. Indeterminados · Lagrange · Newton DD · Horner en \(x=1\) · Punto \((4,0)\)</div></div>
+      <div><div class="algo-title">Interp. 1 — Los 3 métodos + Horner + Agregar \((4,0)\) en \((-2,19),(0,-5),(2,13)\)</div>
+      <div class="algo-subtitle">Ejercicio maestro: verás cómo Coef. Indeterminados, Lagrange y Newton llegan al MISMO \(P(x)\)</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <ul>
-        <li><strong>a)</strong> Con 3 puntos, grado único \(n-1 = \boldsymbol{2}\). &nbsp;<strong>b)</strong> Extrapolar en \(x=6\) es riesgoso (el error crece rápido fuera de \([-2,2]\)).</li>
-        <li><strong>c) Coef. Indeterminados:</strong> \(P(x) = ax^2+bx+c \implies c=-5,\; 4a-2b=24,\; 4a+2b=18 \implies \boldsymbol{P(x)=5.25x^2 - 1.5x - 5}\).</li>
-        <li><strong>d) Lagrange:</strong> \(P(x) = 19\frac{x(x-2)}{8} - 5\frac{(x+2)(x-2)}{-4} + 13\frac{(x+2)x}{8} = 5.25x^2 - 1.5x - 5\).</li>
-        <li><strong>e) Newton DD:</strong> \(a_0=19,\; a_1=-12,\; a_2=5.25 \implies P(x) = 19 - 12(x+2) + 5.25(x+2)x\).</li>
-        <li><strong>f–g) Ventajas:</strong> Lagrange evita resolver sistemas lineales; Newton además es <strong>incremental</strong> (agregar puntos no recalcula lo previo).</li>
-        <li><strong>h) Horner en \(x=1\):</strong> \(P(1) = 19 + (1+2)[-12 + (1-0)(5.25)] = 19 + 3[-6.75] = \boldsymbol{-1.25}\) (minimiza multiplicaciones).</li>
-        <li><strong>i) Agregar \((4, 0)\):</strong> Grado 3 con Newton DD: solo se calcula \(a_3 = -1.520833 \implies P_3(x) = P_2(x) - 1.520833(x+2)x(x-2)\).</li>
-      </ul>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔮</div><div><div class="graph-title">Gráfico I1 — \(P_2(x)\) (3 pts) vs \(P_3(x)\) al agregar \((4,0)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I1"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Con \((-2,19),(0,-5),(2,13)\): a) Grado único. b) ¿Extrapolar en \(x=6\)? c) Coef. indeterminados. d) Lagrange. e) Newton DD. f–g) Ventajas. h) Horner en \(x=1\). i) Agregar \((4,0)\).</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('I1', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_I1" onclick="nextStepWalk('I1')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_I1" onclick="showAllSteps('I1')">Ver todo</button>
+      <span class="sw-hint" id="hint_I1">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>a–b) GRADO Y EXTRAPOLACIÓN:</strong> Con \(n=3\) puntos, el grado único es \(n-1 = \boldsymbol{2}\). Extrapolar en \(x=6\) (lejos de \([-2,2]\)) no es confiable porque el término de error \(\prod(x-x_i)\) crece cúbicamente afuera del intervalo.</div></li>
+        <li><span class="step-num">2</span><div><strong>c) COEFICIENTES INDETERMINADOS (\(P(x)=ax^2+bx+c\)):</strong><br/>
+          • \(P(0)=-5 \implies \boldsymbol{c=-5}\).<br/>
+          • \(P(-2)=19 \implies 4a - 2b - 5 = 19 \implies 4a - 2b = 24\).<br/>
+          • \(P(2)=13 \implies 4a + 2b - 5 = 13 \implies 4a + 2b = 18\).<br/>
+          Sumando ambas: \(8a = 42 \implies \boldsymbol{a = 5.25}\), y \(4b = -6 \implies \boldsymbol{b = -1.5} \implies \boldsymbol{P(x) = 5.25x^2 - 1.5x - 5}\).
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>d) LAGRANGE:</strong>
+          $$P(x) = 19\frac{x(x-2)}{(-2)(-4)} + (-5)\frac{(x+2)(x-2)}{(2)(-2)} + 13\frac{(x+2)x}{(4)(2)} = 5.25x^2 - 1.5x - 5$$
+        </div></li>
+        <li><span class="step-num">4</span><div><strong>e &amp; i) TABLA DE NEWTON DD (INCLUYENDO EL 4° PUNTO \((4,0)\)):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>x</th><th>y</th><th>1° Dif. Div.</th><th>2° Dif. Div.</th><th>3° Dif. Div. (al agregar (4,0))</th></tr>
+            <tr><td>0</td><td>-2</td>{dd_val('19 (a₀)', True)}<td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>1</td><td>0</td><td><div class="dd-cell"><span class="dd-res">-5</span></div></td>{dd_cell('-5 − 19','0 − (-2)','-12 (a₁)', True)}<td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>2</td><td><div class="dd-cell"><span class="dd-res">13</span></div></td>{dd_cell('13 − (-5)','2 − 0','9')}{dd_cell('9 − (-12)','2 − (-2)','5.25 (a₂)', True)}<td>—</td></tr>
+            <tr><td>3</td><td>4</td><td><div class="dd-cell"><span class="dd-res">0</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">0 − 13</span><span class="dd-den">4 − 2</span></span><span class="dd-res">-6.5</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-6.5 − 9</span><span class="dd-den">4 − 0</span></span><span class="dd-res">-3.875</span></div></td>{dd_cell('-3.875 − 5.25','4 − (-2)','-1.52083 (a₃)', True)}</tr>
+          </table></div>
+          • Con 3 puntos: \(P_2(x) = 19 - 12(x+2) + 5.25(x+2)x = 5.25x^2 - 1.5x - 5\).<br/>
+          • Al agregar \((4,0)\): solo se suma un término → \(P_3(x) = P_2(x) - 1.52083(x+2)x(x-2)\).
+        </div></li>
+        <li><span class="step-num">5</span><div><strong>h) ALGORITMO DE HORNER EN \(x = 1\) (forma anidada):</strong><br/>
+          \(P_2(x) = 19 + (x+2)\big[-12 + x(5.25)\big]\). Evaluando de adentro hacia afuera en \(x=1\):<br/>
+          1) \(5.25 \times 1 = 5.25\) &nbsp;→&nbsp; 2) \(-12 + 5.25 = -6.75\) &nbsp;→&nbsp; 3) \((-6.75)(1+2) = -20.25\) &nbsp;→&nbsp; 4) \(19 - 20.25 = \boldsymbol{-1.25}\).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔮</div><div><div class="graph-title">Gráfico I1 — \(P_2(x)\) (3 puntos) vs \(P_3(x)\) al agregar \((4,0)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I1"></canvas></div></div>
     </div>
   </div>
 
   <!-- I2 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I2" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">I2</div>
-      <div><div class="algo-title">Interp. 2 — Polinomio de grado 6 (7 puntos) y evaluación en \(x=4\) y \(x=7\)</div>
-      <div class="algo-subtitle">Newton DD + Horner vs Interpolación lineal</div></div>
+      <div><div class="algo-title">Interp. 2 — Polinomio de grado 6 (7 puntos) y comparación en \(x=4\) y \(x=7\)</div>
+      <div class="algo-subtitle">Newton DD + Horner vs Interpolación lineal por tramos</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a)</strong> 7 puntos → grado \(\boldsymbol{6}\). <strong>b)</strong> Coeficientes Newton DD: \(a_0=1,\; a_1=2,\; a_2=-0.3333,\; a_3=0.08333,\; a_4=-0.006944,\; a_5=-0.002579,\; a_6=0.000287\).</p>
-      <p><strong>c) Evaluación en \(x=4\) y \(x=7\):</strong></p>
-      <ul>
-        <li>En \(x=4\): \(P_6(4) = \boldsymbol{8.3862}\) vs Lineal \(= 8.5000\) (diferencia \(= 0.1138\)).</li>
-        <li>En \(x=7\): \(P_6(7) = \boldsymbol{9.9312}\) vs Lineal \(= 8.0000\) (diferencia \(= 1.9312\) — mayor curvatura cerca del extremo!).</li>
-      </ul>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico I2 — Polinomio grado 6 vs Lineal y estimaciones en \(x=4\) y \(x=7\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I2"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Puntos \((-1,1),(1,5),(2,6),(3,7),(5,10),(6,11),(8,5)\). a) Grado. b) Lagrange y Newton DD. c) Evaluar en \(x=4\) y \(x=7\) con Horner y comparar vs lineal. d) Graficar.</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>GRADO Y COEFICIENTES DE LA DIAGONAL NEWTON DD:</strong> 7 puntos \(\implies\) grado \(\boldsymbol{6}\).<br/>
+          \(a_0=1,\; a_1=2,\; a_2=-0.33333,\; a_3=0.083333,\; a_4=-0.006944,\; a_5=-0.002579,\; a_6=0.000287\).</div></li>
+        <li><span class="step-num">2</span><div><strong>EVALUACIÓN EN \(x=4\) Y \(x=7\) (HORNER VS LINEAL):</strong><br/>
+          • En \(x=4\) (entre \((3,7)\) y \((5,10)\)): \(P_6(4) = \boldsymbol{8.3862}\) vs \(y^{\text{lin}}(4) = 7 + \frac{10-7}{5-3}(4-3) = \boldsymbol{8.5000}\) (dif. \(= 0.1138\)).<br/>
+          • En \(x=7\) (entre \((6,11)\) y \((8,5)\)): \(P_6(7) = \boldsymbol{9.9312}\) vs \(y^{\text{lin}}(7) = 11 + \frac{5-11}{8-6}(7-6) = \boldsymbol{8.0000}\) (dif. \(= \boldsymbol{1.9312}\), mucho mayor porque el polinomio grado 6 se curva fuertemente cerca del borde derecho).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico I2 — Polinomio grado 6 vs Lineal y puntos \(x=4, x=7\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I2"></canvas></div></div>
     </div>
   </div>
 
   <!-- I3 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I3" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#06b6d4);">I3</div>
       <div><div class="algo-title">Interp. 3 — Lagrange en \((1,1),\;(3,4),\;(5,2),\;(7,10)\) y evaluación en \(x=4\)</div>
-      <div class="algo-subtitle">Comparación de \(P_3(4)=2.6875\) vs Lineal \(= 3.0000\)</div></div>
+      <div class="algo-subtitle">Cálculo paso a paso de \(L_0, L_1, L_2, L_3\) en \(x=4\) y comparación con lineal</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <div class="eq-block">
-        $$P_3(x) = 1\frac{(x-3)(x-5)(x-7)}{-48} + 4\frac{(x-1)(x-5)(x-7)}{16} + 2\frac{(x-1)(x-3)(x-7)}{-16} + 10\frac{(x-1)(x-3)(x-5)}{48}$$
-        $$P_3(x) = 0.3125x^3 - 3.4375x^2 + 11.1875x - 7.0625 \implies \boldsymbol{P_3(4) = 2.6875}$$
-      </div>
-      <p><strong>b) Comparación:</strong> La interpolación lineal entre \((3,4)\) y \((5,2)\) da \(3.000\) (diferencia \(0.3125\)). El cúbico baja más en \(x=4\) porque tiene en cuenta la subida fuerte hacia \((7,10)\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I3 — Polinomio de Lagrange vs Lineal en \(x=4\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I3"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Tabla \((1,1),(3,4),(5,2),(7,10)\). a) Polinomio de Lagrange. b) Evaluar en \(x=4\) y comparar con interpolación lineal.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('I3', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_I3" onclick="nextStepWalk('I3')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_I3" onclick="showAllSteps('I3')">Ver todo</button>
+      <span class="sw-hint" id="hint_I3">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>POLINOMIOS BASE \(L_i(x)\) EVALUADOS EN \(x=4\):</strong><br/>
+          • \(L_0(4) = \frac{(4-3)(4-5)(4-7)}{(1-3)(1-5)(1-7)} = \frac{3}{-48} = -0.0625\)<br/>
+          • \(L_1(4) = \frac{(4-1)(4-5)(4-7)}{(3-1)(3-5)(3-7)} = \frac{9}{16} = +0.5625\)<br/>
+          • \(L_2(4) = \frac{(4-1)(4-3)(4-7)}{(5-1)(5-3)(5-7)} = \frac{-9}{-16} = +0.5625\)<br/>
+          • \(L_3(4) = \frac{(4-1)(4-3)(4-5)}{(7-1)(7-3)(7-5)} = \frac{-3}{48} = -0.0625\)<br/>
+          <em>Verificación de oro:</em> \(\sum L_i(4) = -0.0625 + 0.5625 + 0.5625 - 0.0625 = 1.0000\) ✓!
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>ENSAMBLE DE \(P_3(4)\) Y COMPARACIÓN CON LINEAL:</strong><br/>
+          \(P_3(4) = 1(-0.0625) + 4(0.5625) + 2(0.5625) + 10(-0.0625) = \boldsymbol{2.6875}\).<br/>
+          Lineal entre \((3,4)\) y \((5,2)\): \(y^{\text{lin}}(4) = \frac{4+2}{2} = \boldsymbol{3.0000}\) (diferencia \(= 0.3125\)). El cúbico cae por debajo de la recta para compensar la subida abrupta hacia \((7,10)\).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I3 — Lagrange grado 3 vs Lineal en \(x=4\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I3"></canvas></div></div>
     </div>
   </div>
 
   <!-- I4 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I4" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4);">I4</div>
       <div><div class="algo-title">Interp. 4 — Newton DD para \((-2,20),(0,0),(2,20),(4,8),(6,12)\) en \(x=1\)</div>
-      <div class="algo-subtitle">Diferencia relativa entre Newton grado 4 y lineal en \(x=1\)</div></div>
+      <div class="algo-subtitle">Tabla DD completa con fracciones visuales + diferencia relativa vs lineal</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a)</strong> Coeficientes DD: \(a_0=20,\; a_1=-10,\; a_2=5,\; a_3=-1.5,\; a_4=0.3125\).</p>
-      <div class="eq-block">
-        $$P_4(x) = 20 - 10(x+2) + 5(x+2)x - 1.5(x+2)x(x-2) + 0.3125(x+2)x(x-2)(x-4)$$
-        $$\text{b) } \boldsymbol{P_4(1) = 12.3125}, \qquad \text{c) } y^{\text{lin}}(1) = 10.000 \implies \boldsymbol{\varepsilon = \frac{|12.3125 - 10|}{10} = 23.13\%}$$
-      </div>
-      <p><strong>d) Observación:</strong> Debido a los cambios bruscos de pendiente en los datos, el polinomio de grado 4 oscila apreciablemente respecto de la recta entre \((0,0)\) y \((2,20)\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I4 — Polinomio Newton grado 4 vs Lineal en \(x=1\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I4"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Tabla \((-2,20),(0,0),(2,20),(4,8),(6,12)\). a) Newton DD. b) Evaluar en \(x=1\). c) Comparar con lineal usando \(\varepsilon = |y^{\text{N}}-y^{\text{lin}}|/y^{\text{lin}}\). d) Observaciones.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('I4', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_I4" onclick="nextStepWalk('I4')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_I4" onclick="showAllSteps('I4')">Ver todo</button>
+      <span class="sw-hint" id="hint_I4">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>TABLA COMPLETA DE DIFERENCIAS DIVIDIDAS:</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>x</th><th>y</th><th>1° DD</th><th>2° DD</th><th>3° DD</th><th>4° DD</th></tr>
+            <tr><td>0</td><td>-2</td>{dd_val('20 (a₀)', True)}<td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>1</td><td>0</td><td><div class="dd-cell"><span class="dd-res">0</span></div></td>{dd_cell('0−20','0−(-2)','-10 (a₁)', True)}<td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>2</td><td><div class="dd-cell"><span class="dd-res">20</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">20−0</span><span class="dd-den">2−0</span></span><span class="dd-res">10</span></div></td>{dd_cell('10−(-10)','2−(-2)','5 (a₂)', True)}<td>—</td><td>—</td></tr>
+            <tr><td>3</td><td>4</td><td><div class="dd-cell"><span class="dd-res">8</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">8−20</span><span class="dd-den">4−2</span></span><span class="dd-res">-6</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-6−10</span><span class="dd-den">4−0</span></span><span class="dd-res">-4</span></div></td>{dd_cell('-4−5','4−(-2)','-1.5 (a₃)', True)}<td>—</td></tr>
+            <tr><td>4</td><td>6</td><td><div class="dd-cell"><span class="dd-res">12</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">12−8</span><span class="dd-den">6−4</span></span><span class="dd-res">2</span></div></td>{dd_cell('2−(-6)','6−2','2')}{dd_cell('2−(-4)','6−0','1')}{dd_cell('1−(-1.5)','6−(-2)','0.3125 (a₄)', True)}</tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>POLINOMIO Y EVALUACIÓN EN \(x = 1\):</strong>
+          $$P_4(1) = 20 - 10(3) + 5(3)(1) - 1.5(3)(1)(-1) + 0.3125(3)(1)(-1)(-3) = 20 - 30 + 15 + 4.5 + 2.8125 = \boldsymbol{12.3125}$$
+          Lineal entre \((0,0)\) y \((2,20)\): \(y^{\text{lin}}(1) = \boldsymbol{10.000} \implies \varepsilon = \dfrac{|12.3125 - 10|}{10} = \boldsymbol{23.13\%}\).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I4 — Newton grado 4 vs Lineal en \(x=1\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I4"></canvas></div></div>
     </div>
   </div>
 
   <!-- I5 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I5" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#6366f1);">I5</div>
-      <div><div class="algo-title">Interp. 5 — Principal ventaja de los Splines frente a la interpolación polinómica global</div>
+      <div><div class="algo-title">Interp. 5 — Principal ventaja de los Splines frente a la interpolación global</div>
       <div class="algo-subtitle">Eliminación del Fenómeno de Runge manteniendo suavidad \(C^2\)</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p>La principal ventaja es que los <strong>Splines cúbicos a trozos</strong> utilizan polinomios de <strong>bajo grado (grado 3)</strong> en cada subintervalo, evitando las fuertes oscilaciones en los extremos propias de los polinomios globales de alto grado (<strong>Fenómeno de Runge</strong>), a la vez que garantizan suavidad continua en posición, pendiente y curvatura (\(C^2\)).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I5 — Fenómeno de Runge en \(f(x)=1/(1+25x^2)\): Polinomio global vs Spline</div></div></div><div class="canvas-wrap"><canvas id="ch_I5"></canvas></div></div>
+      <p>Al aumentar la cantidad de puntos \(n\), un único polinomio global de grado \(n-1\) (Lagrange/Newton) sufre <strong>oscilaciones enormes en los extremos (Fenómeno de Runge)</strong>. Los <strong>Splines cúbicos</strong> reemplazan ese polinomio de alto grado por tramos de <strong>grado 3</strong> empalmados con continuidad \(C^2\) (misma posición, pendiente y curvatura), eliminando las oscilaciones espurias.</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I5 — Fenómeno de Runge en \(1/(1+25x^2)\): grado 8 vs Spline</div></div></div><div class="canvas-wrap"><canvas id="ch_I5"></canvas></div></div>
     </div>
   </div>
 
   <!-- I6 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I6" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">I6</div>
-      <div><div class="algo-title">Interp. 6 — Conteo de ecuaciones e incógnitas: Splines Naturales con 5 puntos</div>
-      <div class="algo-subtitle">4 tramos → 16 parámetros y 16 ecuaciones</div></div>
+      <div><div class="algo-title">Interp. 6 — Conteo de ecuaciones e incógnitas: Splines Naturales (5 puntos)</div>
+      <div class="algo-subtitle">4 tramos cúbicos → 16 parámetros y 16 ecuaciones justificadas</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a)</strong> Con \(5\) puntos hay \(4\) subintervalos. Cada spline cúbico tiene 4 coeficientes \((a_i,b_i,c_i,d_i) \implies 4\times 4 = \boldsymbol{16\text{ parámetros}}\).</p>
-      <p><strong>b) Datos necesarios:</strong> los 5 pares \((x_i, y_i)\). <strong>16 ecuaciones:</strong> 8 de interpolación en extremos de cada tramo + 3 de continuidad de \(S'\) en los 3 nodos interiores + 3 de continuidad de \(S''\) en nodos interiores + 2 de frontera natural \(S''(x_0)=S''(x_4)=0\) = <strong>16 ecuaciones ✓</strong>.</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I6 — Distribución de las 16 ecuaciones de un Spline Natural de 5 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_I6"></canvas></div></div>
+      <div class="table-wrap"><table class="t prose">
+        <tr><th>Condición</th><th>Fórmula general (\(n\) puntos)</th><th>Para \(n=5\) puntos (4 tramos)</th></tr>
+        <tr><td>Interpolación en extremos de cada tramo</td><td>\(2(n-1)\)</td><td>\(2 \times 4 = 8\)</td></tr>
+        <tr><td>Continuidad de \(S'\) en nodos interiores</td><td>\(n-2\)</td><td>\(5 - 2 = 3\)</td></tr>
+        <tr><td>Continuidad de \(S''\) en nodos interiores</td><td>\(n-2\)</td><td>\(5 - 2 = 3\)</td></tr>
+        <tr><td>Frontera natural \(S''(x_0)=S''(x_{n-1})=0\)</td><td>\(2\)</td><td>\(2\)</td></tr>
+        <tr class="row-hi"><td><strong>TOTAL (= cantidad de incógnitas \(4(n-1)\))</strong></td><td><strong>\(4(n-1)\)</strong></td><td><strong>16 = 16 ✓</strong></td></tr>
+      </table></div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I6 — Desglose de las 16 ecuaciones del Spline Natural</div></div></div><div class="canvas-wrap"><canvas id="ch_I6"></canvas></div></div>
     </div>
   </div>
 
   <!-- I7 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I7" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#ec4899);">I7</div>
-      <div><div class="algo-title">Interp. 7 — Conteo de ecuaciones e incógnitas: Método de Hermite con 5 puntos</div>
-      <div class="algo-subtitle">4 tramos independientes → 16 parámetros y 16 ecuaciones locales</div></div>
+      <div><div class="algo-title">Interp. 7 — Conteo de ecuaciones e incógnitas: Método de Hermite (5 puntos)</div>
+      <div class="algo-subtitle">4 tramos desacoplados → 16 parámetros y 16 ecuaciones locales</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a)</strong> Igual que en Splines, 5 puntos generan 4 tramos cúbicos \(\implies \boldsymbol{16\text{ parámetros}}\).</p>
-      <p><strong>b) Datos necesarios:</strong> los 5 pares \((x_i, y_i)\) <strong>Y las 5 derivadas \(y_i'\)</strong> en cada nodo. <strong>16 ecuaciones:</strong> en cada uno de los 4 tramos se imponen 2 valores de función (\(S_i(x_i)=y_i,\; S_i(x_{i+1})=y_{i+1}\)) y 2 valores de derivada (\(S_i'(x_i)=y_i',\; S_i'(x_{i+1})=y_{i+1}'\)) \(\implies 4\times 4 = 16\) ecuaciones (4 sistemas 4×4 desacoplados).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I7 — Distribución de condiciones en Hermite (4 bloques independientes)</div></div></div><div class="canvas-wrap"><canvas id="ch_I7"></canvas></div></div>
+      <p>Con \(5\) puntos hay \(4\) tramos cúbicos \(\implies \boldsymbol{16\text{ parámetros}}\). <strong>Datos necesarios:</strong> los 5 valores \(y_i\) <strong>Y las 5 derivadas \(y_i'\)</strong>. En cada tramo se imponen 4 condiciones locales (\(H_i(x_i)=y_i,\; H_i(x_{i+1})=y_{i+1},\; H_i'(x_i)=y_i',\; H_i'(x_{i+1})=y_{i+1}'\)), dando \(4\times 4 = \boldsymbol{16\text{ ecuaciones}}\) (4 sistemas 4×4 independientes).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I7 — 4 bloques independientes de 4 ecuaciones en Hermite</div></div></div><div class="canvas-wrap"><canvas id="ch_I7"></canvas></div></div>
     </div>
   </div>
 
   <!-- I8 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I8" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">I8</div>
       <div><div class="algo-title">Interp. 8 — Propiedad incremental de Newton DD: quitar el último punto</div>
-      <div class="algo-subtitle">Tabla \((2,10),(4,-10),(6,10),(8,-2),(10,2)\) → quitar \((10,2)\) sin recalcular</div></div>
+      <div class="algo-subtitle">Tabla DD completa para \((2,10),(4,-10),(6,10),(8,-2),(10,2)\)</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a) Con 5 puntos:</strong> Coeficientes DD: \(a_0=10,\; a_1=-10,\; a_2=5,\; a_3=-1.5,\; a_4=0.3125\):</p>
-      <div class="eq-block">
-        $$P_4(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6) + 0.3125(x-2)(x-4)(x-6)(x-8)$$
-      </div>
-      <p><strong>b) Al quitar el último punto \((10,2)\):</strong> Por la estructura incremental de Newton, <strong>basta con eliminar el último término</strong>:</p>
-      <div class="eq-block">
-        $$P_3(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6)$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I8 — Comparación \(P_4(x)\) (5 puntos) vs \(P_3(x)\) (sin el 5° punto)</div></div></div><div class="canvas-wrap"><canvas id="ch_I8"></canvas></div></div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>TABLA DD (notá que es la misma tabla de I4 trasladada +4 en \(x\) y −10 en \(y\)!):</strong>
+          <div class="table-wrap"><table class="t">
+            <tr><th>n</th><th>x</th><th>y</th><th>1° DD</th><th>2° DD</th><th>3° DD</th><th>4° DD</th></tr>
+            <tr><td>0</td><td>2</td>{dd_val('10 (a₀)', True)}<td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>1</td><td>4</td><td><div class="dd-cell"><span class="dd-res">-10</span></div></td>{dd_cell('-10−10','4−2','-10 (a₁)', True)}<td>—</td><td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>6</td><td><div class="dd-cell"><span class="dd-res">10</span></div></td>{dd_cell('10−(-10)','6−4','10')}{dd_cell('10−(-10)','6−2','5 (a₂)', True)}<td>—</td><td>—</td></tr>
+            <tr><td>3</td><td>8</td><td><div class="dd-cell"><span class="dd-res">-2</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-2−10</span><span class="dd-den">8−6</span></span><span class="dd-res">-6</span></div></td><td><div class="dd-cell"><span class="dd-frac"><span class="dd-num">-6−10</span><span class="dd-den">8−4</span></span><span class="dd-res">-4</span></div></td>{dd_cell('-4−5','8−2','-1.5 (a₃)', True)}<td>—</td></tr>
+            <tr><td>4</td><td>10</td><td><div class="dd-cell"><span class="dd-res">2</span></div></td>{dd_cell('2−(-2)','10−8','2')}{dd_cell('2−(-6)','10−6','2')}{dd_cell('2−(-4)','10−4','1')}{dd_cell('1−(-1.5)','10−2','0.3125 (a₄)', True)}</tr>
+          </table></div>
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>a) Con 5 puntos:</strong> \(P_4(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6) + 0.3125(x-2)(x-4)(x-6)(x-8)\).<br/>
+          <strong>b) Sin el punto \((10,2)\):</strong> Simplemente <strong>tachamos el último término</strong> (no hay que recalcular nada!):
+          $$P_3(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6)$$
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I8 — \(P_4(x)\) vs \(P_3(x)\) al quitar \((10,2)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I8"></canvas></div></div>
     </div>
   </div>
 
   <!-- I9 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I9" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#10b981);">I9</div>
       <div><div class="algo-title">Interp. 9 — Lagrange en \((1,150),(2,250),(3,200),(4,350)\) para \(t=3.5\)</div>
-      <div class="algo-subtitle">Idéntico a EJ.4 — \(P_3(3.5)=228.125\) vs Lineal \(=275\) (dif. rel. \(17.05\%\))</div></div>
+      <div class="algo-subtitle">Cálculo completo de \(L_0..L_3\) en \(t=3.5\) y diferencia relativa vs lineal</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <div class="eq-block">
-        $$P_3(t) = 58.3333\,t^3 - 425\,t^2 + 966.6667\,t - 450 \implies \boldsymbol{P_3(3.5) = 228.125}$$
-        $$H^{\text{lin}}(3.5) = 275 \implies \varepsilon_{\text{rel}} = \frac{|228.125 - 275|}{275} = \boldsymbol{17.05\%}$$
-      </div>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I9 — Polinomio cúbico de Lagrange vs Lineal en \(t=3.5\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I9"></canvas></div></div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>BASES DE LAGRANGE EN \(t = 3.5\):</strong><br/>
+          • \(L_0(3.5) = \frac{(1.5)(0.5)(-0.5)}{(-1)(-2)(-3)} = +0.0625\) &nbsp;|&nbsp;
+          \(L_1(3.5) = \frac{(2.5)(0.5)(-0.5)}{(1)(-1)(-2)} = -0.3125\)<br/>
+          • \(L_2(3.5) = \frac{(2.5)(1.5)(-0.5)}{(2)(1)(-1)} = +0.9375\) &nbsp;|&nbsp;
+          \(L_3(3.5) = \frac{(2.5)(1.5)(0.5)}{(3)(2)(1)} = +0.3125\)
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>VALOR PREDICHO Y ERROR RELATIVO VS LINEAL:</strong><br/>
+          \(H_3(3.5) = 150(0.0625) + 250(-0.3125) + 200(0.9375) + 350(0.3125) = \boldsymbol{228.125}\).<br/>
+          Lineal entre \((3,200)\) y \((4,350)\): \(H^{\text{lin}}(3.5) = 275 \implies \varepsilon_{\text{rel}} = \dfrac{|228.125 - 275|}{275} = \boldsymbol{17.05\%}\).
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I9 — Lagrange grado 3 vs Lineal en \(t=3.5\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I9"></canvas></div></div>
     </div>
   </div>
 
   <!-- I10 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I10" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6);">I10</div>
       <div><div class="algo-title">Interp. 10 — Parábola exacta por \((-2,0),\;(0,4),\;(2,0)\)</div>
-      <div class="algo-subtitle">Solución directa: \(f(x) = -x^2 + 4\)</div></div>
+      <div class="algo-subtitle">Resolución rápida por Lagrange aprovechando los ceros en \(y_0\) e \(y_2\)</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p>Por Lagrange (como \(y_0=y_2=0\), solo sobrevive \(L_1(x)\)):</p>
-      <div class="eq-block">
-        $$f(x) = 4\cdot\frac{(x+2)(x-2)}{(0+2)(0-2)} = 4\cdot\frac{x^2-4}{-4} = \boldsymbol{-x^2 + 4}$$
-      </div>
+      <p>Como \(y_0 = 0\) y \(y_2 = 0\), en Lagrange solo sobrevive el término central \(y_1 L_1(x)\):</p>
+      <div class="eq-block">$$f(x) = 4\cdot\frac{(x+2)(x-2)}{(0+2)(0-2)} = 4\cdot\frac{x^2-4}{-4} = \boldsymbol{-x^2 + 4}$$</div>
       <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico I10 — Parábola \(f(x) = -x^2 + 4\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I10"></canvas></div></div>
     </div>
   </div>
 
   <!-- I12 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I12" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#8b5cf6);">I12</div>
-      <div><div class="algo-title">Interp. 12 — Interpolación de Hermite en 3 tramos (\(h=1\)) y \(H(0.5)\)</div>
-      <div class="algo-subtitle">Datos \((0,-8,3),\;(1,-5,7),\;(2,10,23),\;(3,10,51)\)</div></div>
+      <div><div class="algo-title">Interp. 12 — Interpolación de Hermite en 3 subintervalos (\(h=1\))</div>
+      <div class="algo-subtitle">Derivación paso a paso de \(H_0, H_1, H_2\) y evaluación \(H(0.5)=-7\)</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a)</strong> En cada tramo \([x_i, x_{i+1}]\) con \(h=1\) y \(u = x - x_i\), el cúbico de Hermite \(H_i(u) = a + bu + cu^2 + du^3\) cumple \(a=y_i,\; b=y_i',\; c=3(y_{i+1}-y_i)-2y_i'-y_{i+1}',\; d=2(y_i-y_{i+1})+y_i'+y_{i+1}'\):</p>
-      <div class="eq-block">
-        $$H_0(x) = -8 + 3x - 4x^2 + 4x^3 \qquad x\in[0,1]$$
-        $$H_1(x) = -5 + 7(x-1) + 8(x-1)^2 \qquad x\in[1,2]$$
-        $$H_2(x) = 10 + 23(x-2) - 97(x-2)^2 + 74(x-2)^3 \qquad x\in[2,3]$$
-      </div>
-      <p><strong>b)</strong> En \(x=0.5\) (tramo \(H_0\)): \(H_0(0.5) = -8 + 1.5 - 1 + 0.5 = \boldsymbol{-7.000}\).</p>
-      <p><strong>c–d) Ventaja:</strong> cada tramo se calcula independientemente y reproduce las pendientes exactas. <strong>Desventaja:</strong> exige conocer \(y_i'\) en todos los nodos y NO garantiza continuidad de \(H''\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I12 — Curva de Hermite por tramos \(H_0, H_1, H_2\) y punto \(H(0.5)=-7\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I12"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Datos \((0,-8,3),\;(1,-5,7),\;(2,10,23),\;(3,10,51)\). a) Polinomio de Hermite en cada tramo. b) Estimar \(H(0.5)\). c–d) Ventaja y desventaja.</div>
+      <div class="step-walk-bar">
+      <button class="iter-btn" onclick="startStepWalk('I12', this)">👣 Modo paso a paso</button>
+      <button class="iter-btn step-hidden" id="next_I12" onclick="nextStepWalk('I12')">Siguiente paso ▶</button>
+      <button class="iter-btn step-hidden" id="all_I12" onclick="showAllSteps('I12')">Ver todo</button>
+      <span class="sw-hint" id="hint_I12">Tip: activá "Modo paso a paso" para practicar sin spoilearte</span>
+    </div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>FÓRMULAS DIRECTAS PARA \(h = 1\) (\(u = x - x_i\)):</strong> De \(H_i(u) = a+bu+cu^2+du^3\) imponiendo \(H(0)=y_i,\; H'(0)=y_i',\; H(1)=y_{i+1},\; H'(1)=y_{i+1}'\):
+          $$a = y_i,\quad b = y_i',\quad c = 3(y_{i+1}-y_i) - 2y_i' - y_{i+1}',\quad d = 2(y_i-y_{i+1}) + y_i' + y_{i+1}'$$
+        </div></li>
+        <li><span class="step-num">2</span><div><strong>CÁLCULO DE LOS 3 TRAMOS:</strong><br/>
+          • <strong>Tramo \([0,1]\):</strong> \(a=-8,\; b=3,\; c=3(3)-6-7=-4,\; d=2(-3)+3+7=4 \implies \boldsymbol{H_0(x) = -8 + 3x - 4x^2 + 4x^3}\).<br/>
+          • <strong>Tramo \([1,2]\):</strong> \(a=-5,\; b=7,\; c=3(15)-14-23=8,\; d=2(-15)+7+23=0 \implies \boldsymbol{H_1(x) = -5 + 7(x-1) + 8(x-1)^2}\).<br/>
+          • <strong>Tramo \([2,3]\):</strong> \(a=10,\; b=23,\; c=3(0)-46-51=-97,\; d=0+23+51=74 \implies \boldsymbol{H_2(x) = 10 + 23(x-2) - 97(x-2)^2 + 74(x-2)^3}\).
+        </div></li>
+        <li><span class="step-num">3</span><div><strong>EVALUACIÓN EN \(x=0.5\) Y CONCLUSIONES:</strong> \(H_0(0.5) = -8 + 1.5 - 1 + 0.5 = \boldsymbol{-7.000}\). Ventaja: cálculo local independiente y respeta pendientes. Desventaja: requiere conocer \(y_i'\) y no garantiza \(C^2\).</div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I12 — Curva de Hermite por tramos \(H_0, H_1, H_2\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I12"></canvas></div></div>
     </div>
   </div>
 
   <!-- I13 -->
-  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+  <div class="algo-card ex-item g-item" id="card_I13" data-gcat="g-interp">
     <div class="algo-header">
       <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#06b6d4);">I13</div>
       <div><div class="algo-title">Interp. 13 — Spline Cúbico Natural de 7 puntos (\(x = 10 \text{ a } 70\))</div>
-      <div class="algo-subtitle">24 incógnitas/ecuaciones, sistema tridiagonal \(m_i\) y comparación vs grado 6</div></div>
+      <div class="algo-subtitle">Sistema tridiagonal completo, los 6 tramos \(S_0..S_5\) y comparación vs grado 6</div></div>
       <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
     </div>
     <div class="algo-body">
-      <p><strong>a–b)</strong> Cumple interpolación y continuidad \(C^2\); evita las oscilaciones del polinomio de grado 6 (Runge) y elimina los "picos" en los nodos del interpolador lineal.</p>
-      <p><strong>c)</strong> 7 puntos \(\implies 6\) tramos cúbicos \(\implies \boldsymbol{24\text{ incógnitas y }24\text{ ecuaciones}}\) (12 interpolación + 5 \(S'\) + 5 \(S''\) + 2 frontera natural \(m_0=m_6=0\)).</p>
-      <p><strong>d) Solución tridiagonal (\(h=10\)):</strong> \(m = [0,\; -3.22,\; 0.88,\; 0.90,\; -0.28,\; 0.22,\; 0]\).</p>
-      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I13 — Spline Cúbico Natural exacto vs Polinomio grado 6 vs Lineal</div></div></div><div class="canvas-wrap"><canvas id="ch_I13"></canvas></div></div>
+      <div class="enunciado-box"><strong>Enunciado:</strong> Tabla \((10,150),(20,300),(30,250),(40,220),(50,260),(60,300),(70,350)\). a–c) Condiciones, comparación con grado 6 y lineal, conteo de ecuaciones. d) Graficar Spline Natural.</div>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>CONTEO:</strong> 7 puntos \(\implies 6\) tramos cúbicos \(\implies \boldsymbol{24\text{ incógnitas y }24\text{ ecuaciones}}\) (12 interpolación + 5 de \(S'\) + 5 de \(S''\) + 2 frontera natural \(m_0=m_6=0\)).</div></li>
+        <li><span class="step-num">2</span><div><strong>SOLUCIÓN TRIDIAGONAL BARBIERI (\(h=10\)):</strong> \(m = [0,\; -3.22,\; 0.88,\; 0.90,\; -0.28,\; 0.22,\; 0]\).<br/>
+          <div class="table-wrap"><table class="t">
+            <tr><th>Tramo</th><th>Intervalo</th><th>Sᵢ,₀</th><th>Sᵢ,₁</th><th>Sᵢ,₂</th><th>Sᵢ,₃</th></tr>
+            <tr><td>S₀</td><td>[10, 20]</td><td>150</td><td>20.3667</td><td>0.000</td><td>-0.053667</td></tr>
+            <tr><td>S₁</td><td>[20, 30]</td><td>300</td><td>4.2667</td><td>-1.610</td><td>0.068333</td></tr>
+            <tr><td>S₂</td><td>[30, 40]</td><td>250</td><td>-7.4333</td><td>0.440</td><td>0.000333</td></tr>
+            <tr><td>S₃</td><td>[40, 50]</td><td>220</td><td>1.4667</td><td>0.450</td><td>-0.019667</td></tr>
+            <tr><td>S₄</td><td>[50, 60]</td><td>260</td><td>4.5667</td><td>-0.140</td><td>0.008333</td></tr>
+            <tr><td>S₅</td><td>[60, 70]</td><td>300</td><td>4.2667</td><td>0.110</td><td>-0.003667</td></tr>
+          </table></div>
+        </div></li>
+      </ol>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I13 — Spline Cúbico Natural exacto vs Polinomio grado 6 (Runge)</div></div></div><div class="canvas-wrap"><canvas id="ch_I13"></canvas></div></div>
     </div>
   </div>
 
@@ -2553,6 +2934,7 @@ Chart.defaults.font.family = "'Inter', sans-serif";
 const baseOpts = (xTitle, yTitle, xMin, xMax, yMin, yMax) => ({
   responsive: true,
   maintainAspectRatio: false,
+  animation: { duration: 950, easing: 'easeOutQuart' },
   plugins: { legend: { display: true, labels: { color: '#cbd5e1', boxWidth: 14, font: { size: 11 } } } },
   scales: {
     x: { type: 'linear', min: xMin, max: xMax, title: { display: true, text: xTitle }, grid: { color: 'rgba(255,255,255,0.05)' } },
@@ -2934,6 +3316,113 @@ function filterEx(cat, btn){
 
 
 /* ─────────────── LAZY CHART BUILDERS FOR SECTION 4 (32 GUIDES) ─────────────── */
+
+/* ─────────────── MODO PASO A PASO INTERACTIVO ─────────────── */
+const STEP_STATE = {};
+function startStepWalk(id, btn){
+  const card = document.getElementById('card_' + id);
+  if(!card) return;
+  const steps = Array.from(card.querySelectorAll('.step-list > li'));
+  if(steps.length === 0) return;
+  STEP_STATE[id] = 1;
+  steps.forEach((li, idx) => li.classList.toggle('step-hidden', idx >= 1));
+  const ans = card.querySelector('.ans-banner');
+  if(ans) ans.classList.add('step-hidden');
+  document.getElementById('next_' + id)?.classList.remove('step-hidden');
+  document.getElementById('all_' + id)?.classList.remove('step-hidden');
+  btn.textContent = '↺ Reiniciar pasos';
+  const h = document.getElementById('hint_' + id);
+  if(h) h.textContent = `Mostrando paso 1 de ${steps.length}`;
+}
+function nextStepWalk(id){
+  const card = document.getElementById('card_' + id);
+  const steps = Array.from(card.querySelectorAll('.step-list > li'));
+  let cur = STEP_STATE[id] || 1;
+  if(cur < steps.length){
+    steps[cur].classList.remove('step-hidden');
+    cur++;
+    STEP_STATE[id] = cur;
+    const h = document.getElementById('hint_' + id);
+    if(h) h.textContent = `Mostrando paso ${cur} de ${steps.length}`;
+    if(cur === steps.length){
+      const ans = card.querySelector('.ans-banner');
+      if(ans) ans.classList.remove('step-hidden');
+      document.getElementById('next_' + id)?.classList.add('step-hidden');
+    }
+  }
+}
+function showAllSteps(id){
+  const card = document.getElementById('card_' + id);
+  card.querySelectorAll('.step-hidden').forEach(el => el.classList.remove('step-hidden'));
+  document.getElementById('next_' + id)?.classList.add('step-hidden');
+  document.getElementById('all_' + id)?.classList.add('step-hidden');
+  const h = document.getElementById('hint_' + id);
+  if(h) h.textContent = 'Todos los pasos visibles ✓';
+}
+
+/* ─────────────── ANIMACIONES INTERACTIVAS DE ITERACIONES ─────────────── */
+function animR1(){
+  const ch = Chart.getChart('ch_R1'); if(!ch) return;
+  const seq = [3, 3.872983, 3.984091, 3.998011, 3.999751, 3.999969];
+  const dsIdx = ch.data.datasets.findIndex(d => d.label === 'Iteración g₁');
+  if(dsIdx === -1) ch.data.datasets.push({label:'Iteración g₁', data:[], borderColor:'#10b981', backgroundColor:'#10b981', borderWidth:2.5, pointRadius:6, showLine:true});
+  const ds = ch.data.datasets[ch.data.datasets.length - 1];
+  ds.data = [];
+  let k = 0;
+  const timer = setInterval(() => {
+    if(k >= seq.length - 1){ clearInterval(timer); return; }
+    const x = seq[k], nx = seq[k+1];
+    ds.data.push({x, y:x}, {x, y:nx}, {x:nx, y:nx});
+    document.getElementById('animR1_txt').textContent = `Iter ${k+1}: x=${x.toFixed(5)} → g₁(x)=${nx.toFixed(5)}`;
+    ch.update();
+    k++;
+  }, 650);
+}
+function animR5(){
+  const ch = Chart.getChart('ch_R5'); if(!ch) return;
+  const bis = [3, 2.5, 2.25], nr = [2.854167, 2.271045, 2.095691];
+  ch.data.datasets[2].data = [];
+  ch.data.datasets[3].data = [];
+  let k = 0;
+  const timer = setInterval(() => {
+    if(k >= 3){ clearInterval(timer); return; }
+    ch.data.datasets[2].data.push({x:bis[k], y:0});
+    ch.data.datasets[3].data.push({x:nr[k], y:0});
+    document.getElementById('animR5_txt').textContent = `Paso ${k+1}: Bisección=${bis[k]} | Newton=${nr[k].toFixed(4)} (Exacta=2.0801)`;
+    ch.update();
+    k++;
+  }, 750);
+}
+function animR6(){
+  const ch = Chart.getChart('ch_R6'); if(!ch) return;
+  const xs = [4, 3.5, 3.25, 3.125];
+  ch.data.datasets[2].data = [];
+  let k = 0;
+  const timer = setInterval(() => {
+    if(k >= xs.length){ clearInterval(timer); return; }
+    const x = xs[k];
+    ch.data.datasets[2].data.push({x, y:(x-3)**2});
+    document.getElementById('animR6_txt').textContent = `n=${k}: x=${x} (Error=${(x-3).toFixed(3)} → se reduce solo a la mitad!)`;
+    ch.update();
+    k++;
+  }, 700);
+}
+function animR10(){
+  const ch = Chart.getChart('ch_R10'); if(!ch) return;
+  const ts = [310, 311.797673, 311.794345];
+  const ft = T => Math.PI*0.1*20*(T-299.15) + Math.PI*0.1*0.8*5.67e-8*(T**4-299.15**4) - 100;
+  ch.data.datasets[2].data = [];
+  let k = 0;
+  const timer = setInterval(() => {
+    if(k >= ts.length){ clearInterval(timer); return; }
+    const T = ts[k];
+    ch.data.datasets[2].data.push({x:T, y:ft(T)});
+    document.getElementById('animR10_txt').textContent = `n=${k}: T = ${T.toFixed(5)} K (${(T-273.15).toFixed(3)} °C)`;
+    ch.update();
+    k++;
+  }, 750);
+}
+
 const LAZY_DONE = {};
 const LAZY_BUILDERS = {
   ch_R1: () => {
