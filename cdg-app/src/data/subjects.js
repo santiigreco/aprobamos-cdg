@@ -215,6 +215,13 @@ export const SUBJECTS = [
         htmlFile: null
       },
       {
+        id: '1er-parcial-sede-avellaneda',
+        title: '1er Parcial — Sede Avellaneda',
+        author: 'B.R.',
+        description: 'UTN FRA: obtención de acero, trituración y molienda, separación de sólidos, metales no ferrosos, uniones fijas y soldadura, y conformado. 58 preguntas de 7 parciales por tipo, simulacro, 232 posibles preguntas y 197 esquemas con las filminas originales.',
+        htmlFile: './procesos-industriales-1er-parcial-sede-avellaneda.html'
+      },
+      {
         id: '2do-parcial',
         author: 'L.C.',
         title: '2do Parcial',
