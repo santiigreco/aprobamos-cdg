@@ -451,6 +451,9 @@
     <button class="nav-btn nav-barbieri" onclick="navScroll(this,'s3-barbieri')" id="nav-s3b">
       <span class="nav-unit">§3 Nuevo</span><span class="nav-label">🏆 Ejercicios Barbieri</span>
     </button>
+    <button class="nav-btn nav-barbieri" onclick="navScroll(this,'s4-guias')" id="nav-s4g">
+      <span class="nav-unit">§4 Guías</span><span class="nav-label">📚 Tipo Parcial (32)</span>
+    </button>
   </div>
 </nav>
 
@@ -1746,6 +1749,668 @@
 
 </section>
 
+<!-- ═══════════════════════════════════════════════════════════════════════════════════════════
+     SECCIÓN 4: GUÍAS TIPO PARCIAL COMPLETAS (32 EJERCICIOS PASO A PASO + GRÁFICOS SIEMPRE)
+     ═══════════════════════════════════════════════════════════════════════════════════════════ -->
+<div class="sec-divider"><span class="sec-divider-label">SECCIÓN 4 — GUÍAS TIPO PARCIAL COMPLETAS (32 EJERCICIOS + GRÁFICOS)</span></div>
+
+<section id="s4-guias">
+  <div class="section-title fade-in">
+    <div class="section-icon ic-cyan">📚</div>
+    <div>
+      <h2>Guías Tipo Parcial — Resolución Completa (32 Ejercicios)</h2>
+      <div class="sec-sub">Raíces (10) · Ajuste (10) · Interpolación (12) · Paso a paso con formato Barbieri y gráfico interactivo en CADA ejercicio</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterGuide('all', this)">📋 Todos (32)</button>
+    <button class="filter-btn" onclick="filterGuide('g-raices', this)">🌱 Raíces (10)</button>
+    <button class="filter-btn" onclick="filterGuide('g-ajuste', this)">📈 Ajuste (10)</button>
+    <button class="filter-btn" onclick="filterGuide('g-interp', this)">🔮 Interpolación (12)</button>
+    <button class="iter-btn" style="margin-left:auto;" onclick="toggleAllGuides(true)">📂 Abrir guías</button>
+    <button class="iter-btn" onclick="toggleAllGuides(false)">📁 Cerrar guías</button>
+  </div>
+
+  <!-- ══════════════════ GUÍA 1: RAÍCES DE FUNCIONES (10 EJERCICIOS) ══════════════════ -->
+
+  <!-- R1 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R1</div>
+      <div><div class="algo-title">Raíces 1 — Punto Fijo para \(f(x) = x^2 - x - 12\) (raíz positiva \(x^*=4\))</div>
+      <div class="algo-subtitle">3 formas de \(g(x)\), criterio \(|g'(x)|<1\), 5 iteraciones y comparación</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <div class="enunciado-box"><strong>Enunciado:</strong> Aproximar la raíz positiva de \(f(x)=x^2-x-12\) por Punto Fijo: a) 3 formas de \(g(x)\), b) convergencia, c) 5 iteraciones desde \(x_0=3\) y comparación.</div>
+      <p><strong>a–b) Construcción de 3 funciones \(g(x)\) y análisis de \(|g'(x)| < 1\) cerca de \(x^*=4\):</strong></p>
+      <ul>
+        <li><strong>Opción 1:</strong> \(g_1(x) = \sqrt{x+12} \implies g_1'(x) = \dfrac{1}{2\sqrt{x+12}}\). En \(x^*=4\): \(|g_1'(4)| = \dfrac{1}{8} = 0.125 < 1 \implies\) <strong>CONVERGE RÁPIDO ✓</strong>.</li>
+        <li><strong>Opción 2:</strong> \(g_2(x) = \dfrac{12}{x-1} \implies g_2'(x) = \dfrac{-12}{(x-1)^2}\). En \(x^*=4\): \(|g_2'(4)| = \dfrac{12}{9} = 1.333 > 1 \implies\) <strong>DIVERGE</strong> de \(x=4\) (converge a \(x=-3\)).</li>
+        <li><strong>Opción 3:</strong> \(g_3(x) = x^2 - 12 \implies g_3'(x) = 2x\). En \(x^*=4\): \(|g_3'(4)| = 8 > 1 \implies\) <strong>DIVERGE</strong> (salta a \(-3\)).</li>
+      </ul>
+      <p><strong>c) 5 iteraciones partiendo de \(x_0 = 3\):</strong></p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>Iter</th><th>\(g_1(x)=\sqrt{x+12}\) (Converge ✓)</th><th>\(g_2(x)=12/(x-1)\) (Oscila/Diverge ✗)</th><th>\(g_3(x)=x^2-12\) (Salta a -3 ✗)</th></tr>
+          <tr><td>0</td><td>3.000000</td><td>3.000000</td><td>3.000000</td></tr>
+          <tr><td>1</td><td>3.872983</td><td>6.000000</td><td>-3.000000</td></tr>
+          <tr><td>2</td><td>3.984091</td><td>2.400000</td><td>-3.000000</td></tr>
+          <tr><td>3</td><td>3.998011</td><td>8.571429</td><td>-3.000000</td></tr>
+          <tr><td>4</td><td>3.999751</td><td>1.584906</td><td>-3.000000</td></tr>
+          <tr class="row-hi"><td>5</td><td>3.999969 (err = 3.1×10⁻⁵)</td><td>20.516129</td><td>-3.000000 (otra raíz)</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R1 — Comparación de \(g_1, g_2, g_3\) frente a la bisectriz \(y=x\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R1"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R2 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R2</div>
+      <div><div class="algo-title">Raíces 2 — Deducción de \(N\) en Bisección y tabla para \([0,1]\)</div>
+      <div class="algo-subtitle">Iteraciones para \(e = 10^{-3}, 10^{-4}, 10^{-7}, 10^{-8}\)</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a) Deducción (estilo exacto Barbieri):</strong> En cada iteración \(n = 0, 1, 2, \ldots\), la longitud del intervalo se divide por 2, por lo que \(b_n - a_n = \frac{b_0 - a_0}{2^n}\) y el error de aproximación respecto al punto medio \(c_n\) cumple:</p>
+      <div class="eq-block">
+        $$|r - c_n| \leq \frac{b_0 - a_0}{2^{n+1}} \leq \delta \implies 2^{n+1} \geq \frac{b_0 - a_0}{\delta} \implies (n+1)\ln 2 \geq \ln(b_0 - a_0) - \ln(\delta)$$
+        $$\text{Definiendo } N = n + 1:\qquad \boldsymbol{N = \left\lceil \frac{\ln(b_0 - a_0) - \ln(\delta)}{\ln 2} \right\rceil}$$
+      </div>
+      <p><strong>b) Para \([a_0, b_0] = [0, 1]\) (\(\ln(1)=0\)):</strong></p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>Tolerancia \(\delta\)</th><th>Fórmula \(-\ln(\delta)/\ln 2\)</th><th>Iteraciones \(N\) (redondeo arriba)</th></tr>
+          <tr><td>i) \(10^{-3}\)</td><td>9.9658</td><td class="dd-diag">N = 10</td></tr>
+          <tr><td>ii) \(10^{-4}\)</td><td>13.2877</td><td class="dd-diag">N = 14</td></tr>
+          <tr><td>iii) \(10^{-7}\)</td><td>23.2535</td><td class="dd-diag">N = 24</td></tr>
+          <tr><td>iv) \(10^{-8}\)</td><td>26.5754</td><td class="dd-diag">N = 27</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R2 — Crecimiento de \(N\) al exigir más precisión (escala logarítmica)</div></div></div><div class="canvas-wrap"><canvas id="ch_R2"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R3 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R3</div>
+      <div><div class="algo-title">Raíces 3 — Análisis de condiciones de Bisección (7 funciones)</div>
+      <div class="algo-subtitle">Continuidad y Bolzano \(f(a)\cdot f(b)<0\) para incisos a) hasta g)</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <div class="table-wrap">
+        <table class="t prose">
+          <tr><th>Inciso</th><th>\(f(a)\) y \(f(b)\)</th><th>¿Cumple Bisección?</th><th>Justificación</th></tr>
+          <tr><td>a) \(x^3-5x+6\) en \([1.5, 2.5]\)</td><td>\(f(1.5)=1.875,\; f(2.5)=9.125\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Continua, pero \(f(a)\cdot f(b) > 0\) (no hay cambio de signo).</td></tr>
+          <tr><td>b) \(x^2+1\) en \([-2, 2]\)</td><td>\(f(-2)=5,\; f(2)=5\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>\(f(x)\geq 1 > 0\) siempre; no tiene raíces reales.</td></tr>
+          <tr><td>c) \(|x|\) en \([-1, 1]\)</td><td>\(f(-1)=1,\; f(1)=1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Tiene raíz en \(x=0\), pero no cambia de signo (\(f(a)\cdot f(b)>0\)).</td></tr>
+          <tr><td>d) \((x-2)^2\) en \([1, 3]\)</td><td>\(f(1)=1,\; f(3)=1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>Raíz doble en \(x=2\); toca el eje sin cruzarlo (\(f(a)\cdot f(b)>0\)).</td></tr>
+          <tr><td>e) \((x-2)^{-2}-1\) en \([1.5, 2.5]\)</td><td>\(f(1.5)=3,\; f(2.5)=3\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td><strong>Discontinua</strong> en \(x=2\) (asíntota vertical) y \(f(a)\cdot f(b)>0\).</td></tr>
+          <tr><td>f) \(e^x-1\) en \([0, 5]\)</td><td>\(f(0)=0,\; f(5)=147.41\)</td><td style="color:#fcd34d;"><strong>YA ES RAÍZ</strong></td><td>\(f(0)=0 \implies\) el extremo \(a=0\) ya es la raíz exacta (\(f(a)\cdot f(b)=0\)).</td></tr>
+          <tr><td>g) \(x^3-2\) en \([-1, 1]\)</td><td>\(f(-1)=-3,\; f(1)=-1\)</td><td style="color:#fca5a5;"><strong>NO ✗</strong></td><td>\(f(a)\cdot f(b)=3 > 0\) (la raíz real es \(\sqrt[3]{2}\approx 1.26\), fuera de \([-1,1]\)).</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico R3 — Visualización de los casos clave (raíz doble, asíntota y extremo)</div></div></div><div class="canvas-wrap"><canvas id="ch_R3"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R4 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#06b6d4);">R4</div>
+      <div><div class="algo-title">Raíces 4 — Newton-Raphson vs Bisección en \(F(x)=x^2-1\)</div>
+      <div class="algo-subtitle">Deducción geométrica, orden de convergencia y comparación con \(x^*=1\)</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a) Deducción:</strong> La recta tangente en \((x_n, f(x_n))\) es \(y - f(x_n) = f'(x_n)(x - x_n)\). Al intersectar el eje \(x\) (\(y=0\)): \(\boldsymbol{x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}}\).</p>
+      <p><strong>b) Orden de convergencia:</strong> Newton-Raphson tiene orden <strong>cuadrático (\(p=2\))</strong> frente al orden <strong>lineal (\(p=1\))</strong> de Bisección. Newton degrada a convergencia lineal (comparable a Bisección) cuando la raíz es <strong>múltiple</strong> (\(f'(x^*)=0\)).</p>
+      <p><strong>c) Newton-Raphson para \(F(x)=x^2-1\) con \(x_0=2\) (\(F'(x)=2x\), raíz exacta \(x^*=1\)):</strong></p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>n</th><th>xₙ</th><th>xₙ₊₁ = (xₙ²+1)/(2xₙ)</th><th>Error real |xₙ₊₁ − 1|</th><th>Error sucesivo |xₙ₊₁ − xₙ|</th></tr>
+          <tr><td>0</td><td>2.000000</td><td>1.250000</td><td>0.250000</td><td>0.750000</td></tr>
+          <tr><td>1</td><td>1.250000</td><td>1.025000</td><td>0.025000</td><td>0.225000</td></tr>
+          <tr><td>2</td><td>1.025000</td><td>1.000305</td><td>0.000305</td><td>0.024695</td></tr>
+          <tr class="row-hi"><td>3</td><td>1.000305</td><td>1.000000</td><td>4.6×10⁻⁸</td><td>0.000305</td></tr>
+        </table>
+      </div>
+      <p><strong>d–e) Bisección en \([0, 2]\) (tabla exacta Barbieri):</strong> \(f(0)=-1 < 0,\; f(2)=3 > 0\). ¡En la 1° iteración \(c_0 = (0+2)/2 = 1\) cae <strong>exactamente</strong> en la raíz (\(f(1)=0\)) por simetría del intervalo! (En un intervalo genérico asimétrico, Newton es mucho más veloz).</p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>f(a)</th><th>f(b)</th><th>V</th><th>f(c)</th><th>Error = (b₀−a₀)/2^(n+1)</th></tr>
+          <tr class="row-hi"><td>1</td><td>0</td><td>0</td><td>2</td><td>1.0000</td><td>-1</td><td>3</td><td class="v-ok">✓</td><td>0 (Raíz exacta!)</td><td>1.0000</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R4 — Convergencia del error real en Newton-Raphson para \(F(x)=x^2-1\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R4"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R5 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#10b981);">R5</div>
+      <div><div class="algo-title">Raíces 5 — Bisección vs Newton-Raphson en \(f(x)=x^3-9\) en \([2, 4]\)</div>
+      <div class="algo-subtitle">3 iteraciones de cada método, comparación con raíz exacta \(\sqrt[3]{9}\approx 2.080084\)</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>Raíz exacta:</strong> \(x^* = \sqrt[3]{9} \approx 2.080084\). <em>(Nota: el enunciado dice "función cuadrática" por errata, pero la función es cúbica \(x^3-9\)).</em></p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>f(a)</th><th>f(b)</th><th>V</th><th>f(c)</th><th>Error cota</th><th>Error real |c−x*|</th></tr>
+          <tr><td>1</td><td>0</td><td>2.00</td><td>4.00</td><td>3.00</td><td>-1.00</td><td>55.00</td><td class="v-ok">✓</td><td>18.00</td><td>1.000</td><td>0.9199</td></tr>
+          <tr><td>2</td><td>1</td><td>2.00</td><td>3.00</td><td>2.50</td><td>-1.00</td><td>18.00</td><td class="v-ok">✓</td><td>6.625</td><td>0.500</td><td>0.4199</td></tr>
+          <tr class="row-hi"><td>3</td><td>2</td><td>2.00</td><td>2.50</td><td>2.25</td><td>-1.00</td><td>6.625</td><td class="v-ok">✓</td><td>2.391</td><td>0.250</td><td>0.1699</td></tr>
+        </table>
+      </div>
+      <p><strong>Newton-Raphson (\(x_0=4\), \(f'(x)=3x^2\)):</strong> \(x_1 = 2.854167\) (err \(0.7741\)) \(\to x_2 = 2.271045\) (err \(0.1910\)) \(\to \boldsymbol{x_3 = 2.095691}\) (<strong>err \(0.0156\)</strong>). En solo 3 iteraciones Newton tiene un error <strong>11 veces menor</strong> que Bisección.</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R5 — \(f(x)=x^3-9\) y comparación de errores Bisección vs Newton</div></div></div><div class="canvas-wrap"><canvas id="ch_R5"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R6 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">R6</div>
+      <div><div class="algo-title">Raíces 6 — Raíz múltiple \(f(x)=x^2-6x+9=(x-3)^2\) en \([2,4]\)</div>
+      <div class="algo-subtitle">¡Trampa de parcial! Bisección NO aplica y Newton baja a convergencia lineal</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <div class="danger-box"><strong>Bisección en \([2, 4]\):</strong> \(f(2)=1 > 0\) y \(f(4)=1 > 0 \implies f(2)\cdot f(4) > 0\). <strong>NO cumple Bolzano</strong>, porque \(x^*=3\) es una raíz de multiplicidad par (la parábola rebota en el eje \(x\)).</div>
+      <p><strong>Newton-Raphson (\(x_0=4\)):</strong> \(x_{n+1} = x_n - \frac{(x_n-3)^2}{2(x_n-3)} = \frac{x_n + 3}{2}\):</p>
+      <ul>
+        <li>\(n=1: x_1 = 3.500\) (err \(= 0.500\)) &nbsp;|&nbsp; \(n=2: x_2 = 3.250\) (err \(= 0.250\)) &nbsp;|&nbsp; \(n=3: \boldsymbol{x_3 = 3.125}\) (err \(= 0.125\)).</li>
+      </ul>
+      <p><strong>Comparación con R5:</strong> A diferencia de R5 (raíz simple, convergencia cuadrática), aquí \(f'(3) = 0\), por lo que el error solo se divide a la mitad en cada paso: <strong>Newton pierde su convergencia cuadrática y pasa a ser lineal</strong> (\(e_{n+1} = \frac{1}{2}e_n\)).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico R6 — \(f(x)=(x-3)^2\) tangente al eje \(x\) y convergencia lineal de Newton</div></div></div><div class="canvas-wrap"><canvas id="ch_R6"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R7 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#6366f1);">R7</div>
+      <div><div class="algo-title">Raíces 7 — Intersección de \(f(x)=x^3\) y \(g(x)=3x^2\)</div>
+      <div class="algo-subtitle">Raíz doble en \(x=0\) vs raíz simple en \(x=3\), Bisección en \([2, 5]\)</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a) Analíticamente:</strong> \(h(x) = x^3 - 3x^2 = x^2(x-3) = 0 \implies \boldsymbol{x_1 = 0}\) (raíz doble) y \(\boldsymbol{x_2 = 3}\) (raíz simple).</p>
+      <p><strong>b) Condiciones de Newton-Raphson:</strong> \(h'(x) = 3x^2 - 6x\). En \(x_1=0\), \(h'(0)=0\) (NO cumple condición simple). En \(\boldsymbol{x_s = 3}\), \(h'(3) = 9 \neq 0\) → <strong>SÍ cumple ✓</strong>.</p>
+      <p><strong>c) Bisección en \([a, b] = [2x_s/3,\; 5x_s/3] = [2,\; 5]\) (3 iteraciones, tabla Barbieri):</strong></p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>N</th><th>n</th><th>a</th><th>b</th><th>c</th><th>h(a)</th><th>h(b)</th><th>V</th><th>h(c)</th><th>Error cota</th><th>Error real |c−3|</th></tr>
+          <tr><td>1</td><td>0</td><td>2.00</td><td>5.00</td><td>3.500</td><td>-4.000</td><td>50.000</td><td class="v-ok">✓</td><td>6.125</td><td>1.500</td><td>0.500</td></tr>
+          <tr><td>2</td><td>1</td><td>2.00</td><td>3.50</td><td>2.750</td><td>-4.000</td><td>6.125</td><td class="v-ok">✓</td><td>-1.891</td><td>0.750</td><td>0.250</td></tr>
+          <tr class="row-hi"><td>3</td><td>2</td><td>2.75</td><td>3.50</td><td>3.125</td><td>-1.891</td><td>6.125</td><td class="v-ok">✓</td><td>1.221</td><td>0.375</td><td>0.125</td></tr>
+        </table>
+      </div>
+      <p><strong>d)</strong> Diferencia absoluta \(= |3.125 - 3| = \boldsymbol{0.125}\). Relativa \(= 0.125/3 = \boldsymbol{4.17\%}\).</p>
+      <p><strong>e)</strong> Para \(\delta = 10^{-4}\): \(N = \lceil (\ln 3 - \ln 10^{-4}) / \ln 2 \rceil = \lceil 14.87 \rceil = \boldsymbol{15\text{ iteraciones}}\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico R7 — Intersección de \(x^3\) y \(3x^2\) en \(x=0\) (tangente) y \(x=3\) (cruce)</div></div></div><div class="canvas-wrap"><canvas id="ch_R7"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R8 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#6366f1);">R8</div>
+      <div><div class="algo-title">Raíces 8 — Van der Waals para 4 gases (CO₂, Dimetilamina, He, NO)</div>
+      <div class="algo-subtitle">Volumen molar \(V\) a \(T=353\text{ K}\) para \(P=10, 20, 30, 100\text{ atm}\) (\(\varepsilon < 10^{-6}\))</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p>Resolviendo \(F(V) = (P + a/V^2)(V-b) - RT = 0\) con \(R=0.08205,\; T=353\text{ K}\) (Newton-Raphson / Bisección, verificando \(V > b\)):</p>
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>Gas</th><th>a</th><th>b</th><th>P = 10 atm</th><th>P = 20 atm</th><th>P = 30 atm</th><th>P = 100 atm</th></tr>
+          <tr><td>CO₂</td><td>3.5990</td><td>0.04267</td><td>2.813036</td><td>1.362957</td><td>0.878150</td><td>0.179421</td></tr>
+          <tr><td>Dimetilamina</td><td>37.4900</td><td>0.19700</td><td>0.241293</td><td>0.240266</td><td>0.239304</td><td>0.233878</td></tr>
+          <tr><td>He</td><td>0.0341</td><td>0.23700</td><td>3.132359</td><td>1.684313</td><td>1.201696</td><td>0.526280</td></tr>
+          <tr><td>Óxido nítrico</td><td>1.3400</td><td>0.02789</td><td>2.878148</td><td>1.430137</td><td>0.947596</td><td>0.273533</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🧪</div><div><div class="graph-title">Gráfico R8 — Isotermas \(V(P)\) a 353 K para los 4 gases reales</div></div></div><div class="canvas-wrap"><canvas id="ch_R8"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R9 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#10b981);">R9</div>
+      <div><div class="algo-title">Raíces 9 — Factor de fricción turbulento \(f(Re)\) para \(Re \in [5000, 100000]\)</div>
+      <div class="algo-subtitle">Resolución de \(1/f = -0.4 + 1.74\ln(Re\sqrt{f})\) por Bisección</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <div class="table-wrap">
+        <table class="t">
+          <tr><th>Re</th><th>5000</th><th>10000</th><th>20000</th><th>30000</th><th>50000</th><th>75000</th><th>100000</th></tr>
+          <tr class="row-hi"><td>f</td><td>0.081694</td><td>0.074794</td><td>0.068941</td><td>0.065912</td><td>0.062447</td><td>0.059940</td><td>0.058277</td></tr>
+        </table>
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌊</div><div><div class="graph-title">Gráfico R9 — Curva del factor de fricción \(f\) en función de \(Re\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R9"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- R10 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-raices">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#f59e0b);">R10</div>
+      <div><div class="algo-title">Raíces 10 — Equilibrio térmico de barra (Convección + Radiación)</div>
+      <div class="algo-subtitle">\(\pi D h(T-T_s) + \pi D \varepsilon \sigma(T^4 - T_s^4) - I^2 R = 0\) por Newton-Raphson</div></div>
+      <span class="card-tag tag-cyan" style="margin-left:auto;">🌱 Raíces</span>
+    </div>
+    <div class="algo-body">
+      <p>Con \(D=0.1\text{ m},\; h=20,\; \varepsilon=0.8,\; \sigma=5.67\times 10^{-8},\; T_s=299.15\text{ K},\; I^2R=100\text{ W/m}\):</p>
+      <div class="eq-block">
+        $$F(T) = 6.28319(T - 299.15) + 1.42503\times 10^{-8}(T^4 - 299.15^4) - 100 = 0$$
+        $$\text{Newton desde } T_0 = 310\text{ K}: \quad T_1 = 311.7977 \to T_2 = \boldsymbol{311.7943\text{ K}\;(38.64\,^\circ\text{C})}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔥</div><div><div class="graph-title">Gráfico R10 — Balance térmico \(F(T)=0\) y temperatura de equilibrio \(311.79\text{ K}\)</div></div></div><div class="canvas-wrap"><canvas id="ch_R10"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ GUÍA 2: AJUSTE DE FUNCIONES (10 EJERCICIOS) ══════════════════ -->
+
+  <!-- A1 & A2 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#10b981);">A1</div>
+      <div><div class="algo-title">Ajuste 1 — Recta de Cuadrados Mínimos para \((1,3),\;(3,5),\;(5,6)\)</div>
+      <div class="algo-subtitle">Ecuación de la recta, distancias y desvío cuadrático total \(S\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>\(n=3,\; \sum x=9,\; \sum y=14,\; \sum x^2=35,\; \sum xy=48\).</p>
+      <div class="eq-block">
+        $$\begin{cases} 3a_0 + 9a_1 = 14 \\ 9a_0 + 35a_1 = 48 \end{cases} \implies \boldsymbol{y = 2.4167 + 0.75\,x}$$
+        $$\text{Distancias: } (0.1667,\; 0.3333,\; 0.1667) \implies \boldsymbol{S_{\text{lin}} = \frac{1}{6} = 0.1667}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A1 — Recta de ajuste y residuos para \((1,3), (3,5), (5,6)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A1"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A2 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899);">A2</div>
+      <div><div class="algo-title">Ajuste 2 — Modelo Exponencial \(y = N e^{bx}\) vs Lineal para \((1,3),(3,5),(5,6)\)</div>
+      <div class="algo-subtitle">Linealización \(\ln y = \ln N + bx\) y comparación de desvíos</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Linealizando \(Y = \ln y\): \(Y = (1.0986,\; 1.6094,\; 1.7918)\), \(\sum Y = 4.4998\), \(\sum xY = 14.8858\).</p>
+      <div class="eq-block">
+        $$b = 0.173287,\qquad \ln N = 0.98008 \implies N = 2.6647 \implies \boldsymbol{y = 2.6647\,e^{0.1733\,x}}$$
+        $$\hat y = (3.1688,\; 4.4814,\; 6.3377) \implies \boldsymbol{S_{\text{exp}} = 0.4115} > S_{\text{lin}} = 0.1667$$
+      </div>
+      <div class="success-box"><strong>d) Conclusión:</strong> El <strong>modelo lineal</strong> (A1) ajusta mucho mejor (\(S=0.1667\) vs \(S=0.4115\)).</div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A2 — Comparación Recta (\(S=0.167\)) vs Exponencial (\(S=0.412\))</div></div></div><div class="canvas-wrap"><canvas id="ch_A2"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A3 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#6366f1);">A3</div>
+      <div><div class="algo-title">Ajuste 3 — Modelo Potencial \(y = A x^n\) para \((1,1),\;(2,6),\;(3,15)\)</div>
+      <div class="algo-subtitle">Linealización \(\ln y = \ln A + n \ln x\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Tomando \(X=\ln x = (0,\; 0.6931,\; 1.0986)\) y \(Y=\ln y = (0,\; 1.7918,\; 2.7081)\):</p>
+      <div class="eq-block">
+        $$n = 2.47789,\qquad \ln A = 0.02001 \implies A = 1.02021 \implies \boldsymbol{y(x) = 1.0202\,x^{2.4779}}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A3 — Ajuste potencial \(y=1.020\,x^{2.478}\) sobre \((1,1), (2,6), (3,15)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A3"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A4 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#06b6d4);">A4</div>
+      <div><div class="algo-title">Ajuste 4 — Ecuaciones Normales Cuadráticas para \((1,3),(3,5),(5,6),(9,5)\)</div>
+      <div class="algo-subtitle">Sistema 3×3 y solución exacta \(y = -0.125x^2 + 1.5x + 1.625\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <div class="eq-block">
+        $$\begin{pmatrix} 7268 & 882 & 116 \\ 882 & 116 & 18 \\ 116 & 18 & 4 \end{pmatrix}\begin{pmatrix} a \\ b \\ c \end{pmatrix} = \begin{pmatrix} 603 \\ 93 \\ 19 \end{pmatrix} \implies \boldsymbol{y(x) = -0.125\,x^2 + 1.5\,x + 1.625}\quad (S = 0)$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico A4 — Parábola de ajuste exacto sobre los 4 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_A4"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A5 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#10b981,#f59e0b);">A5</div>
+      <div><div class="algo-title">Ajuste 5 — Ley de Hooke en Resorte (\(F = k\,x\), sin ordenada al origen)</div>
+      <div class="algo-subtitle">Minimización directa \(k = \sum(x_i F_i) / \sum x_i^2\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Como el modelo es \(F = kx\) (pasa por el origen), minimizando \(S(k) = \sum (F_i - kx_i)^2 \implies \frac{dS}{dk} = 0\):</p>
+      <div class="eq-block">
+        $$k = \frac{\sum x_i F_i}{\sum x_i^2} = \frac{5\,562\,000}{5\,500} = \boldsymbol{1011.27\text{ kg/s}^2}$$
+        $$\text{b) } F(25) = \boldsymbol{25\,281.82\text{ kg}\cdot\text{cm/s}^2}, \qquad \text{c) } x(70\,000) = \frac{70000}{1011.27} = \boldsymbol{69.22\text{ cm}}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">⚙️</div><div><div class="graph-title">Gráfico A5 — Recta \(F=1011.27\,x\) y estimaciones en 25 cm y 70000</div></div></div><div class="canvas-wrap"><canvas id="ch_A5"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A6 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#f59e0b,#ec4899);">A6</div>
+      <div><div class="algo-title">Ajuste 6 — Crecimiento de Bacterias \(N = N_0 e^{bt}\)</div>
+      <div class="algo-subtitle">Idéntico a EJ.1 del Módulo Barbieri — \(N_0=2.332,\; b=0.0436,\; t(2\text{M})=-3.52\text{ h}\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Linealizando \(\ln N = \ln N_0 + bt\): \(\sum t=75,\; \sum \ln N=7.5053,\; \sum t^2=1375,\; \sum t\ln N=123.4839\).</p>
+      <div class="eq-block">
+        $$\boldsymbol{N(t) = 2.3322\,e^{0.043618\,t}} \implies \text{b) } N(48) = \boldsymbol{18.924\text{ M}}, \quad \text{c) } t(2\text{M}) = \boldsymbol{-3.52\text{ hs}}\text{ (antes de }t=0\text{)}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🦠</div><div><div class="graph-title">Gráfico A6 — Crecimiento exponencial de bacterias</div></div></div><div class="canvas-wrap"><canvas id="ch_A6"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A7 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#f59e0b);">A7</div>
+      <div><div class="algo-title">Ajuste 7 — Caída libre en otro planeta \(d = R t^2\)</div>
+      <div class="algo-subtitle">Idéntico a EJ.8 / 1° Parcial 9,5 — \(g = 3.976\text{ m/s}^2\) (linealizado) / \(4.010\) (directo)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Con linealización Barbieri (\(\ln d = \ln R + 2\ln t\)): \(R = 1.9879 \implies \boldsymbol{g = 3.9759\text{ m/s}^2}\), y \(t(500\text{ m}) = \boldsymbol{15.86\text{ s}}\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🪐</div><div><div class="graph-title">Gráfico A7 — Caída libre \(d = 1.988\,t^2\) vs mediciones</div></div></div><div class="canvas-wrap"><canvas id="ch_A7"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A8 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#f59e0b);">A8</div>
+      <div><div class="algo-title">Ajuste 8 — Combinación lineal general \(y = a(1+2x) + b(1-x)\)</div>
+      <div class="algo-subtitle">Ecuaciones normales con base no polinómica estándar</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Evaluamos \(F_1(x)=1+2x=(3,5,7,9,11)\) y \(F_2(x)=1-x=(0,-1,-2,-3,-4)\) en los 5 puntos \((1,1),(2,3),(3,3),(4,5),(5,5)\):</p>
+      <div class="eq-block">
+        $$\begin{pmatrix} \sum F_1^2 & \sum F_1 F_2 \\ \sum F_1 F_2 & \sum F_2^2 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} \sum F_1 y \\ \sum F_2 y \end{pmatrix} \implies \begin{pmatrix} 285 & -90 \\ -90 & 30 \end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} 139 \\ -44 \end{pmatrix}$$
+        $$\boldsymbol{a = \frac{7}{15} \approx 0.4667,\qquad b = -\frac{1}{15} \approx -0.0667} \implies y(x) = 0.4 + x$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📉</div><div><div class="graph-title">Gráfico A8 — Ajuste \(y = \frac{7}{15}(1+2x) - \frac{1}{15}(1-x) = 0.4 + x\)</div></div></div><div class="canvas-wrap"><canvas id="ch_A8"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A9 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#f59e0b);">A9</div>
+      <div><div class="algo-title">Ajuste 9 — Deducción de Ecuaciones Normales trigonométricas \(\operatorname{sen}(x), \cos(x)\)</div>
+      <div class="algo-subtitle">Modelo armónico \(y(x) = a\operatorname{sen}(x) + b\cos(x)\)</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <p>Minimizando \(S(a,b) = \sum_{i=1}^n [y_i - a\operatorname{sen}(x_i) - b\cos(x_i)]^2\) mediante \(\frac{\partial S}{\partial a}=0\) y \(\frac{\partial S}{\partial b}=0\):</p>
+      <div class="eq-block">
+        $$\begin{cases} a\displaystyle\sum_{i=1}^n \operatorname{sen}^2(x_i) + b\displaystyle\sum_{i=1}^n \operatorname{sen}(x_i)\cos(x_i) = \displaystyle\sum_{i=1}^n y_i\operatorname{sen}(x_i) \\[10pt] a\displaystyle\sum_{i=1}^n \operatorname{sen}(x_i)\cos(x_i) + b\displaystyle\sum_{i=1}^n \cos^2(x_i) = \displaystyle\sum_{i=1}^n y_i\cos(x_i) \end{cases}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">〰️</div><div><div class="graph-title">Gráfico A9 — Ejemplo visual de ajuste armónico \(a\operatorname{sen}(x)+b\cos(x)\) sobre datos con ruido</div></div></div><div class="canvas-wrap"><canvas id="ch_A9"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- A10 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-ajuste">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#f59e0b);">A10</div>
+      <div><div class="algo-title">Ajuste 10 — Teoría clave: grado \(N\) vs cantidad de puntos \(n\)</div>
+      <div class="algo-subtitle">Condición \(N < n-1\), caso \(N=n-1\) y diferencia Ajuste vs Interpolación</div></div>
+      <span class="card-tag tag-high" style="margin-left:auto;">📈 Ajuste</span>
+    </div>
+    <div class="algo-body">
+      <ul>
+        <li><strong>a) Condición:</strong> Debe cumplirse \(\boldsymbol{N \leq n - 1}\) (para un verdadero ajuste con suavizado, \(N < n - 1\)), ya que un polinomio de grado \(N\) tiene \(N+1\) incógnitas y se necesitan al menos \(N+1\) puntos para determinarlo de forma única.</li>
+        <li><strong>b) Si \(N = n - 1\):</strong> El polinomio de cuadrados mínimos coincide exactamente con el <strong>polinomio interpolador único</strong>, pasando por todos los puntos, por lo que el desvío total es \(\boldsymbol{S = 0}\).</li>
+        <li><strong>c) Diferencia fundamental:</strong> La <strong>interpolación</strong> pasa exactamente por todos los datos (para valores exactos sin ruido). <strong>Cuadrados mínimos</strong> busca la tendencia global minimizando \(S\) sin pasar por los puntos (para datos experimentales con error).</li>
+      </ul>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico A10 — Ajuste lineal (\(N=1\)) vs Interpolación (\(N=n-1\)) sobre datos con ruido</div></div></div><div class="canvas-wrap"><canvas id="ch_A10"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ GUÍA 3: INTERPOLACIÓN POLINÓMICA (12 EJERCICIOS) ══════════════════ -->
+
+  <!-- I1 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);">I1</div>
+      <div><div class="algo-title">Interp. 1 — Los 3 métodos + Horner + Agregar 4° punto en \((-2,19),(0,-5),(2,13)\)</div>
+      <div class="algo-subtitle">Coef. Indeterminados · Lagrange · Newton DD · Horner en \(x=1\) · Punto \((4,0)\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <ul>
+        <li><strong>a)</strong> Con 3 puntos, grado único \(n-1 = \boldsymbol{2}\). &nbsp;<strong>b)</strong> Extrapolar en \(x=6\) es riesgoso (el error crece rápido fuera de \([-2,2]\)).</li>
+        <li><strong>c) Coef. Indeterminados:</strong> \(P(x) = ax^2+bx+c \implies c=-5,\; 4a-2b=24,\; 4a+2b=18 \implies \boldsymbol{P(x)=5.25x^2 - 1.5x - 5}\).</li>
+        <li><strong>d) Lagrange:</strong> \(P(x) = 19\frac{x(x-2)}{8} - 5\frac{(x+2)(x-2)}{-4} + 13\frac{(x+2)x}{8} = 5.25x^2 - 1.5x - 5\).</li>
+        <li><strong>e) Newton DD:</strong> \(a_0=19,\; a_1=-12,\; a_2=5.25 \implies P(x) = 19 - 12(x+2) + 5.25(x+2)x\).</li>
+        <li><strong>f–g) Ventajas:</strong> Lagrange evita resolver sistemas lineales; Newton además es <strong>incremental</strong> (agregar puntos no recalcula lo previo).</li>
+        <li><strong>h) Horner en \(x=1\):</strong> \(P(1) = 19 + (1+2)[-12 + (1-0)(5.25)] = 19 + 3[-6.75] = \boldsymbol{-1.25}\) (minimiza multiplicaciones).</li>
+        <li><strong>i) Agregar \((4, 0)\):</strong> Grado 3 con Newton DD: solo se calcula \(a_3 = -1.520833 \implies P_3(x) = P_2(x) - 1.520833(x+2)x(x-2)\).</li>
+      </ul>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔮</div><div><div class="graph-title">Gráfico I1 — \(P_2(x)\) (3 pts) vs \(P_3(x)\) al agregar \((4,0)\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I1"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I2 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">I2</div>
+      <div><div class="algo-title">Interp. 2 — Polinomio de grado 6 (7 puntos) y evaluación en \(x=4\) y \(x=7\)</div>
+      <div class="algo-subtitle">Newton DD + Horner vs Interpolación lineal</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a)</strong> 7 puntos → grado \(\boldsymbol{6}\). <strong>b)</strong> Coeficientes Newton DD: \(a_0=1,\; a_1=2,\; a_2=-0.3333,\; a_3=0.08333,\; a_4=-0.006944,\; a_5=-0.002579,\; a_6=0.000287\).</p>
+      <p><strong>c) Evaluación en \(x=4\) y \(x=7\):</strong></p>
+      <ul>
+        <li>En \(x=4\): \(P_6(4) = \boldsymbol{8.3862}\) vs Lineal \(= 8.5000\) (diferencia \(= 0.1138\)).</li>
+        <li>En \(x=7\): \(P_6(7) = \boldsymbol{9.9312}\) vs Lineal \(= 8.0000\) (diferencia \(= 1.9312\) — mayor curvatura cerca del extremo!).</li>
+      </ul>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico I2 — Polinomio grado 6 vs Lineal y estimaciones en \(x=4\) y \(x=7\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I2"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I3 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#06b6d4);">I3</div>
+      <div><div class="algo-title">Interp. 3 — Lagrange en \((1,1),\;(3,4),\;(5,2),\;(7,10)\) y evaluación en \(x=4\)</div>
+      <div class="algo-subtitle">Comparación de \(P_3(4)=2.6875\) vs Lineal \(= 3.0000\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <div class="eq-block">
+        $$P_3(x) = 1\frac{(x-3)(x-5)(x-7)}{-48} + 4\frac{(x-1)(x-5)(x-7)}{16} + 2\frac{(x-1)(x-3)(x-7)}{-16} + 10\frac{(x-1)(x-3)(x-5)}{48}$$
+        $$P_3(x) = 0.3125x^3 - 3.4375x^2 + 11.1875x - 7.0625 \implies \boldsymbol{P_3(4) = 2.6875}$$
+      </div>
+      <p><strong>b) Comparación:</strong> La interpolación lineal entre \((3,4)\) y \((5,2)\) da \(3.000\) (diferencia \(0.3125\)). El cúbico baja más en \(x=4\) porque tiene en cuenta la subida fuerte hacia \((7,10)\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I3 — Polinomio de Lagrange vs Lineal en \(x=4\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I3"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I4 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#06b6d4);">I4</div>
+      <div><div class="algo-title">Interp. 4 — Newton DD para \((-2,20),(0,0),(2,20),(4,8),(6,12)\) en \(x=1\)</div>
+      <div class="algo-subtitle">Diferencia relativa entre Newton grado 4 y lineal en \(x=1\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a)</strong> Coeficientes DD: \(a_0=20,\; a_1=-10,\; a_2=5,\; a_3=-1.5,\; a_4=0.3125\).</p>
+      <div class="eq-block">
+        $$P_4(x) = 20 - 10(x+2) + 5(x+2)x - 1.5(x+2)x(x-2) + 0.3125(x+2)x(x-2)(x-4)$$
+        $$\text{b) } \boldsymbol{P_4(1) = 12.3125}, \qquad \text{c) } y^{\text{lin}}(1) = 10.000 \implies \boldsymbol{\varepsilon = \frac{|12.3125 - 10|}{10} = 23.13\%}$$
+      </div>
+      <p><strong>d) Observación:</strong> Debido a los cambios bruscos de pendiente en los datos, el polinomio de grado 4 oscila apreciablemente respecto de la recta entre \((0,0)\) y \((2,20)\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I4 — Polinomio Newton grado 4 vs Lineal en \(x=1\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I4"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I5 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#6366f1);">I5</div>
+      <div><div class="algo-title">Interp. 5 — Principal ventaja de los Splines frente a la interpolación polinómica global</div>
+      <div class="algo-subtitle">Eliminación del Fenómeno de Runge manteniendo suavidad \(C^2\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p>La principal ventaja es que los <strong>Splines cúbicos a trozos</strong> utilizan polinomios de <strong>bajo grado (grado 3)</strong> en cada subintervalo, evitando las fuertes oscilaciones en los extremos propias de los polinomios globales de alto grado (<strong>Fenómeno de Runge</strong>), a la vez que garantizan suavidad continua en posición, pendiente y curvatura (\(C^2\)).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I5 — Fenómeno de Runge en \(f(x)=1/(1+25x^2)\): Polinomio global vs Spline</div></div></div><div class="canvas-wrap"><canvas id="ch_I5"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I6 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);">I6</div>
+      <div><div class="algo-title">Interp. 6 — Conteo de ecuaciones e incógnitas: Splines Naturales con 5 puntos</div>
+      <div class="algo-subtitle">4 tramos → 16 parámetros y 16 ecuaciones</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a)</strong> Con \(5\) puntos hay \(4\) subintervalos. Cada spline cúbico tiene 4 coeficientes \((a_i,b_i,c_i,d_i) \implies 4\times 4 = \boldsymbol{16\text{ parámetros}}\).</p>
+      <p><strong>b) Datos necesarios:</strong> los 5 pares \((x_i, y_i)\). <strong>16 ecuaciones:</strong> 8 de interpolación en extremos de cada tramo + 3 de continuidad de \(S'\) en los 3 nodos interiores + 3 de continuidad de \(S''\) en nodos interiores + 2 de frontera natural \(S''(x_0)=S''(x_4)=0\) = <strong>16 ecuaciones ✓</strong>.</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I6 — Distribución de las 16 ecuaciones de un Spline Natural de 5 puntos</div></div></div><div class="canvas-wrap"><canvas id="ch_I6"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I7 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#ec4899);">I7</div>
+      <div><div class="algo-title">Interp. 7 — Conteo de ecuaciones e incógnitas: Método de Hermite con 5 puntos</div>
+      <div class="algo-subtitle">4 tramos independientes → 16 parámetros y 16 ecuaciones locales</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a)</strong> Igual que en Splines, 5 puntos generan 4 tramos cúbicos \(\implies \boldsymbol{16\text{ parámetros}}\).</p>
+      <p><strong>b) Datos necesarios:</strong> los 5 pares \((x_i, y_i)\) <strong>Y las 5 derivadas \(y_i'\)</strong> en cada nodo. <strong>16 ecuaciones:</strong> en cada uno de los 4 tramos se imponen 2 valores de función (\(S_i(x_i)=y_i,\; S_i(x_{i+1})=y_{i+1}\)) y 2 valores de derivada (\(S_i'(x_i)=y_i',\; S_i'(x_{i+1})=y_{i+1}'\)) \(\implies 4\times 4 = 16\) ecuaciones (4 sistemas 4×4 desacoplados).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📊</div><div><div class="graph-title">Gráfico I7 — Distribución de condiciones en Hermite (4 bloques independientes)</div></div></div><div class="canvas-wrap"><canvas id="ch_I7"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I8 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">I8</div>
+      <div><div class="algo-title">Interp. 8 — Propiedad incremental de Newton DD: quitar el último punto</div>
+      <div class="algo-subtitle">Tabla \((2,10),(4,-10),(6,10),(8,-2),(10,2)\) → quitar \((10,2)\) sin recalcular</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a) Con 5 puntos:</strong> Coeficientes DD: \(a_0=10,\; a_1=-10,\; a_2=5,\; a_3=-1.5,\; a_4=0.3125\):</p>
+      <div class="eq-block">
+        $$P_4(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6) + 0.3125(x-2)(x-4)(x-6)(x-8)$$
+      </div>
+      <p><strong>b) Al quitar el último punto \((10,2)\):</strong> Por la estructura incremental de Newton, <strong>basta con eliminar el último término</strong>:</p>
+      <div class="eq-block">
+        $$P_3(x) = 10 - 10(x-2) + 5(x-2)(x-4) - 1.5(x-2)(x-4)(x-6)$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔶</div><div><div class="graph-title">Gráfico I8 — Comparación \(P_4(x)\) (5 puntos) vs \(P_3(x)\) (sin el 5° punto)</div></div></div><div class="canvas-wrap"><canvas id="ch_I8"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I9 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#6366f1,#10b981);">I9</div>
+      <div><div class="algo-title">Interp. 9 — Lagrange en \((1,150),(2,250),(3,200),(4,350)\) para \(t=3.5\)</div>
+      <div class="algo-subtitle">Idéntico a EJ.4 — \(P_3(3.5)=228.125\) vs Lineal \(=275\) (dif. rel. \(17.05\%\))</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <div class="eq-block">
+        $$P_3(t) = 58.3333\,t^3 - 425\,t^2 + 966.6667\,t - 450 \implies \boldsymbol{P_3(3.5) = 228.125}$$
+        $$H^{\text{lin}}(3.5) = 275 \implies \varepsilon_{\text{rel}} = \frac{|228.125 - 275|}{275} = \boldsymbol{17.05\%}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🔷</div><div><div class="graph-title">Gráfico I9 — Polinomio cúbico de Lagrange vs Lineal en \(t=3.5\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I9"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I10 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#06b6d4,#8b5cf6);">I10</div>
+      <div><div class="algo-title">Interp. 10 — Parábola exacta por \((-2,0),\;(0,4),\;(2,0)\)</div>
+      <div class="algo-subtitle">Solución directa: \(f(x) = -x^2 + 4\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p>Por Lagrange (como \(y_0=y_2=0\), solo sobrevive \(L_1(x)\)):</p>
+      <div class="eq-block">
+        $$f(x) = 4\cdot\frac{(x+2)(x-2)}{(0+2)(0-2)} = 4\cdot\frac{x^2-4}{-4} = \boldsymbol{-x^2 + 4}$$
+      </div>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">📈</div><div><div class="graph-title">Gráfico I10 — Parábola \(f(x) = -x^2 + 4\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I10"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I12 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ef4444,#8b5cf6);">I12</div>
+      <div><div class="algo-title">Interp. 12 — Interpolación de Hermite en 3 tramos (\(h=1\)) y \(H(0.5)\)</div>
+      <div class="algo-subtitle">Datos \((0,-8,3),\;(1,-5,7),\;(2,10,23),\;(3,10,51)\)</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a)</strong> En cada tramo \([x_i, x_{i+1}]\) con \(h=1\) y \(u = x - x_i\), el cúbico de Hermite \(H_i(u) = a + bu + cu^2 + du^3\) cumple \(a=y_i,\; b=y_i',\; c=3(y_{i+1}-y_i)-2y_i'-y_{i+1}',\; d=2(y_i-y_{i+1})+y_i'+y_{i+1}'\):</p>
+      <div class="eq-block">
+        $$H_0(x) = -8 + 3x - 4x^2 + 4x^3 \qquad x\in[0,1]$$
+        $$H_1(x) = -5 + 7(x-1) + 8(x-1)^2 \qquad x\in[1,2]$$
+        $$H_2(x) = 10 + 23(x-2) - 97(x-2)^2 + 74(x-2)^3 \qquad x\in[2,3]$$
+      </div>
+      <p><strong>b)</strong> En \(x=0.5\) (tramo \(H_0\)): \(H_0(0.5) = -8 + 1.5 - 1 + 0.5 = \boldsymbol{-7.000}\).</p>
+      <p><strong>c–d) Ventaja:</strong> cada tramo se calcula independientemente y reproduce las pendientes exactas. <strong>Desventaja:</strong> exige conocer \(y_i'\) en todos los nodos y NO garantiza continuidad de \(H''\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I12 — Curva de Hermite por tramos \(H_0, H_1, H_2\) y punto \(H(0.5)=-7\)</div></div></div><div class="canvas-wrap"><canvas id="ch_I12"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- I13 -->
+  <div class="algo-card ex-item g-item" data-gcat="g-interp">
+    <div class="algo-header">
+      <div class="algo-num" style="background:linear-gradient(135deg,#ec4899,#06b6d4);">I13</div>
+      <div><div class="algo-title">Interp. 13 — Spline Cúbico Natural de 7 puntos (\(x = 10 \text{ a } 70\))</div>
+      <div class="algo-subtitle">24 incógnitas/ecuaciones, sistema tridiagonal \(m_i\) y comparación vs grado 6</div></div>
+      <span class="card-tag tag-info" style="margin-left:auto;">🔮 Interpolación</span>
+    </div>
+    <div class="algo-body">
+      <p><strong>a–b)</strong> Cumple interpolación y continuidad \(C^2\); evita las oscilaciones del polinomio de grado 6 (Runge) y elimina los "picos" en los nodos del interpolador lineal.</p>
+      <p><strong>c)</strong> 7 puntos \(\implies 6\) tramos cúbicos \(\implies \boldsymbol{24\text{ incógnitas y }24\text{ ecuaciones}}\) (12 interpolación + 5 \(S'\) + 5 \(S''\) + 2 frontera natural \(m_0=m_6=0\)).</p>
+      <p><strong>d) Solución tridiagonal (\(h=10\)):</strong> \(m = [0,\; -3.22,\; 0.88,\; 0.90,\; -0.28,\; 0.22,\; 0]\).</p>
+      <div class="graph-card"><div class="graph-header"><div class="graph-icon">🌀</div><div><div class="graph-title">Gráfico I13 — Spline Cúbico Natural exacto vs Polinomio grado 6 vs Lineal</div></div></div><div class="canvas-wrap"><canvas id="ch_I13"></canvas></div></div>
+    </div>
+  </div>
+
+</section>
+
 </main>
 
 <footer>
@@ -2149,6 +2814,317 @@ function filterEx(cat, btn){
   });
 }
 
+
+/* ─────────────── LAZY CHART BUILDERS FOR SECTION 4 (32 GUIDES) ─────────────── */
+const LAZY_DONE = {};
+const LAZY_BUILDERS = {
+  ch_R1: () => {
+    const xs = linspace(1.5, 5.5, 120);
+    new Chart(document.getElementById('ch_R1'), { type:'line', data:{ datasets:[
+      {label:'y=x', data:[{x:1.5,y:1.5},{x:5.5,y:5.5}], borderColor:'rgba(255,255,255,0.3)', borderWidth:1.5, pointRadius:0},
+      {label:'g₁=√(x+12) (conv ✓)', data:xs.map(x=>({x,y:Math.sqrt(x+12)})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'g₂=12/(x-1) (div ✗)', data:xs.map(x=>({x,y:12/(x-1)})), borderColor:C.amber, borderDash:[5,3], borderWidth:2, pointRadius:0},
+      {label:'g₃=x²-12 (div ✗)', data:xs.map(x=>({x,y:x*x-12})), borderColor:C.red, borderDash:[4,4], borderWidth:2, pointRadius:0},
+      {label:'Raíz x*=4', type:'scatter', data:[{x:4,y:4}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',1.5,5.5,-2,10) });
+  },
+  ch_R2: () => {
+    new Chart(document.getElementById('ch_R2'), { type:'bar', data:{
+      labels:['10⁻³','10⁻⁴','10⁻⁷','10⁻⁸'],
+      datasets:[{label:'Iteraciones N necesarias en [0,1]', data:[10,14,24,27], backgroundColor:[C.cyan,C.violet,C.purple,C.pink], borderRadius:6}]
+    }, options:{ responsive:true, maintainAspectRatio:false, scales:{y:{beginAtZero:true,title:{display:true,text:'N iteraciones'}}}} });
+  },
+  ch_R3: () => {
+    const xs = linspace(-1.5, 3.5, 180);
+    new Chart(document.getElementById('ch_R3'), { type:'line', data:{ datasets:[
+      {label:'d) (x-2)² (rebota)', data:xs.map(x=>({x,y:(x-2)**2})), borderColor:C.amber, borderWidth:2.4, pointRadius:0},
+      {label:'c) |x| (rebota)', data:xs.map(x=>({x,y:Math.abs(x)})), borderColor:C.cyan, borderWidth:2.2, pointRadius:0},
+      {label:'f) e^x-1 (raíz en 0)', data:xs.filter(x=>x<=2).map(x=>({x,y:Math.exp(x)-1})), borderColor:C.green, borderWidth:2.2, pointRadius:0},
+      {label:'y=0', data:[{x:-1.5,y:0},{x:3.5,y:0}], borderColor:'rgba(255,255,255,0.28)', borderWidth:1, pointRadius:0}
+    ]}, options: baseOpts('x','f(x)',-1.5,3.5,-1.5,6) });
+  },
+  ch_R4: () => {
+    new Chart(document.getElementById('ch_R4'), { type:'line', data:{
+      labels:['n=0','n=1','n=2','n=3'],
+      datasets:[
+        {label:'Error real |xₙ₊₁−1| (Newton)', data:[0.25,0.025,0.000305,0.00000005], borderColor:C.green, backgroundColor:C.greenA, fill:true, borderWidth:2.5, pointRadius:6},
+        {label:'Error sucesivo |xₙ₊₁−xₙ|', data:[0.75,0.225,0.024695,0.000305], borderColor:C.amber, borderDash:[5,3], borderWidth:2, pointRadius:5}
+      ]
+    }, options:{ responsive:true, maintainAspectRatio:false, scales:{y:{type:'logarithmic',title:{display:true,text:'Error (escala log)'}}}} });
+  },
+  ch_R5: () => {
+    const xs = linspace(1.8, 4.1, 120);
+    new Chart(document.getElementById('ch_R5'), { type:'line', data:{ datasets:[
+      {label:'f(x)=x³−9', data:xs.map(x=>({x,y:x**3-9})), borderColor:C.violet, borderWidth:2.5, pointRadius:0},
+      {label:'y=0', data:[{x:1.8,y:0},{x:4.1,y:0}], borderColor:'rgba(255,255,255,0.25)', borderWidth:1, pointRadius:0},
+      {label:'Bisección (3 iters)', type:'scatter', data:[{x:3,y:0},{x:2.5,y:0},{x:2.25,y:0}], pointRadius:7, pointBackgroundColor:C.cyan},
+      {label:'Newton (3 iters)', type:'scatter', data:[{x:2.854,y:0},{x:2.271,y:0},{x:2.096,y:0}], pointRadius:8, pointBackgroundColor:C.green},
+      {label:'Raíz exacta 2.080', type:'scatter', data:[{x:2.0801,y:0}], pointRadius:9, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','f(x)',1.8,4.1,-4,60) });
+  },
+  ch_R6: () => {
+    const xs = linspace(1.8, 4.2, 120);
+    new Chart(document.getElementById('ch_R6'), { type:'line', data:{ datasets:[
+      {label:'f(x)=(x−3)²', data:xs.map(x=>({x,y:(x-3)**2})), borderColor:C.amber, borderWidth:2.8, pointRadius:0},
+      {label:'y=0', data:[{x:1.8,y:0},{x:4.2,y:0}], borderColor:'rgba(255,255,255,0.25)', borderWidth:1, pointRadius:0},
+      {label:'Newton x₀=4→3.5→3.25→3.125', type:'scatter', data:[{x:4,y:1},{x:3.5,y:0.25},{x:3.25,y:0.0625},{x:3.125,y:0.0156}], pointRadius:8, pointBackgroundColor:C.red, pointBorderColor:'#fff', pointBorderWidth:1.5}
+    ]}, options: baseOpts('x','f(x)',1.8,4.2,-0.2,1.6) });
+  },
+  ch_R7: () => {
+    const xs = linspace(-0.8, 3.6, 120);
+    new Chart(document.getElementById('ch_R7'), { type:'line', data:{ datasets:[
+      {label:'f(x)=x³', data:xs.map(x=>({x,y:x**3})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'g(x)=3x²', data:xs.map(x=>({x,y:3*x*x})), borderColor:C.amber, borderWidth:2.5, pointRadius:0},
+      {label:'Intersecciones (0,0) y (3,27)', type:'scatter', data:[{x:0,y:0},{x:3,y:27}], pointRadius:9, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',-0.8,3.6,-2,40) });
+  },
+  ch_R8: () => {
+    new Chart(document.getElementById('ch_R8'), { type:'line', data:{
+      labels:['10 atm','20 atm','30 atm','100 atm'],
+      datasets:[
+        {label:'He', data:[3.132,1.684,1.202,0.526], borderColor:C.cyan, borderWidth:2.5, pointRadius:5},
+        {label:'NO', data:[2.878,1.430,0.948,0.274], borderColor:C.green, borderWidth:2.5, pointRadius:5},
+        {label:'CO₂', data:[2.813,1.363,0.878,0.179], borderColor:C.amber, borderWidth:2.5, pointRadius:5},
+        {label:'Dimetilamina', data:[0.241,0.240,0.239,0.234], borderColor:C.pink, borderWidth:2.5, pointRadius:5}
+      ]
+    }, options:{ responsive:true, maintainAspectRatio:false, scales:{y:{title:{display:true,text:'V [L/mol]'}}}} });
+  },
+  ch_R9: () => {
+    const pts=[{x:5000,y:0.08169},{x:10000,y:0.07479},{x:20000,y:0.06894},{x:30000,y:0.06591},{x:50000,y:0.06245},{x:75000,y:0.05994},{x:100000,y:0.05828}];
+    new Chart(document.getElementById('ch_R9'), { type:'line', data:{ datasets:[
+      {label:'f(Re)', data:pts, borderColor:C.cyan, backgroundColor:C.cyanA, fill:true, borderWidth:2.5, pointRadius:6}
+    ]}, options: baseOpts('Número de Reynolds (Re)','Factor de fricción f',0,105000,0.05,0.09) });
+  },
+  ch_R10: () => {
+    const xs = linspace(295, 325, 100);
+    const ft = T => Math.PI*0.1*20*(T-299.15) + Math.PI*0.1*0.8*5.67e-8*(T**4-299.15**4) - 100;
+    new Chart(document.getElementById('ch_R10'), { type:'line', data:{ datasets:[
+      {label:'F(T) balance térmico', data:xs.map(T=>({x:T,y:ft(T)})), borderColor:C.red, borderWidth:2.5, pointRadius:0},
+      {label:'y=0', data:[{x:295,y:0},{x:325,y:0}], borderColor:'rgba(255,255,255,0.25)', borderWidth:1, pointRadius:0},
+      {label:'T_eq = 311.79 K', type:'scatter', data:[{x:311.794,y:0}], pointRadius:9, pointBackgroundColor:C.green, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('Temperatura T [K]','F(T) [W/m]',295,325) });
+  },
+  ch_A1: () => {
+    const xs = linspace(0, 6, 80);
+    new Chart(document.getElementById('ch_A1'), { type:'line', data:{ datasets:[
+      {label:'y = 2.417 + 0.75x', data:xs.map(x=>({x,y:2.4167+0.75*x})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'Datos', type:'scatter', data:[{x:1,y:3},{x:3,y:5},{x:5,y:6}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0,6,1,8) });
+  },
+  ch_A2: () => {
+    const xs = linspace(0, 6, 80);
+    new Chart(document.getElementById('ch_A2'), { type:'line', data:{ datasets:[
+      {label:'Lineal (S=0.167 ✓)', data:xs.map(x=>({x,y:2.4167+0.75*x})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'Exponencial (S=0.412)', data:xs.map(x=>({x,y:2.6647*Math.exp(0.1733*x)})), borderColor:C.amber, borderDash:[6,3], borderWidth:2.5, pointRadius:0},
+      {label:'Datos', type:'scatter', data:[{x:1,y:3},{x:3,y:5},{x:5,y:6}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0,6,1,8) });
+  },
+  ch_A3: () => {
+    const xs = linspace(0.2, 3.5, 90);
+    new Chart(document.getElementById('ch_A3'), { type:'line', data:{ datasets:[
+      {label:'y = 1.020·x^2.478', data:xs.map(x=>({x,y:1.0202*Math.pow(x,2.4779)})), borderColor:C.violet, borderWidth:2.5, pointRadius:0},
+      {label:'Datos (1,1),(2,6),(3,15)', type:'scatter', data:[{x:1,y:1},{x:2,y:6},{x:3,y:15}], pointRadius:8, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0,3.6,0,22) });
+  },
+  ch_A4: () => {
+    const xs = linspace(0, 10, 100);
+    new Chart(document.getElementById('ch_A4'), { type:'line', data:{ datasets:[
+      {label:'y = −0.125x²+1.5x+1.625', data:xs.map(x=>({x,y:-0.125*x*x+1.5*x+1.625})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'Datos (S=0)', type:'scatter', data:[{x:1,y:3},{x:3,y:5},{x:5,y:6},{x:9,y:5}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0,10,0,8) });
+  },
+  ch_A5: () => {
+    const xs = linspace(0, 75, 80);
+    new Chart(document.getElementById('ch_A5'), { type:'line', data:{ datasets:[
+      {label:'F = 1011.27·x', data:xs.map(x=>({x,y:1011.2727*x})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'Datos resorte', type:'scatter', data:[{x:10,y:11000},{x:20,y:20500},{x:30,y:29500},{x:40,y:40800},{x:50,y:50500}], pointRadius:7, pointBackgroundColor:C.violet, pointBorderColor:'#fff', pointBorderWidth:1.5},
+      {label:'Estimaciones (25cm y 70000)', type:'scatter', data:[{x:25,y:25282},{x:69.22,y:70000}], pointRadius:9, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x [cm]','F [kg·cm/s²]',0,75,0,76000) });
+  },
+  ch_A6: () => {
+    const ts = linspace(-5, 50, 120);
+    new Chart(document.getElementById('ch_A6'), { type:'line', data:{ datasets:[
+      {label:'N(t)=2.332·e^(0.0436t)', data:ts.map(t=>({x:t,y:2.3322*Math.exp(0.043618*t)})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'Datos', type:'scatter', data:[{x:5,y:3},{x:10,y:3.6},{x:15,y:4.4},{x:20,y:5.1},{x:25,y:7.5}], pointRadius:7, pointBackgroundColor:C.violet, pointBorderColor:'#fff', pointBorderWidth:1.5},
+      {label:'t=-3.52h y t=48h', type:'scatter', data:[{x:-3.5225,y:2},{x:48,y:18.924}], pointRadius:8, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('t [hs]','N [millones]',-5,50,0,22) });
+  },
+  ch_A7: () => {
+    const ts = linspace(0, 16.5, 100);
+    new Chart(document.getElementById('ch_A7'), { type:'line', data:{ datasets:[
+      {label:'d = 1.988·t²', data:ts.map(t=>({x:t,y:1.9879*t*t})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'Datos + 500m (15.86s)', type:'scatter', data:[{x:2,y:8},{x:4,y:31},{x:6,y:71},{x:8,y:130},{x:10,y:200},{x:15.86,y:500}], pointRadius:7, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('t [s]','d [m]',0,17,0,540) });
+  },
+  ch_A8: () => {
+    const xs = linspace(0, 6, 80);
+    new Chart(document.getElementById('ch_A8'), { type:'line', data:{ datasets:[
+      {label:'y = 0.4 + x', data:xs.map(x=>({x,y:0.4+x})), borderColor:C.purple, borderWidth:2.5, pointRadius:0},
+      {label:'Datos', type:'scatter', data:[{x:1,y:1},{x:2,y:3},{x:3,y:3},{x:4,y:5},{x:5,y:5}], pointRadius:8, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0,6,0,7) });
+  },
+  ch_A9: () => {
+    const xs = linspace(0, 6.28, 120);
+    const pts = [0.5,1.2,2.1,3.0,4.0,5.1,5.8].map(x=>({x, y:1.8*Math.sin(x)+0.9*Math.cos(x)+((x%1)-0.4)*0.3}));
+    new Chart(document.getElementById('ch_A9'), { type:'line', data:{ datasets:[
+      {label:'a·sen(x)+b·cos(x)', data:xs.map(x=>({x,y:1.8*Math.sin(x)+0.9*Math.cos(x)})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'Datos ejemplo', type:'scatter', data:pts, pointRadius:7, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:1.5}
+    ]}, options: baseOpts('x [rad]','y',0,6.3,-2.5,2.5) });
+  },
+  ch_A10: () => {
+    const pts=[{x:1,y:2.2},{x:2,y:3.8},{x:3,y:4.1},{x:4,y:6.5},{x:5,y:7.1}];
+    const xs=linspace(0.8,5.2,120);
+    new Chart(document.getElementById('ch_A10'), { type:'line', data:{ datasets:[
+      {label:'Ajuste Lineal (N=1 < n-1)', data:xs.map(x=>({x,y:0.99+1.25*x})), borderColor:C.green, borderWidth:2.5, pointRadius:0},
+      {label:'Interpolador (N=n-1, S=0)', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.red, borderDash:[5,3], borderWidth:2, pointRadius:0},
+      {label:'Datos con ruido', type:'scatter', data:pts, pointRadius:7, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0.8,5.2,0,9) });
+  },
+  ch_I1: () => {
+    const xs = linspace(-2.5, 4.5, 140);
+    const p2 = x => 5.25*x*x - 1.5*x - 5;
+    const p3 = x => p2(x) - 1.520833*(x+2)*x*(x-2);
+    new Chart(document.getElementById('ch_I1'), { type:'line', data:{ datasets:[
+      {label:'P₂(x) (3 pts)', data:xs.map(x=>({x,y:p2(x)})), borderColor:C.violet, borderWidth:2.5, pointRadius:0},
+      {label:'P₃(x) (+ punto (4,0))', data:xs.map(x=>({x,y:p3(x)})), borderColor:C.pink, borderDash:[6,3], borderWidth:2.4, pointRadius:0},
+      {label:'Nodos + P₂(1)=-1.25', type:'scatter', data:[{x:-2,y:19},{x:0,y:-5},{x:1,y:-1.25},{x:2,y:13},{x:4,y:0}], pointRadius:7, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',-2.5,4.5,-15,40) });
+  },
+  ch_I2: () => {
+    const pts=[{x:-1,y:1},{x:1,y:5},{x:2,y:6},{x:3,y:7},{x:5,y:10},{x:6,y:11},{x:8,y:5}];
+    const xs=linspace(-1.2,8.2,160);
+    new Chart(document.getElementById('ch_I2'), { type:'line', data:{ datasets:[
+      {label:'P₆(x) Newton', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.purple, borderWidth:2.5, pointRadius:0},
+      {label:'Lineal por tramos', data:pts, borderColor:C.cyan, borderDash:[5,3], borderWidth:1.8, pointRadius:0},
+      {label:'Nodos', type:'scatter', data:pts, pointRadius:6, pointBackgroundColor:C.violet, pointBorderColor:'#fff', pointBorderWidth:1.5},
+      {label:'P₆(4)=8.39 y P₆(7)=9.93', type:'scatter', data:[{x:4,y:8.3862},{x:7,y:9.9312}], pointRadius:9, pointBackgroundColor:C.green, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',-1.2,8.2,0,14) });
+  },
+  ch_I3: () => {
+    const pts=[{x:1,y:1},{x:3,y:4},{x:5,y:2},{x:7,y:10}];
+    const xs=linspace(0.8,7.2,140);
+    new Chart(document.getElementById('ch_I3'), { type:'line', data:{ datasets:[
+      {label:'P₃(x) Lagrange', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'Lineal', data:pts, borderColor:C.amber, borderDash:[5,3], borderWidth:1.8, pointRadius:0},
+      {label:'Nodos + P₃(4)=2.69', type:'scatter', data:[...pts,{x:4,y:2.6875}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',0.8,7.2,0,12) });
+  },
+  ch_I4: () => {
+    const pts=[{x:-2,y:20},{x:0,y:0},{x:2,y:20},{x:4,y:8},{x:6,y:12}];
+    const xs=linspace(-2.2,6.2,160);
+    new Chart(document.getElementById('ch_I4'), { type:'line', data:{ datasets:[
+      {label:'P₄(x) Newton', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.purple, borderWidth:2.5, pointRadius:0},
+      {label:'Lineal', data:pts, borderColor:C.cyan, borderDash:[5,3], borderWidth:1.8, pointRadius:0},
+      {label:'Nodos + P₄(1)=12.31', type:'scatter', data:[...pts,{x:1,y:12.3125}], pointRadius:7, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',-2.2,6.2,-5,28) });
+  },
+  ch_I5: () => {
+    const f = x => 1/(1+25*x*x);
+    const pts = linspace(-1,1,9).map(x=>({x,y:f(x)}));
+    const xs = linspace(-1,1,180);
+    new Chart(document.getElementById('ch_I5'), { type:'line', data:{ datasets:[
+      {label:'f(x)=1/(1+25x²) (≈Spline)', data:xs.map(x=>({x,y:f(x)})), borderColor:C.green, borderWidth:2.6, pointRadius:0},
+      {label:'Polinomio grado 8 (Runge!)', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.red, borderDash:[5,3], borderWidth:2.2, pointRadius:0},
+      {label:'Nodos', type:'scatter', data:pts, pointRadius:6, pointBackgroundColor:C.pink}
+    ]}, options: baseOpts('x','y',-1.05,1.05,-0.5,2.2) });
+  },
+  ch_I6: () => {
+    new Chart(document.getElementById('ch_I6'), { type:'bar', data:{
+      labels:['Interpolación (2×4)','Cont. S\' (n−2)','Cont. S\'\' (n−2)','Frontera Natural'],
+      datasets:[{label:'Cantidad de ecuaciones (Total = 16)', data:[8,3,3,2], backgroundColor:[C.cyan,C.violet,C.pink,C.amber], borderRadius:6}]
+    }, options:{ responsive:true, maintainAspectRatio:false, scales:{y:{beginAtZero:true,max:10}}} });
+  },
+  ch_I7: () => {
+    new Chart(document.getElementById('ch_I7'), { type:'bar', data:{
+      labels:['Tramo 1 (2y+2y\')','Tramo 2 (2y+2y\')','Tramo 3 (2y+2y\')','Tramo 4 (2y+2y\')'],
+      datasets:[{label:'Ecuaciones locales por tramo (Total = 16)', data:[4,4,4,4], backgroundColor:[C.red,C.pink,C.purple,C.violet], borderRadius:6}]
+    }, options:{ responsive:true, maintainAspectRatio:false, scales:{y:{beginAtZero:true,max:6}}} });
+  },
+  ch_I8: () => {
+    const pts5=[{x:2,y:10},{x:4,y:-10},{x:6,y:10},{x:8,y:-2},{x:10,y:2}];
+    const pts4=pts5.slice(0,4);
+    const xs=linspace(1.8,10.2,160);
+    new Chart(document.getElementById('ch_I8'), { type:'line', data:{ datasets:[
+      {label:'P₄(x) (5 pts)', data:xs.map(x=>({x,y:evalLagrange(pts5,x)})), borderColor:C.purple, borderWidth:2.5, pointRadius:0},
+      {label:'P₃(x) (sin (10,2))', data:xs.map(x=>({x,y:evalLagrange(pts4,x)})), borderColor:C.amber, borderDash:[6,3], borderWidth:2.3, pointRadius:0},
+      {label:'Nodos', type:'scatter', data:pts5, pointRadius:7, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',1.8,10.2,-20,40) });
+  },
+  ch_I9: () => {
+    const pts=[{x:1,y:150},{x:2,y:250},{x:3,y:200},{x:4,y:350}];
+    const xs=linspace(0.9,4.1,120);
+    new Chart(document.getElementById('ch_I9'), { type:'line', data:{ datasets:[
+      {label:'P₃(t) Lagrange', data:xs.map(t=>({x:t,y:evalLagrange(pts,t)})), borderColor:C.cyan, borderWidth:2.5, pointRadius:0},
+      {label:'Lineal', data:pts, borderColor:C.amber, borderDash:[5,3], borderWidth:1.8, pointRadius:0},
+      {label:'Nodos + P₃(3.5)=228.1', type:'scatter', data:[...pts,{x:3.5,y:228.125}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('t','H',0.8,4.2,120,380) });
+  },
+  ch_I10: () => {
+    const xs = linspace(-2.5, 2.5, 100);
+    new Chart(document.getElementById('ch_I10'), { type:'line', data:{ datasets:[
+      {label:'f(x)=−x²+4', data:xs.map(x=>({x,y:-x*x+4})), borderColor:C.cyan, borderWidth:2.6, pointRadius:0},
+      {label:'Nodos', type:'scatter', data:[{x:-2,y:0},{x:0,y:4},{x:2,y:0}], pointRadius:8, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',-2.5,2.5,-2,5) });
+  },
+  ch_I12: () => {
+    const h0=x=>-8+3*x-4*x*x+4*x**3;
+    const h1=x=>-5+7*(x-1)+8*(x-1)**2;
+    const h2=x=>10+23*(x-2)-97*(x-2)**2+74*(x-2)**3;
+    new Chart(document.getElementById('ch_I12'), { type:'line', data:{ datasets:[
+      {label:'H₀ [0,1]', data:linspace(0,1,40).map(x=>({x,y:h0(x)})), borderColor:C.cyan, borderWidth:2.6, pointRadius:0},
+      {label:'H₁ [1,2]', data:linspace(1,2,40).map(x=>({x,y:h1(x)})), borderColor:C.green, borderWidth:2.6, pointRadius:0},
+      {label:'H₂ [2,3]', data:linspace(2,3,40).map(x=>({x,y:h2(x)})), borderColor:C.amber, borderWidth:2.6, pointRadius:0},
+      {label:'Nodos + H(0.5)=-7', type:'scatter', data:[{x:0,y:-8},{x:0.5,y:-7},{x:1,y:-5},{x:2,y:10},{x:3,y:10}], pointRadius:7, pointBackgroundColor:C.pink, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','H(x)',-0.1,3.1,-12,18) });
+  },
+  ch_I13: () => {
+    const pts=[{x:10,y:150},{x:20,y:300},{x:30,y:250},{x:40,y:220},{x:50,y:260},{x:60,y:300},{x:70,y:350}];
+    const sc=[[150,20.3667,0,-0.053667],[300,4.2667,-1.61,0.068333],[250,-7.4333,0.44,0.000333],[220,1.4667,0.45,-0.019667],[260,4.5667,-0.14,0.008333],[300,4.2667,0.11,-0.003667]];
+    const spPts=[];
+    for(let i=0;i<6;i++){
+      const x0=10*(i+1), [a,b,c,d]=sc[i];
+      linspace(x0,x0+10,25).forEach(x=>{ const u=x-x0; spPts.push({x,y:a+b*u+c*u*u+d*u**3}); });
+    }
+    const xs=linspace(10,70,150);
+    new Chart(document.getElementById('ch_I13'), { type:'line', data:{ datasets:[
+      {label:'Spline Cúbico Natural', data:spPts, borderColor:C.pink, borderWidth:2.8, pointRadius:0},
+      {label:'Polinomio grado 6 (Runge)', data:xs.map(x=>({x,y:evalLagrange(pts,x)})), borderColor:C.red, borderDash:[6,3], borderWidth:2, pointRadius:0},
+      {label:'Lineal', data:pts, borderColor:C.cyan, borderDash:[3,3], borderWidth:1.5, pointRadius:0},
+      {label:'Nodos', type:'scatter', data:pts, pointRadius:7, pointBackgroundColor:C.amber, pointBorderColor:'#fff', pointBorderWidth:2}
+    ]}, options: baseOpts('x','y',8,72,100,450) });
+  }
+};
+
+function ensureLazyCharts(container){
+  container.querySelectorAll('canvas[id^="ch_"]').forEach(cv => {
+    if(!LAZY_DONE[cv.id] && LAZY_BUILDERS[cv.id]){
+      LAZY_DONE[cv.id] = true;
+      LAZY_BUILDERS[cv.id]();
+    }
+  });
+}
+
+function filterGuide(cat, btn){
+  btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.g-item').forEach(el=>{
+    if(cat==='all' || el.dataset.gcat === cat) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  });
+}
+
+function toggleAllGuides(open){
+  document.querySelectorAll('.g-item:not(.hidden)').forEach(card => {
+    const hdr = card.querySelector(':scope > .algo-header');
+    const body = card.querySelector(':scope > .algo-body');
+    if(!hdr || !body) return;
+    body.classList.toggle('collapsed', !open);
+    hdr.classList.toggle('open', open);
+    if(open) ensureLazyCharts(body);
+  });
+  if(open) resizeVisibleCharts();
+}
+
 /* ─────────────── LIGHTBOX FOR REAL EXAM SCREENSHOTS ─────────────── */
 function openLightbox(src, caption){
   const lb = document.getElementById('imgLightbox');
@@ -2222,7 +3198,7 @@ function initAccordions(){
       const opening = body.classList.contains('collapsed');
       body.classList.toggle('collapsed', !opening);
       hdr.classList.toggle('open', opening);
-      if(opening) resizeVisibleCharts();
+      if(opening){ ensureLazyCharts(body); resizeVisibleCharts(); }
     });
   });
 }
