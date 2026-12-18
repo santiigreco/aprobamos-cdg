@@ -19,6 +19,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
+import LivePresenceBadge from './LivePresenceBadge';
 import { formatVisits } from '../utils/visits.js';
 
 function getArgentinaDateKey(offsetDays = 0) {
@@ -415,7 +416,7 @@ function DeviceDonutChart({ devices }) {
   );
 }
 
-export default function AdminDashboard({ subjects, visitStats, onRefresh, onClose }) {
+export default function AdminDashboard({ subjects, visitStats, presence = null, onRefresh, onClose }) {
   const [rangeDays, setRangeDays] = useState(14);
   const [refreshing, setRefreshing] = useState(false);
   const [useDemo, setUseDemo] = useState(false);
@@ -556,6 +557,10 @@ export default function AdminDashboard({ subjects, visitStats, onRefresh, onClos
           <span className="admin-secret-pill">
             <ShieldCheck size={14} /> Panel Interno · Métricas
           </span>
+          <LivePresenceBadge
+            count={useDemo ? 14 : presence?.online}
+            variant="admin"
+          />
         </div>
 
         <div className="admin-topbar-actions">

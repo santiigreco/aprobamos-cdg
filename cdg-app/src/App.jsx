@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { SUBJECTS, getGuideById, getSubjectById } from './data/subjects.js';
 import { fetchVisits, trackAndFetchVisits } from './utils/visits.js';
+import { fetchPresence, sendPresenceHeartbeat, sendPresenceLeave } from './utils/presence.js';
 import Dashboard from './components/Dashboard';
 import { ArrowLeft } from 'lucide-react';
 
@@ -11,6 +12,7 @@ const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const ADMIN_ROUTE_SLUG = '_metrics';
 const SECRET_TAP_COUNT = 5;
 const SECRET_TAP_WINDOW_MS = 2500;
+const PRESENCE_HEARTBEAT_MS = 75_000;
 
 /**
  * Parsea rutas hash del estilo `#/`, `#/<subjectId>`, `#/<subjectId>/<guideId>` y `#/_metrics`.
@@ -46,6 +48,7 @@ function parseHashRoute(hash) {
 function App() {
   const [route, setRoute] = useState(() => parseHashRoute(window.location.hash));
   const [visitStats, setVisitStats] = useState(null);
+  const [presence, setPresence] = useState(null);
   const tapStateRef = useRef({ count: 0, lastTap: 0 });
 
   useEffect(() => {
@@ -151,11 +154,57 @@ function App() {
   }, [route.isAdmin, activeSubjectId, activeGuideId]);
 
   const handleRefreshVisits = useCallback(async () => {
-    const stats = await fetchVisits();
+    const [stats, live] = await Promise.all([fetchVisits(), fetchPresence()]);
     if (stats) {
       setVisitStats(stats);
     }
+    if (live) {
+      setPresence(live);
+    }
   }, []);
+
+  // Presencia en vivo ("Estudiando ahora")
+  useEffect(() => {
+    let cancelled = false;
+
+    const ping = () => {
+      if (document.visibilityState === 'hidden') return;
+      const req = route.isAdmin
+        ? fetchPresence()
+        : sendPresenceHeartbeat({ subjectId: activeSubjectId });
+      req.then((live) => {
+        if (!cancelled && live) {
+          setPresence(live);
+        }
+      });
+    };
+
+    ping();
+    const intervalId = window.setInterval(ping, PRESENCE_HEARTBEAT_MS);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        ping();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [route.isAdmin, activeSubjectId]);
+
+  useEffect(() => {
+    const handlePageHide = () => {
+      if (!route.isAdmin) {
+        sendPresenceLeave();
+      }
+    };
+    window.addEventListener('pagehide', handlePageHide);
+    return () => window.removeEventListener('pagehide', handlePageHide);
+  }, [route.isAdmin]);
 
   const isAdminView = route.isAdmin;
   const isDashboard = !isAdminView && !currentSubject;
@@ -208,7 +257,7 @@ function App() {
 
       {/* ── VISTAS ── */}
       {isDashboard && (
-        <Dashboard subjects={SUBJECTS} visitStats={visitStats} />
+        <Dashboard subjects={SUBJECTS} visitStats={visitStats} presence={presence} />
       )}
 
       {isAdminView && (
@@ -216,6 +265,7 @@ function App() {
           <AdminDashboard
             subjects={SUBJECTS}
             visitStats={visitStats}
+            presence={presence}
             onRefresh={handleRefreshVisits}
             onClose={() => navigateTo('/')}
           />
@@ -225,7 +275,7 @@ function App() {
       {currentSubject && (
         <Suspense fallback={<div className="text-center mt-8" style={{ color: 'var(--text-secondary)' }}>Cargando...</div>}>
           {isSubjectHub && (
-            <SubjectHub subject={currentSubject} visitStats={visitStats} />
+            <SubjectHub subject={currentSubject} visitStats={visitStats} presence={presence} />
           )}
 
           {isHtmlGuide && (

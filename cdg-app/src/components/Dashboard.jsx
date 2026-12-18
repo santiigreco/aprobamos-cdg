@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog, Layers } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
 import VisitBadge from './VisitBadge';
+import LivePresenceBadge from './LivePresenceBadge';
 
 const ICON_MAP = {
   BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog,
@@ -85,20 +86,26 @@ function summarizeAuthors(subjects) {
     .sort((a, b) => b.count - a.count || a.author.localeCompare(b.author));
 }
 
-export default function Dashboard({ subjects, visitStats = null }) {
+export default function Dashboard({ subjects, visitStats = null, presence = null }) {
   const authors = useMemo(() => summarizeAuthors(subjects), [subjects]);
   const levelGroups = useMemo(() => groupSubjectsByLevel(subjects), [subjects]);
+  const hasHeroBadges = Boolean(visitStats || (presence && presence.online > 0));
 
   return (
     <div className="animate-fade-in">
       <div className="text-center mb-4">
         <h1 className="title" style={{ fontSize: '2.5rem' }}>¿Qué hacemos hoy?</h1>
-        <p className="subtitle" style={{ marginBottom: visitStats ? '1rem' : undefined }}>
+        <p className="subtitle" style={{ marginBottom: hasHeroBadges ? '1rem' : undefined }}>
           Elegí una materia para comenzar tu sesión de estudio.
         </p>
-        {visitStats && (
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
-            <VisitBadge count={visitStats.total} variant="hero" totalLabel />
+        {hasHeroBadges && (
+          <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.5rem' }}>
+            {presence && presence.online > 0 && (
+              <LivePresenceBadge count={presence.online} variant="hero" />
+            )}
+            {visitStats && (
+              <VisitBadge count={visitStats.total} variant="hero" totalLabel />
+            )}
           </div>
         )}
       </div>
@@ -181,6 +188,12 @@ export default function Dashboard({ subjects, visitStats = null }) {
                     {visitStats && (
                       <VisitBadge
                         count={visitStats.subjects?.[subject.id] ?? 0}
+                        variant="compact"
+                      />
+                    )}
+                    {presence?.bySubject?.[subject.id] > 0 && (
+                      <LivePresenceBadge
+                        count={presence.bySubject[subject.id]}
                         variant="compact"
                       />
                     )}

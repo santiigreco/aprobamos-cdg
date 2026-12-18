@@ -422,6 +422,73 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid rgba(148, 163, 184, 0.16);
 }
 
+/* Live Presence Badge */
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+  flex-shrink: 0;
+  animation: livePulse 2s infinite;
+}
+
+.live-badge__value {
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+.live-badge__label {
+  font-weight: 500;
+}
+
+.live-badge--hero {
+  padding: 0.42rem 1rem;
+  font-size: 0.85rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.live-badge--header,
+.live-badge--admin {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.live-badge--compact {
+  padding: 0.3rem 0.72rem;
+  font-size: 0.78rem;
+}
+
+.live-badge--compact .live-dot {
+  width: 7px;
+  height: 7px;
+}
+
 /* Admin Metrics Panel */
 .admin-page {
   display: flex;
