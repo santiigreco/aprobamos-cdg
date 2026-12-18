@@ -31,7 +31,28 @@ function saveCountedSession(state) {
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignorar si sessionStorage no está disponible (modo privado estricto, etc.)
+    // Ignorar si sessionStorage no está disponible
+  }
+}
+
+function detectReferrerSource() {
+  try {
+    const ref = document.referrer;
+    if (!ref) return 'directo';
+    const url = new URL(ref);
+    if (url.hostname === window.location.hostname) return 'directo';
+
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+    if (host.includes('google.')) return 'google';
+    if (host.includes('whatsapp') || host === 'wa.me') return 'whatsapp';
+    if (host.includes('instagram')) return 'instagram';
+    if (host.includes('t.co') || host.includes('twitter') || host === 'x.com') return 'x-twitter';
+    if (host.includes('github')) return 'github';
+    if (host.includes('campus') || host.includes('utn.edu.ar')) return 'campus-utn';
+    if (host.includes('telegram') || host === 't.me') return 'telegram';
+    return host.slice(0, 40).replace(/[^a-z0-9._-]/g, '') || 'otro';
+  } catch {
+    return 'directo';
   }
 }
 
@@ -43,7 +64,31 @@ function normalizeResponse(data) {
     total: data.total,
     subjects: data.subjects && typeof data.subjects === 'object' ? data.subjects : {},
     guides: data.guides && typeof data.guides === 'object' ? data.guides : {},
+    daily: data.daily && typeof data.daily === 'object' ? data.daily : {},
+    hourly: Array.isArray(data.hourly) && data.hourly.length === 24 ? data.hourly : Array(24).fill(0),
+    devices: data.devices && typeof data.devices === 'object'
+      ? {
+          desktop: Number(data.devices.desktop) || 0,
+          mobile: Number(data.devices.mobile) || 0,
+          tablet: Number(data.devices.tablet) || 0,
+        }
+      : { desktop: 0, mobile: 0, tablet: 0 },
+    referrers: data.referrers && typeof data.referrers === 'object' ? data.referrers : {},
+    recent: Array.isArray(data.recent) ? data.recent : [],
   };
+}
+
+/**
+ * Obtiene las métricas actuales sin incrementar contadores (ideal para el panel admin).
+ */
+export async function fetchVisits() {
+  try {
+    const response = await fetch(ENDPOINT, { method: 'GET' });
+    if (!response.ok) return null;
+    return normalizeResponse(await response.json());
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -52,7 +97,6 @@ function normalizeResponse(data) {
  * Falla de forma silenciosa en entorno local sin Netlify Dev.
  *
  * @param {{ subjectId?: string | null, guideId?: string | null }} params
- * @returns {Promise<{ total: number, subjects: Record<string, number>, guides: Record<string, number> } | null>}
  */
 export async function trackAndFetchVisits({ subjectId = null, guideId = null } = {}) {
   const counted = readCountedSession();
@@ -73,6 +117,7 @@ export async function trackAndFetchVisits({ subjectId = null, guideId = null } =
             incrementSite,
             subjectId: subjectToCount,
             guideKey: guideToCount,
+            referrer: incrementSite ? detectReferrerSource() : undefined,
           }),
         }
       : {

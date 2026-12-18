@@ -1,22 +1,27 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { SUBJECTS, getGuideById, getSubjectById } from './data/subjects.js';
-import { trackAndFetchVisits } from './utils/visits.js';
+import { fetchVisits, trackAndFetchVisits } from './utils/visits.js';
 import Dashboard from './components/Dashboard';
 import { ArrowLeft } from 'lucide-react';
 
 const SubjectHub = lazy(() => import('./components/SubjectHub'));
 const HtmlGuide = lazy(() => import('./components/HtmlGuide'));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+
+const ADMIN_ROUTE_SLUG = '_metrics';
+const SECRET_TAP_COUNT = 5;
+const SECRET_TAP_WINDOW_MS = 2500;
 
 /**
- * Parsea rutas hash del estilo `#/`, `#/<subjectId>` y `#/<subjectId>/<guideId>`.
+ * Parsea rutas hash del estilo `#/`, `#/<subjectId>`, `#/<subjectId>/<guideId>` y `#/_metrics`.
  * @param {string} hash
- * @returns {{ subjectId: string|null, guideId: string|null }}
+ * @returns {{ subjectId: string|null, guideId: string|null, isAdmin: boolean }}
  */
 function parseHashRoute(hash) {
   const raw = hash.replace(/^#\/?/, '').trim();
-  if (!raw) return { subjectId: null, guideId: null };
+  if (!raw) return { subjectId: null, guideId: null, isAdmin: false };
 
-  const [subjectId, guideId] = raw
+  const [first, second] = raw
     .split('/')
     .filter(Boolean)
     .map((segment) => {
@@ -27,15 +32,21 @@ function parseHashRoute(hash) {
       }
     });
 
+  if (first === ADMIN_ROUTE_SLUG) {
+    return { subjectId: null, guideId: null, isAdmin: true };
+  }
+
   return {
-    subjectId: subjectId || null,
-    guideId: guideId || null,
+    subjectId: first || null,
+    guideId: second || null,
+    isAdmin: false,
   };
 }
 
 function App() {
   const [route, setRoute] = useState(() => parseHashRoute(window.location.hash));
   const [visitStats, setVisitStats] = useState(null);
+  const tapStateRef = useRef({ count: 0, lastTap: 0 });
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -47,7 +58,45 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const currentSubject = route.subjectId ? getSubjectById(route.subjectId) : null;
+  const navigateTo = useCallback((path) => {
+    const targetHash = path.startsWith('#') ? path : `#${path}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+  }, []);
+
+  // Atajo secreto de teclado: Ctrl + Shift + M abre/cierra el panel de métricas
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'm') {
+        e.preventDefault();
+        navigateTo(route.isAdmin ? '/' : `/${ADMIN_ROUTE_SLUG}`);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [navigateTo, route.isAdmin]);
+
+  // Truco secreto en desktop y celular: 5 toques rápidos en el emoji 🎯 del título
+  const handleSecretEmojiTap = () => {
+    const now = Date.now();
+    const state = tapStateRef.current;
+    if (now - state.lastTap > SECRET_TAP_WINDOW_MS) {
+      state.count = 1;
+    } else {
+      state.count += 1;
+    }
+    state.lastTap = now;
+
+    if (state.count >= SECRET_TAP_COUNT) {
+      state.count = 0;
+      navigateTo(`/${ADMIN_ROUTE_SLUG}`);
+    }
+  };
+
+  const currentSubject = !route.isAdmin && route.subjectId
+    ? getSubjectById(route.subjectId)
+    : null;
   const matchedGuide = currentSubject && route.guideId
     ? getGuideById(currentSubject, route.guideId)
     : null;
@@ -55,6 +104,7 @@ function App() {
 
   // Normaliza URLs inválidas o guías aún no disponibles sin ensuciar el historial.
   useEffect(() => {
+    if (route.isAdmin) return;
     if (route.subjectId && !currentSubject) {
       window.location.replace('#/');
       return;
@@ -62,17 +112,19 @@ function App() {
     if (currentSubject && route.guideId && !activeGuide) {
       window.location.replace(`#/${currentSubject.id}`);
     }
-  }, [route.subjectId, route.guideId, currentSubject, activeGuide]);
+  }, [route.isAdmin, route.subjectId, route.guideId, currentSubject, activeGuide]);
 
   useEffect(() => {
-    if (activeGuide && currentSubject) {
+    if (route.isAdmin) {
+      document.title = 'Métricas · Aprobamos UTN';
+    } else if (activeGuide && currentSubject) {
       document.title = `${activeGuide.title} · ${currentSubject.shortName} — Aprobamos UTN`;
     } else if (currentSubject) {
       document.title = `${currentSubject.shortName} — Aprobamos UTN`;
     } else {
       document.title = 'Aprobamos UTN';
     }
-  }, [currentSubject, activeGuide]);
+  }, [route.isAdmin, currentSubject, activeGuide]);
 
   const activeSubjectId = currentSubject?.id ?? null;
   const activeGuideId = activeGuide?.id ?? null;
@@ -80,10 +132,14 @@ function App() {
   useEffect(() => {
     let cancelled = false;
 
-    trackAndFetchVisits({
-      subjectId: activeSubjectId,
-      guideId: activeGuideId,
-    }).then((stats) => {
+    const loader = route.isAdmin
+      ? fetchVisits()
+      : trackAndFetchVisits({
+          subjectId: activeSubjectId,
+          guideId: activeGuideId,
+        });
+
+    loader.then((stats) => {
       if (!cancelled && stats) {
         setVisitStats(stats);
       }
@@ -92,23 +148,24 @@ function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeSubjectId, activeGuideId]);
+  }, [route.isAdmin, activeSubjectId, activeGuideId]);
 
-  const navigateTo = (path) => {
-    const targetHash = path.startsWith('#') ? path : `#${path}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
+  const handleRefreshVisits = useCallback(async () => {
+    const stats = await fetchVisits();
+    if (stats) {
+      setVisitStats(stats);
     }
-  };
+  }, []);
 
-  const isDashboard = !currentSubject;
-  const isSubjectHub = Boolean(currentSubject && !activeGuide);
-  const isHtmlGuide = Boolean(currentSubject && activeGuide);
+  const isAdminView = route.isAdmin;
+  const isDashboard = !isAdminView && !currentSubject;
+  const isSubjectHub = Boolean(!isAdminView && currentSubject && !activeGuide);
+  const isHtmlGuide = Boolean(!isAdminView && currentSubject && activeGuide);
 
   return (
     <div className="app-container">
-      {/* ── NAVBAR (oculto en vistas directas que usan pantalla completa) ── */}
-      {!isHtmlGuide && (
+      {/* ── NAVBAR (oculto en vistas fullscreen y panel admin) ── */}
+      {!isHtmlGuide && !isAdminView && (
         <nav className="navbar animate-fade-in">
           <div className="flex align-center gap-4">
             {isSubjectHub && (
@@ -122,9 +179,15 @@ function App() {
             )}
             <h2 className="title" style={{ fontSize: '1.5rem', marginBottom: 0 }}>
               {currentSubject ? (
-                <>{currentSubject.shortName} — Aprobamos UTN <span className="emoji">🎯</span></>
+                <>
+                  {currentSubject.shortName} — Aprobamos UTN{' '}
+                  <span className="emoji" onClick={handleSecretEmojiTap}>🎯</span>
+                </>
               ) : (
-                <>Aprobamos UTN <span className="emoji">🎯</span></>
+                <>
+                  Aprobamos UTN{' '}
+                  <span className="emoji" onClick={handleSecretEmojiTap}>🎯</span>
+                </>
               )}
             </h2>
           </div>
@@ -146,6 +209,17 @@ function App() {
       {/* ── VISTAS ── */}
       {isDashboard && (
         <Dashboard subjects={SUBJECTS} visitStats={visitStats} />
+      )}
+
+      {isAdminView && (
+        <Suspense fallback={<div className="text-center mt-8" style={{ color: 'var(--text-secondary)' }}>Cargando métricas...</div>}>
+          <AdminDashboard
+            subjects={SUBJECTS}
+            visitStats={visitStats}
+            onRefresh={handleRefreshVisits}
+            onClose={() => navigateTo('/')}
+          />
+        </Suspense>
       )}
 
       {currentSubject && (
