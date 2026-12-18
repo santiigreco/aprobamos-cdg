@@ -239,6 +239,25 @@ export const SUBJECTS = [
   },
 
   {
+    id: 'estatica-resistencia-materiales',
+    name: 'Estática y Resistencia de los Materiales',
+    shortName: 'EyRM',
+    level: 3,
+    description: 'Guías de estudio interactivo.',
+    color: '#4c6ef5',
+    accentColor: '#7048e8',
+    icon: 'BookOpen',
+    guides: [
+      {
+        id: 'final',
+        title: 'FINAL ESTÁTICA',
+        author: 'B.R.',
+        description: 'Guía para el final: práctica por tema (diagramas, reticulados, geometría de masas, axil, torsión, flexión, pandeo y selección de secciones) con los enunciados de finales 2023 a 2026, teoría de 12 temas con preguntas unificadas, V/F, flashcards y marcas Lo sé / Repasar / No lo sé.',
+        htmlFile: './estatica-resistencia-materiales-final.html'
+      }
+    ]
+  },
+  {
     id: 'instalaciones-industriales',
     name: 'Instalaciones Industriales',
     shortName: 'II',
