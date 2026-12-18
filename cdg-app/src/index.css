@@ -371,3 +371,53 @@ h1, h2, h3, h4, h5, h6 {
   opacity: 0.8;
   white-space: nowrap;
 }
+
+/* Visit Counter Badges */
+.visit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-badge__value {
+  font-weight: 700;
+}
+
+.visit-badge__label {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.visit-badge--hero {
+  padding: 0.42rem 1rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(139, 92, 246, 0.14));
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.visit-badge--hero svg {
+  color: #93c5fd;
+}
+
+.visit-badge--header {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.visit-badge--compact {
+  padding: 0.3rem 0.72rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { Award, BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog, Layers } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
+import VisitBadge from './VisitBadge';
 
 const ICON_MAP = {
   BookOpen, Brain, Globe, Wrench, FlaskConical, Cpu, BarChart3, Package, Zap, Droplets, Cog,
@@ -84,7 +85,7 @@ function summarizeAuthors(subjects) {
     .sort((a, b) => b.count - a.count || a.author.localeCompare(b.author));
 }
 
-export default function Dashboard({ subjects }) {
+export default function Dashboard({ subjects, visitStats = null }) {
   const authors = useMemo(() => summarizeAuthors(subjects), [subjects]);
   const levelGroups = useMemo(() => groupSubjectsByLevel(subjects), [subjects]);
 
@@ -92,7 +93,14 @@ export default function Dashboard({ subjects }) {
     <div className="animate-fade-in">
       <div className="text-center mb-4">
         <h1 className="title" style={{ fontSize: '2.5rem' }}>¿Qué hacemos hoy?</h1>
-        <p className="subtitle">Elegí una materia para comenzar tu sesión de estudio.</p>
+        <p className="subtitle" style={{ marginBottom: visitStats ? '1rem' : undefined }}>
+          Elegí una materia para comenzar tu sesión de estudio.
+        </p>
+        {visitStats && (
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
+            <VisitBadge count={visitStats.total} variant="hero" totalLabel />
+          </div>
+        )}
       </div>
 
       {levelGroups.map((group) => (
@@ -148,17 +156,34 @@ export default function Dashboard({ subjects }) {
 
                   <div
                     style={{
-                      marginTop: '1rem',
-                      padding: '0.35rem 1rem',
-                      borderRadius: '999px',
-                      background: `${subject.color}33`,
-                      color: subject.color,
-                      fontSize: '0.85rem',
-                      fontWeight: 600,
-                      letterSpacing: '0.04em',
+                      marginTop: 'auto',
+                      paddingTop: '0.75rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexWrap: 'wrap',
+                      gap: '0.5rem',
                     }}
                   >
-                    {subject.shortName}
+                    <div
+                      style={{
+                        padding: '0.35rem 1rem',
+                        borderRadius: '999px',
+                        background: `${subject.color}33`,
+                        color: subject.color,
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        letterSpacing: '0.04em',
+                      }}
+                    >
+                      {subject.shortName}
+                    </div>
+                    {visitStats && (
+                      <VisitBadge
+                        count={visitStats.subjects?.[subject.id] ?? 0}
+                        variant="compact"
+                      />
+                    )}
                   </div>
                 </a>
               );

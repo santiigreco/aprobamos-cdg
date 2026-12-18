@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { SUBJECTS, getGuideById, getSubjectById } from './data/subjects.js';
+import { trackAndFetchVisits } from './utils/visits.js';
 import Dashboard from './components/Dashboard';
 import { ArrowLeft } from 'lucide-react';
 
@@ -34,6 +35,7 @@ function parseHashRoute(hash) {
 
 function App() {
   const [route, setRoute] = useState(() => parseHashRoute(window.location.hash));
+  const [visitStats, setVisitStats] = useState(null);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -71,6 +73,26 @@ function App() {
       document.title = 'Aprobamos UTN';
     }
   }, [currentSubject, activeGuide]);
+
+  const activeSubjectId = currentSubject?.id ?? null;
+  const activeGuideId = activeGuide?.id ?? null;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    trackAndFetchVisits({
+      subjectId: activeSubjectId,
+      guideId: activeGuideId,
+    }).then((stats) => {
+      if (!cancelled && stats) {
+        setVisitStats(stats);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSubjectId, activeGuideId]);
 
   const navigateTo = (path) => {
     const targetHash = path.startsWith('#') ? path : `#${path}`;
@@ -123,13 +145,13 @@ function App() {
 
       {/* ── VISTAS ── */}
       {isDashboard && (
-        <Dashboard subjects={SUBJECTS} />
+        <Dashboard subjects={SUBJECTS} visitStats={visitStats} />
       )}
 
       {currentSubject && (
         <Suspense fallback={<div className="text-center mt-8" style={{ color: 'var(--text-secondary)' }}>Cargando...</div>}>
           {isSubjectHub && (
-            <SubjectHub subject={currentSubject} />
+            <SubjectHub subject={currentSubject} visitStats={visitStats} />
           )}
 
           {isHtmlGuide && (

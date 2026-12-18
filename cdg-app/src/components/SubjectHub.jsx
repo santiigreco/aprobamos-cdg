@@ -1,12 +1,13 @@
 import React from 'react';
 import { BookOpen, Brain, FileText, Globe, Wrench, Package, Cpu, ArrowRight, Zap, Droplets, Cog } from 'lucide-react';
 import AuthorBadge from './AuthorBadge';
+import VisitBadge from './VisitBadge';
 
 const ICON_MAP = {
   BookOpen, Brain, Globe, Wrench, Package, FileText, Cpu, Zap, Droplets, Cog
 };
 
-export default function SubjectHub({ subject }) {
+export default function SubjectHub({ subject, visitStats = null }) {
   return (
     <div className="animate-fade-in pb-8">
       <div className="text-center mb-4">
@@ -14,18 +15,34 @@ export default function SubjectHub({ subject }) {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            background: `${subject.color}22`,
-            border: `1px solid ${subject.color}44`,
-            color: subject.color,
-            padding: '0.35rem 1.1rem',
-            borderRadius: '999px',
-            fontSize: '0.85rem',
-            fontWeight: 600,
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '0.6rem',
             marginBottom: '1rem',
-            letterSpacing: '0.04em',
           }}
         >
-          {subject.shortName}
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              background: `${subject.color}22`,
+              border: `1px solid ${subject.color}44`,
+              color: subject.color,
+              padding: '0.35rem 1.1rem',
+              borderRadius: '999px',
+              fontSize: '0.85rem',
+              fontWeight: 600,
+              letterSpacing: '0.04em',
+            }}
+          >
+            {subject.shortName}
+          </div>
+          {visitStats && (
+            <VisitBadge
+              count={visitStats.subjects?.[subject.id] ?? 0}
+              variant="header"
+            />
+          )}
         </div>
         <h1 className="title" style={{ fontSize: '2.5rem' }}>{subject.name}</h1>
         <p className="subtitle">Seleccioná la guía que querés estudiar</p>
@@ -78,18 +95,33 @@ export default function SubjectHub({ subject }) {
                 style={{
                   marginTop: 'auto',
                   display: 'flex',
+                  flexDirection: 'column',
                   alignItems: 'center',
-                  gap: '0.5rem',
-                  color: isAvailable ? subject.color : 'var(--text-secondary)',
-                  fontWeight: 600,
-                  fontSize: '0.9rem'
+                  gap: '0.75rem',
                 }}
               >
-                {isAvailable ? (
-                  <>Abrir Guía <ArrowRight size={18} /></>
-                ) : (
-                  'Próximamente'
+                {isAvailable && visitStats && (
+                  <VisitBadge
+                    count={visitStats.guides?.[`${subject.id}/${guide.id}`] ?? 0}
+                    variant="compact"
+                  />
                 )}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    color: isAvailable ? subject.color : 'var(--text-secondary)',
+                    fontWeight: 600,
+                    fontSize: '0.9rem'
+                  }}
+                >
+                  {isAvailable ? (
+                    <>Abrir Guía <ArrowRight size={18} /></>
+                  ) : (
+                    'Próximamente'
+                  )}
+                </div>
               </div>
             </CardTag>
           );
